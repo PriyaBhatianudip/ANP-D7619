@@ -1,0 +1,54 @@
+Decorators in python
+---------------------
+it is used for adding extra functionality to an existing function without changing the original function.
+Example:-
+Suppose we have a payment system in every app.
+
+original function
+-> Enter amount
+-> select card or other payment method
+-> provide pin  and the transaction is done.
+
+
+Additional security  - decorator
+-> verify otp over the email
+->  verify otp over the sms/select the same number on your mobile screen as given on the website
+
+Syntax :
+def decorator_function(original_function):
+def wrapper_function(*args, **kwargs):
+# Add behavior before the original function is called
+print(f"Wrapper executed this before {original_function.__name__}")
+# Call the original function with its arguments
+result = original_function(*args, **kwargs)
+# Add behavior after the original function is called
+print(f"Wrapper executed this after {original_function.__name__}")
+return result
+return wrapper_function
+-------------------------
+if we want to use the same decorator for multiple similar functions:-
+
+def decoratorname(func):
+	def wrapper():
+		code before function
+		func()
+		code after function execution
+
+	return wrapper
+return wrapper/decoratorname
+
+@decoratorname
+def greet():
+	print("Hello")
+
+
+greet()
+-----------------------------
+*args : it allows s to pass any number of positional arguments to a function.
+**kwargs : is used when we want to pass a varible number of keyword arguments to a function.
+
+These are used when we want a function to accept a n number of arguments. They are useful when
+->  we don't know the number of arguements we are receiving.
+-> we want to create a flexible and reusable function.
+->  it is useful when we are working with decorators.
+-> when a function wants to pass its values to another function.

@@ -1,0 +1,30 @@
+Q1. Execution Time Decorator
+Write a decorator named calculate_time that measures the execution time of a function.
+- The decorator should record the start time before the function executes.
+- Record the end time after the function executes.
+- Display the total execution time.
+- Apply the decorator to a function that prints numbers from 1 to 1000.
+
+-->  import time
+var =  time.time()
+Example
+
+start = time.time()
+func(*args, **kwargs)
+end = time.time()
+
+Q2. Create a generator function named countdown(n) that generates numbers from n down to 1.
+when a counter shows a number, it must overwrite the previous number.
+
+Q3. Create a generator that produces squares and use a decorator to display a message before generation begins.
+Output:
+Generating square numbers...
+1
+4
+9
+16
+25
+
+
+
+
