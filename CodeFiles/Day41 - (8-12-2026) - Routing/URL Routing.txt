@@ -1,0 +1,38 @@
+URL Routing
+-----------
+It is the process of mapping a url requested by the user to a particular view function. it is responsible for aligning the urls with the appropriate functions, so that we can open and process the particular pages on a website.
+
+URL				Page
+/				Home page
+/about/				About Page
+/students/			Student details
+/contact/			Contact page
+
+To perform URL Routing, we use the path() function. 
+Syntax :  
+path(route, view, kwargs=None, name=None)
+Example
+For  defining about page
+path('about/', views.about, name='about')
+
+
+render() method:  is used to map an html page with the given response object. It combines or adds an html template with a context directory and returns an HttpResponse object with the rendered text. 
+Syntax :  
+import django.shortcuts
+
+render(request, template_name, context=None, content_type=None, status=200, using = None)
+
+=> request :  the HttpRequest object which we receive from the client side.
+=> template_name :  it is the path to the html template which you want to return or load.
+=> context(optional) :  a python directory mapping template variable names to python objects. by default it is set to None.
+=>  content_type(optional) :  the MIME type to use for the resulting document. 
+=> status(optional) :  The status code for the response(eg. 200->ok, 404-> not found). default status code is 200.
+=>  using(optional) :  it defines the name of the template engine to use for loading the template.
+
+------------------------------------------------------
+Connect html pages 
+----------------------------
+To connect with html pages, we can use the following steps
+1. create  a page inside the templates folder inside the student app. For doing this, we should follow this path:-
+	studentapp  -> templates/studentapp/htmlfiles.html
+2. 

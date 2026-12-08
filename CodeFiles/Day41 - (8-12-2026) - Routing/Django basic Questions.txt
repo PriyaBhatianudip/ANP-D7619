@@ -1,0 +1,40 @@
+Q1. What is Django?
+Django is a high level, open source python web framework. It incudes inbuilt features and functions to support common work of web projects. So that a developer can focus on developing the business logic of the project.
+It follow the MVT(Model-View-Template) architectural pattern.
+
+Q2. Difference between Django Project and Django App.
+A project is the complete web application. It contains overall configuration and manages multiple apps.
+An App is a similar, independent module with in a Django project that performs a specific functionality and acts as a independent branch of the web project.
+
+Q3. What is MVT Architecture?
+Q4. What is the purpose of manage.py?
+manage.py is a command line utility which automatically created when we create a Django project.
+It helps developers perform various administrative tasks.
+Such as 
+command					Purpose
+python manage.py runserver		starts the development server
+python manage.py startapp appname	creates a new app
+python manage.py makemigrations		creates migration files
+python manage.py migrate		applies migrations to the database
+python manage.py createsuperuser	creates admin user
+python manage.py shell			it opens Django interactive shell
+					where we can execute python code 					and interact with Django project 					directly
+Q5. What is the purpose of settings.py?
+settings.py is the main configuration file of a Django project. It contains all the important application settings, such as 
+1. INSTALLED_APPS -  register applications
+2. DATABSES - configures database connectivity
+3. SECRET_KEY - stores the project's secret keys
+4. ALLOWED_HOSTS - Defines allowed host/domain names.
+5. MIDDLEWARE-  it configures middleware components
+6. TEMPLATES - configures template directories and engines
+7. STATIC_URL-  it defines the static Url for static files such as css, js, and images.
+
+Q6. What is the purpose of views.py?
+it is used to define the views of a Django application.
+A view is a python function or a class that receives an HTTP request and returns an HTTP Response.
+
+Q7. How do we start the Django development server?
+1. The first is to open the project terminal
+2. Navigate to the project directory
+3. run the command   python manage.py runserver
+4.  open the browser by using the given URL.
