@@ -1,0 +1,80 @@
+/* ==========================================================
+   ADMIN DESTINATIONS MANAGEMENT PAGE
+========================================================== */
+
+.dst-form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.dst-field {
+    margin-bottom: 14px;
+}
+
+.dst-field.span2 {
+    grid-column: span 2;
+}
+
+.dst-field.full {
+    grid-column: 1 / -1;
+}
+
+.dst-field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--adm-green);
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    margin-bottom: 6px;
+}
+
+.dst-field input,
+.dst-field select,
+.dst-field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d9ddd3;
+    background: var(--adm-cream);
+    color: var(--adm-green);
+    font-size: 13px;
+    outline: none;
+}
+
+.dst-field input[type="text"],
+.dst-field input[type="url"],
+.dst-field select {
+    height: 42px;
+}
+
+.dst-checks {
+    display: flex;
+    gap: 22px;
+    margin: 6px 0 18px;
+}
+
+.dst-checks label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.dst-thumb {
+    width: 68px;
+    height: 48px;
+    object-fit: cover;
+    border: 1px solid var(--adm-border);
+}
+
+@media (max-width: 900px) {
+    .dst-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dst-field.span2 {
+        grid-column: span 1;
+    }
+}

@@ -1,0 +1,76 @@
+/* ==========================================================
+   ADMIN OFFERS MANAGEMENT PAGE
+========================================================== */
+
+.ofr-form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.ofr-field {
+    margin-bottom: 14px;
+}
+
+.ofr-field.full {
+    grid-column: 1 / -1;
+}
+
+.ofr-field.span2 {
+    grid-column: span 2;
+}
+
+.ofr-field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--adm-green);
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    margin-bottom: 6px;
+}
+
+.ofr-field input,
+.ofr-field select,
+.ofr-field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d9ddd3;
+    background: var(--adm-cream);
+    color: var(--adm-green);
+    font-size: 13px;
+    outline: none;
+}
+
+.ofr-field input,
+.ofr-field select {
+    height: 42px;
+}
+
+.ofr-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.ofr-code {
+    background: var(--adm-peach-soft);
+    color: var(--adm-green);
+    border: 1px dashed var(--adm-orange);
+    padding: 4px 8px;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+@media (max-width: 900px) {
+    .ofr-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ofr-field.span2 {
+        grid-column: span 1;
+    }
+}

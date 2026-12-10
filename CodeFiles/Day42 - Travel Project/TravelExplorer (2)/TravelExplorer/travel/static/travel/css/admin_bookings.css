@@ -1,0 +1,46 @@
+/* ==========================================================
+   ADMIN BOOKINGS MANAGEMENT PAGE
+========================================================== */
+
+.bk-sub {
+    display: block;
+    font-size: 11px;
+    color: var(--adm-muted);
+}
+
+.bk-update-form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 155px;
+}
+
+.bk-update-form select {
+    height: 32px;
+    padding: 0 8px;
+    border: 1px solid #d9ddd3;
+    background: var(--adm-cream);
+    color: var(--adm-green);
+    font-size: 11px;
+}
+
+.bk-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.bk-tabs a {
+    padding: 8px 14px;
+    background: var(--adm-cream);
+    border: 1px solid var(--adm-border);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.bk-tabs a.active {
+    background: var(--adm-green);
+    color: white;
+    border-color: var(--adm-green);
+}

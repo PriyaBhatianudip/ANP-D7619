@@ -1,0 +1,46 @@
+/* ==========================================================
+   ADMIN APPLIED OFFERS PAGE
+========================================================== */
+
+.ao-summary-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.ao-summary-box {
+    background: white;
+    border: 1px solid var(--adm-border);
+    border-top: 3px solid var(--adm-orange);
+    padding: 18px 20px;
+}
+
+.ao-summary-box small {
+    display: block;
+    font-size: 10px;
+    color: var(--adm-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+.ao-summary-box strong {
+    font-family: var(--adm-serif);
+    font-size: 28px;
+    color: var(--adm-green);
+}
+
+.ao-code {
+    background: var(--adm-peach-soft);
+    color: var(--adm-green);
+    padding: 3px 8px;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+@media (max-width: 780px) {
+    .ao-summary-row {
+        grid-template-columns: 1fr;
+    }
+}

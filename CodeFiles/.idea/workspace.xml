@@ -5,8 +5,20 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ceac26c1-b3b3-4638-8112-bbecffddb2a1" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Day35 - (13-11-2026)  - handling json and xml data/jsondemo.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/NotpadDemo.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Day36 - (19-11-2026) - Generators/genexpression.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Day36 - (19-11-2026) - Generators/iteratordemo.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Day37 - (20-11-2026) - decorators/argskwargsdemo.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Day37 - (20-11-2026) - decorators/decoratorargs.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Day37 - (20-11-2026) - decorators/decoratorsdemo.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Day37 - (20-11-2026) - decorators/decoratorsdemo1.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Day37 - (20-11-2026) - decorators/returnvaluedecorator.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Day38 - (26-11-2026)  -/classmethoddemo.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Day38 - (26-11-2026)  -/classvardemo.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Day38 - (26-11-2026)  -/revision1.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Day39 - (3-12-2026) - Magic methods/magicmethods.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Day40 - (7-12-2026) - Django/Django Framework Introduction.docx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Day36 - (19-11-2026) - Generators/Generators in Python.docx" beforeDir="false" afterPath="$PROJECT_DIR$/Day36 - (19-11-2026) - Generators/Generators in Python.docx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -37,61 +49,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0634465760613638" />
-      <entry key="MS500" value="1.725335619517741" />
-      <entry key="S2" value="2.61954032605156" />
-      <entry key="S5" value="3.5537683057303244" />
-      <entry key="S10" value="4.871881720636669" />
-      <entry key="S30" value="7.667682991560678" />
-      <entry key="S60" value="9.06110543183298" />
-      <entry key="M2" value="9.951204897028154" />
-      <entry key="M5" value="11.204289178721357" />
-      <entry key="M10" value="15.742372115763985" />
-      <entry key="M15" value="22.370350557631426" />
-      <entry key="M30" value="48.167479163183685" />
-      <entry key="H1" value="116.28173931496038" />
-      <entry key="H2" value="272.89547103336895" />
-      <entry key="H4" value="534.8016620154673" />
-      <entry key="D1" value="1143.634887154038" />
-      <entry key="W1" value="1330.2363692229233" />
+      <entry key="MS100" value="1.0000000000096008" />
+      <entry key="MS500" value="1.0062602098883602" />
+      <entry key="S2" value="1.3497101015999002" />
+      <entry key="S5" value="2.3546938879432284" />
+      <entry key="S10" value="3.9575922692868213" />
+      <entry key="S30" value="10.02157275293934" />
+      <entry key="S60" value="17.404074743899244" />
+      <entry key="M2" value="29.609258250125954" />
+      <entry key="M5" value="55.81369937734286" />
+      <entry key="M10" value="79.26178523564153" />
+      <entry key="M15" value="95.47819662645225" />
+      <entry key="M30" value="142.42913769313304" />
+      <entry key="H1" value="247.93341907169167" />
+      <entry key="H2" value="450.1170458313648" />
+      <entry key="H4" value="780.8313884967494" />
+      <entry key="D1" value="1697.1640242427825" />
+      <entry key="W1" value="2021.481154980543" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="1.5660976854559992E-234" />
-      <entry key="S5" value="3.0055747883949684E-94" />
-      <entry key="S10" value="1.733659363426094E-47" />
-      <entry key="S30" value="2.588140943379648E-16" />
-      <entry key="S60" value="1.6087700094729655E-8" />
-      <entry key="M2" value="1.2683729796320978E-4" />
-      <entry key="M5" value="0.027633682615416856" />
-      <entry key="M10" value="0.1693832570468825" />
-      <entry key="M15" value="0.3293689846204339" />
-      <entry key="M30" value="0.9575601305002047" />
-      <entry key="H1" value="3.2834889151840363" />
-      <entry key="H2" value="9.20119602459731" />
-      <entry key="H4" value="19.138685205658756" />
-      <entry key="D1" value="43.02945282042693" />
-      <entry key="W1" value="50.58231432247683" />
+      <entry key="MS500" value="3.471708129338553E-144" />
+      <entry key="S2" value="1.3650099012634592E-36" />
+      <entry key="S5" value="4.5087309527095834E-15" />
+      <entry key="S10" value="6.714708446916798E-8" />
+      <entry key="S30" value="0.0040645180209931304" />
+      <entry key="S60" value="0.0637535726139827" />
+      <entry key="M2" value="0.2524954856785711" />
+      <entry key="M5" value="0.5818941358216576" />
+      <entry key="M10" value="0.8723033430991735" />
+      <entry key="M15" value="1.1967859942678998" />
+      <entry key="M30" value="2.607360840411231" />
+      <entry key="H1" value="6.394032784548221" />
+      <entry key="H2" value="14.066993548384191" />
+      <entry key="H4" value="26.768813281339533" />
+      <entry key="D1" value="62.56597987337669" />
+      <entry key="W1" value="75.4935945030896" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9642980585992468" />
-      <entry key="MS500" value="1.686706001648334" />
-      <entry key="S2" value="2.5549828622622854" />
-      <entry key="S5" value="3.405489596495453" />
-      <entry key="S10" value="4.683267364242495" />
-      <entry key="S30" value="7.510113339629844" />
-      <entry key="S60" value="8.956051714066701" />
-      <entry key="M2" value="9.890066443651438" />
-      <entry key="M5" value="11.203937929205308" />
-      <entry key="M10" value="15.894003427739449" />
-      <entry key="M15" value="22.68438583035467" />
-      <entry key="M30" value="49.11030698893311" />
-      <entry key="H1" value="119.54857404903768" />
-      <entry key="H2" value="282.07749418142686" />
-      <entry key="H4" value="553.9214323123834" />
-      <entry key="D1" value="1186.6574985575503" />
-      <entry key="W1" value="1380.8175432811847" />
+      <entry key="MS100" value="5.67058141317559E-7" />
+      <entry key="MS500" value="0.05694031705567097" />
+      <entry key="S2" value="0.711215257016593" />
+      <entry key="S5" value="1.95914465135701" />
+      <entry key="S10" value="3.6903136635856826" />
+      <entry key="S30" value="9.852767813288132" />
+      <entry key="S60" value="17.327259196045162" />
+      <entry key="M2" value="29.738654497831917" />
+      <entry key="M5" value="56.2996655743042" />
+      <entry key="M10" value="80.06663446020043" />
+      <entry key="M15" value="96.62133410589566" />
+      <entry key="M30" value="144.99645995028382" />
+      <entry key="H1" value="254.2924751530922" />
+      <entry key="H2" value="464.1525454846719" />
+      <entry key="H4" value="807.5729482283812" />
+      <entry key="D1" value="1759.720026667728" />
+      <entry key="W1" value="2096.973045904997" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -116,8 +128,14 @@
     "Python.abstractdemo.executor": "Run",
     "Python.aggregatedemo.executor": "Run",
     "Python.appenddata.executor": "Run",
+    "Python.argskwargsdemo.executor": "Run",
     "Python.case1.executor": "Run",
+    "Python.classmethoddemo.executor": "Run",
+    "Python.classvardemo.executor": "Run",
     "Python.compositiondemo.executor": "Run",
+    "Python.decoratorargs.executor": "Run",
+    "Python.decoratorsdemo.executor": "Run",
+    "Python.decoratorsdemo1.executor": "Run",
     "Python.diamonddemo.executor": "Run",
     "Python.elseblockdemo.executor": "Run",
     "Python.encapdemo.executor": "Run",
@@ -125,13 +143,23 @@
     "Python.exceptionraisedemo.executor": "Run",
     "Python.finallydemo.executor": "Run",
     "Python.functionsdemo.executor": "Run",
+    "Python.gendemo.executor": "Run",
+    "Python.generatorsdemo.executor": "Run",
+    "Python.genexpression.executor": "Run",
     "Python.inheritancedemo.executor": "Run",
+    "Python.iteratordemo.executor": "Run",
     "Python.jsondemo.executor": "Run",
+    "Python.magicmethods.executor": "Run",
     "Python.main.executor": "Run",
     "Python.parameterizedconst.executor": "Run",
     "Python.readdemo.executor": "Run",
+    "Python.returnvaluedecorator.executor": "Run",
+    "Python.revision1.executor": "Run",
+    "Python.stockmonitor.executor": "Run",
     "Python.writedemo.executor": "Run",
     "Python.writemultipledemo.executor": "Run",
+    "Python.xmldemo.executor": "Run",
+    "Python.xmlmethodsdemo.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
@@ -140,7 +168,7 @@
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
     "git-widget-placeholder": "main",
     "junie.onboarding.icon.badge.shown": "true",
-    "last_opened_file_path": "E:/Anudip Batches/ANP-D7619/CodeFiles/Day26- (30-10-2026)/Day32 - (7-11-2026) - File IO",
+    "last_opened_file_path": "E:/Anudip Batches/ANP-D7619/CodeFiles/Day40 - (7-12-2026) - Django",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -151,6 +179,8 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="E:\Anudip Batches\ANP-D7619\CodeFiles\Day40 - (7-12-2026) - Django" />
+      <recent name="E:\Anudip Batches\ANP-D7619\CodeFiles\Day37 - (20-11-2026) - decorators" />
       <recent name="E:\Anudip Batches\ANP-D7619\CodeFiles\Day26- (30-10-2026)\Day32 - (7-11-2026) - File IO" />
       <recent name="E:\Anudip Batches\ANP-D7619\CodeFiles\Day30 - (4-11-2026) - Exception Handling" />
       <recent name="E:\Anudip Batches\ANP-D7619\CodeFiles\Day24 - (26-10-2026) -" />

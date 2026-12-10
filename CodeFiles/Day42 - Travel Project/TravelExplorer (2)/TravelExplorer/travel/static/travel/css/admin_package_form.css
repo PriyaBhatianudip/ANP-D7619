@@ -1,0 +1,98 @@
+/* ==========================================================
+   ADMIN ADD / EDIT PACKAGE FORM PAGE
+========================================================== */
+
+.pf-back {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--adm-green);
+    margin-bottom: 18px;
+}
+
+.pf-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.pf-field {
+    margin-bottom: 14px;
+}
+
+.pf-field.span2 {
+    grid-column: span 2;
+}
+
+.pf-field.full {
+    grid-column: 1 / -1;
+}
+
+.pf-field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--adm-green);
+    margin-bottom: 6px;
+}
+
+.pf-field input,
+.pf-field select,
+.pf-field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d9ddd3;
+    background: var(--adm-cream);
+    color: var(--adm-green);
+    font-size: 13px;
+    outline: none;
+}
+
+.pf-field input[type="text"],
+.pf-field input[type="number"],
+.pf-field input[type="url"],
+.pf-field select {
+    height: 42px;
+}
+
+.pf-hint {
+    display: block;
+    font-size: 11px;
+    color: var(--adm-muted);
+    margin-top: 4px;
+}
+
+.pf-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin: 10px 0 22px;
+}
+
+.pf-checks label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pf-preview {
+    width: 160px;
+    height: 100px;
+    object-fit: cover;
+    border: 1px solid var(--adm-border);
+    margin-top: 8px;
+}
+
+@media (max-width: 900px) {
+    .pf-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pf-field.span2 {
+        grid-column: span 1;
+    }
+}

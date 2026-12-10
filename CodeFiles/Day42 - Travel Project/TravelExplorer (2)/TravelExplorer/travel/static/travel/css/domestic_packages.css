@@ -1,0 +1,271 @@
+/* ==========================================================
+   DOMESTIC PACKAGES PAGE - Forest Green + Warm Orange + Cream
+========================================================== */
+
+.dom-hero {
+    min-height: 460px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    color: white;
+    background:
+        url("https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=2000&q=90")
+        center 45% / cover no-repeat;
+}
+
+.dom-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(20, 44, 41, 0.94), rgba(20, 44, 41, 0.68), rgba(20, 44, 41, 0.15));
+}
+
+.dom-hero-content {
+    position: relative;
+    z-index: 2;
+    animation: rise 0.85s ease both;
+}
+
+.dom-hero-content h1 {
+    font-family: var(--te-font-serif);
+    font-size: clamp(42px, 6.5vw, 70px);
+    line-height: 1.1;
+}
+
+.dom-hero-content h1 em {
+    color: var(--te-peach);
+}
+
+.dom-hero-content p {
+    max-width: 490px;
+    color: rgba(255, 255, 255, 0.84);
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 20px 0 26px;
+}
+
+.dom-hero-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.dom-tab-btn {
+    padding: 13px 20px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.dom-tab-btn.active,
+.dom-tab-btn:hover {
+    background: var(--te-orange);
+    border-color: var(--te-orange);
+}
+
+.dom-filter-section {
+    background: var(--te-cream);
+    padding: 32px 0;
+    border-bottom: 1px solid var(--te-border);
+}
+
+.dom-filter-form {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr auto;
+    gap: 14px;
+    align-items: end;
+}
+
+.dom-filter-field label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--te-green);
+    margin-bottom: 7px;
+    text-transform: uppercase;
+}
+
+.dom-filter-field input,
+.dom-filter-field select {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    border: 1px solid #e0e4dc;
+    background: white;
+    color: var(--te-green);
+    font-size: 13px;
+    outline: none;
+}
+
+.dom-filter-submit {
+    height: 46px;
+    padding: 0 22px;
+    border: none;
+    background: var(--te-green);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.dom-filter-submit:hover {
+    background: var(--te-orange);
+}
+
+.dom-grid-section {
+    background: var(--te-white);
+    padding: 72px 0 90px;
+}
+
+.dom-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px;
+}
+
+.dom-card {
+    background: white;
+    border: 1px solid var(--te-border);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.35s, box-shadow 0.35s;
+}
+
+.dom-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 40px rgba(20, 44, 41, 0.11);
+}
+
+.dom-card-img {
+    height: 235px;
+    position: relative;
+    overflow: hidden;
+}
+
+.dom-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s;
+}
+
+.dom-card:hover .dom-card-img img {
+    transform: scale(1.08);
+}
+
+.dom-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--te-orange);
+    color: white;
+    padding: 6px 11px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.dom-days {
+    position: absolute;
+    bottom: 14px;
+    left: 15px;
+    background: rgba(20, 44, 41, 0.85);
+    color: white;
+    padding: 5px 10px;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.dom-card-body {
+    padding: 23px 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.dom-loc {
+    color: var(--te-orange);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.dom-card-body h3 {
+    font-family: var(--te-font-serif);
+    font-size: 25px;
+    color: var(--te-green);
+    margin: 9px 0;
+}
+
+.dom-card-body p {
+    font-size: 12px;
+    color: var(--te-muted);
+    line-height: 1.85;
+    margin-bottom: 16px;
+}
+
+.dom-card-foot {
+    margin-top: auto;
+    border-top: 1px solid var(--te-border);
+    padding-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dom-price {
+    color: var(--te-orange);
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.dom-price span {
+    font-size: 11px;
+    color: var(--te-muted);
+    font-weight: 400;
+}
+
+.dom-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.dom-btn-outline {
+    padding: 10px 13px;
+    border: 1px solid var(--te-green);
+    color: var(--te-green);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.dom-btn-fill {
+    padding: 10px 14px;
+    background: var(--te-green);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.dom-btn-fill:hover {
+    background: var(--te-orange);
+}
+
+@media (max-width: 960px) {
+    .dom-filter-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .dom-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .dom-filter-form,
+    .dom-grid {
+        grid-template-columns: 1fr;
+    }
+}

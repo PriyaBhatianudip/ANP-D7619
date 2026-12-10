@@ -1,0 +1,339 @@
+/* ==========================================================
+   PACKAGE DETAILS PAGE - Forest Green + Warm Orange + Cream
+========================================================== */
+
+.pkgd-hero {
+    min-height: 450px;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 60px 0 46px;
+    color: white;
+    background-size: cover;
+    background-position: center;
+}
+
+.pkgd-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(20, 44, 41, 0.35) 0%, rgba(20, 44, 41, 0.92) 100%);
+}
+
+.pkgd-hero-inner {
+    position: relative;
+    z-index: 2;
+}
+
+.pkgd-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.78);
+    margin-bottom: 14px;
+}
+
+.pkgd-breadcrumb a:hover {
+    color: var(--te-peach);
+}
+
+.pkgd-hero h1 {
+    font-family: var(--te-font-serif);
+    font-size: clamp(38px, 6vw, 64px);
+    line-height: 1.1;
+    margin-bottom: 14px;
+}
+
+.pkgd-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pkgd-chip {
+    padding: 7px 13px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.pkgd-chip.orange {
+    background: var(--te-orange);
+    border-color: var(--te-orange);
+}
+
+.pkgd-main {
+    background: var(--te-white);
+    padding: 70px 0;
+}
+
+.pkgd-layout {
+    display: grid;
+    grid-template-columns: 1.45fr 0.85fr;
+    gap: 42px;
+    align-items: start;
+}
+
+.pkgd-block {
+    background: white;
+    border: 1px solid var(--te-border);
+    padding: 32px;
+    margin-bottom: 26px;
+}
+
+.pkgd-block h2 {
+    font-family: var(--te-font-serif);
+    font-size: 30px;
+    color: var(--te-green);
+    margin-bottom: 14px;
+}
+
+.pkgd-block h2 em {
+    color: var(--te-orange);
+}
+
+.pkgd-block > p {
+    font-size: 14px;
+    color: var(--te-muted);
+    line-height: 1.9;
+    margin-bottom: 12px;
+}
+
+.pkgd-itinerary {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.pkgd-day-card {
+    background: var(--te-cream);
+    border-left: 4px solid var(--te-orange);
+    padding: 18px 20px;
+}
+
+.pkgd-day-card span {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--te-orange);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.pkgd-day-card h4 {
+    font-size: 16px;
+    color: var(--te-green);
+    margin-bottom: 6px;
+}
+
+.pkgd-day-card p {
+    font-size: 13px;
+    color: var(--te-muted);
+    line-height: 1.75;
+}
+
+.pkgd-inc-exc {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.pkgd-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pkgd-list li {
+    display: flex;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--te-green-mid);
+}
+
+.pkgd-list.inc span {
+    color: #245b43;
+    font-weight: 700;
+}
+
+.pkgd-list.exc span {
+    color: #9b3030;
+    font-weight: 700;
+}
+
+/* STICKY SIDEBAR */
+.pkgd-booking-card {
+    background: var(--te-green);
+    color: white;
+    padding: 34px 28px;
+    position: sticky;
+    top: 100px;
+}
+
+.pkgd-price-box {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    padding-bottom: 20px;
+    margin-bottom: 22px;
+}
+
+.pkgd-price-box small {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--te-peach);
+    margin-bottom: 6px;
+}
+
+.pkgd-price-val {
+    font-size: 38px;
+    font-weight: 700;
+    color: white;
+}
+
+.pkgd-price-val span {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--te-sage);
+}
+
+.pkgd-meta-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.pkgd-meta-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 10px;
+}
+
+.pkgd-meta-row span {
+    color: var(--te-sage);
+}
+
+.pkgd-book-cta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 16px 20px;
+    background: var(--te-orange);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    transition: 0.3s;
+}
+
+.pkgd-book-cta:hover {
+    background: white;
+    color: var(--te-green);
+}
+
+.pkgd-enquire-cta {
+    display: block;
+    text-align: center;
+    padding: 13px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.pkgd-enquire-cta:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.pkgd-offers-box {
+    margin-top: 22px;
+    background: rgba(255, 255, 255, 0.07);
+    padding: 16px;
+}
+
+.pkgd-offers-box h4 {
+    font-size: 12px;
+    color: var(--te-peach);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.pkgd-offer-mini {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pkgd-offer-mini:last-child {
+    border-bottom: none;
+}
+
+.pkgd-offer-mini code {
+    color: var(--te-peach);
+    font-weight: 700;
+}
+
+.pkgd-related {
+    background: var(--te-cream);
+}
+
+.pkgd-related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 28px;
+}
+
+.pkgd-rel-card {
+    background: white;
+    border: 1px solid var(--te-border);
+    overflow: hidden;
+}
+
+.pkgd-rel-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.pkgd-rel-body {
+    padding: 20px;
+}
+
+.pkgd-rel-body h4 {
+    font-family: var(--te-font-serif);
+    font-size: 22px;
+    margin: 6px 0 10px;
+}
+
+.pkgd-rel-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--te-orange);
+}
+
+@media (max-width: 950px) {
+    .pkgd-layout,
+    .pkgd-inc-exc,
+    .pkgd-related-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pkgd-booking-card {
+        position: static;
+    }
+}

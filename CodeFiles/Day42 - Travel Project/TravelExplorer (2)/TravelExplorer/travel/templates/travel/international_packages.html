@@ -1,0 +1,89 @@
+{% extends 'travel/base.html' %}
+{% load static %}
+
+{% block title %}Travel Explorer | International Packages{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'travel/css/international_packages.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="intl-hero">
+    <div class="intl-hero-overlay"></div>
+    <div class="container intl-hero-content reveal">
+        <span class="te-label te-label-light">WORLDWIDE CURATED HOLIDAYS</span>
+        <h1>International <em>Packages.</em></h1>
+        <p>
+            Venture beyond borders to Bali's tropical temples, Swiss alpine rails, Dubai's skyline,
+            and the turquoise coral lagoons of the Maldives.
+        </p>
+        <div class="intl-hero-tabs">
+            <a href="{% url 'packages' %}" class="intl-tab-btn">All Packages</a>
+            <a href="{% url 'domestic_packages' %}" class="intl-tab-btn">Domestic Packages</a>
+            <a href="{% url 'international_packages' %}" class="intl-tab-btn active">International Packages</a>
+        </div>
+    </div>
+</section>
+
+<section class="intl-filter-section">
+    <div class="container">
+        <form method="get" class="intl-filter-form">
+            <div class="intl-filter-field">
+                <label for="intlSearch">Search International Packages</label>
+                <input type="text" id="intlSearch" name="q" value="{{ search_query }}" placeholder="Bali, Switzerland, Dubai, Maldives...">
+            </div>
+            <div class="intl-filter-field">
+                <label for="intlCategory">Category</label>
+                <select id="intlCategory" name="category">
+                    <option value="all">All Categories</option>
+                    {% for cat in categories %}
+                    <option value="{{ cat }}" {% if active_category == cat %}selected{% endif %}>{{ cat }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="intl-filter-field">
+                <label for="intlSort">Sort By</label>
+                <select id="intlSort" name="sort">
+                    <option value="featured" {% if sort_by == 'featured' %}selected{% endif %}>Featured</option>
+                    <option value="price_asc" {% if sort_by == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+                    <option value="price_desc" {% if sort_by == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+                    <option value="duration" {% if sort_by == 'duration' %}selected{% endif %}>Duration</option>
+                </select>
+            </div>
+            <button type="submit" class="intl-filter-submit">Apply Filter</button>
+        </form>
+    </div>
+</section>
+
+<section class="intl-grid-section">
+    <div class="container">
+        <div class="intl-grid">
+            {% for pkg in packages %}
+            <article class="intl-card reveal">
+                <div class="intl-card-img">
+                    <img src="{{ pkg.get_image_url }}" alt="{{ pkg.title }}" loading="lazy">
+                    <span class="intl-badge">{{ pkg.category }}</span>
+                    <span class="intl-days">{{ pkg.duration_label }}</span>
+                </div>
+                <div class="intl-card-body">
+                    <div class="intl-loc">⌖ {{ pkg.location_text }}</div>
+                    <h3>{{ pkg.title }}</h3>
+                    <p>{{ pkg.short_description|truncatewords:22 }}</p>
+                    <div class="intl-card-foot">
+                        <div class="intl-price">₹{{ pkg.price_per_person|floatformat:0 }} <span>/ person</span></div>
+                        <div class="intl-actions">
+                            <a href="{% url 'package_detail' pkg.slug %}" class="intl-btn-outline">Details</a>
+                            <a href="{% url 'book_package' pkg.slug %}" class="intl-btn-fill">Book ↗</a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            {% empty %}
+            <p>No international packages match your filters. <a href="{% url 'international_packages' %}" style="color:#e77b4b;font-weight:700;">Reset filters</a></p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

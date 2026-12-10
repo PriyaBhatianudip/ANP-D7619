@@ -1,0 +1,91 @@
+{% extends 'travel/base.html' %}
+{% load static %}
+
+{% block title %}Travel Explorer | Booking {{ booking.booking_id }}{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'travel/css/customer_booking_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="cbd-section">
+    <div class="container">
+        <a href="{% url 'customer_dashboard' %}?tab=bookings" class="cbd-back">← Back to My Bookings</a>
+
+        <div class="cbd-card">
+            <div class="cbd-top">
+                <div>
+                    <span class="te-label">BOOKING DETAILS</span>
+                    <h1>{{ booking.booking_id }} — {{ booking.package.title }}</h1>
+                    <p style="font-size:13px;color:#71807b;">Booked on {{ booking.created_at|date:"d M Y, h:i A" }}</p>
+                </div>
+                <div class="cbd-badges">
+                    <span class="status-badge status-{{ booking.booking_status|lower }}">Booking: {{ booking.booking_status }}</span>
+                    <span class="status-badge status-{{ booking.payment_status|lower }}">Payment: {{ booking.payment_status }}</span>
+                </div>
+            </div>
+
+            <div class="cbd-grid">
+                <div class="cbd-box"><small>Destination</small><strong>{{ booking.package.destination.name }} ({{ booking.package.location_text }})</strong></div>
+                <div class="cbd-box"><small>Travel Dates</small><strong>{{ booking.travel_date|date:"d M Y" }}{% if booking.return_date %} to {{ booking.return_date|date:"d M Y" }}{% endif %}</strong></div>
+                <div class="cbd-box"><small>Travellers</small><strong>{{ booking.travellers }} Person{{ booking.travellers|pluralize }}</strong></div>
+                <div class="cbd-box"><small>Primary Traveller</small><strong>{{ booking.contact_name }}</strong></div>
+                <div class="cbd-box"><small>Contact Email</small><strong>{{ booking.contact_email }}</strong></div>
+                <div class="cbd-box"><small>Contact Mobile</small><strong>{{ booking.contact_mobile }}</strong></div>
+                {% if payment %}
+                <div class="cbd-box"><small>Transaction ID</small><strong>{{ payment.transaction_id }}</strong></div>
+                <div class="cbd-box"><small>Payment Method</small><strong>{{ payment.get_payment_method_display }}</strong></div>
+                <div class="cbd-box"><small>Coupon Applied</small><strong>{{ booking.coupon_code|default:"None" }}</strong></div>
+                {% endif %}
+            </div>
+
+            {% if booking.special_requests %}
+            <div class="cbd-box" style="margin-bottom:24px;">
+                <small>Special Requests</small>
+                <p style="font-size:13px;color:#142c29;">{{ booking.special_requests }}</p>
+            </div>
+            {% endif %}
+
+            <div class="cbd-fare-box">
+                <div class="cbd-fare-items">
+                    <div>
+                        <small>Original Amount</small>
+                        <strong>₹{{ booking.original_amount|floatformat:2 }}</strong>
+                    </div>
+                    <div>
+                        <small>Discount Applied</small>
+                        <strong style="color:#8be0b0;">- ₹{{ booking.discount_amount|floatformat:2 }}</strong>
+                    </div>
+                    <div>
+                        <small>Final Amount</small>
+                        <strong style="color:#e99a72;">₹{{ booking.final_amount|floatformat:2 }}</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cbd-actions">
+                {% if booking.payment_status != 'Paid' and booking.booking_status != 'Cancelled' %}
+                <form method="post" action="{% url 'customer_pay_booking' booking.booking_id %}" style="display:flex;gap:10px;align-items:center;">
+                    {% csrf_token %}
+                    <select name="payment_method" style="height:42px;padding:0 12px;border:1px solid #dfe3da;">
+                        <option value="UPI">UPI</option>
+                        <option value="Card">Card</option>
+                        <option value="NetBanking">Net Banking</option>
+                    </select>
+                    <button type="submit" class="cbd-pay-btn">Complete Payment Now (₹{{ booking.final_amount|floatformat:0 }})</button>
+                </form>
+                {% endif %}
+
+                {% if booking.booking_status != 'Completed' and booking.booking_status != 'Cancelled' %}
+                <form method="post" action="{% url 'customer_cancel_booking' booking.booking_id %}" onsubmit="return confirm('Are you sure you want to cancel booking {{ booking.booking_id }}?');">
+                    {% csrf_token %}
+                    <button type="submit" class="cbd-cancel-btn">Cancel Booking</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

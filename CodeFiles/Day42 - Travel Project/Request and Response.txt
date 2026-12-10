@@ -1,0 +1,43 @@
+Request and Response
+--------------------
+request :  request is an object which a server receives from the client side to get access to some data, pages, information etc.
+It is the object of HttpRequest. It carries all relative information, which a server requires to identify the type of request as well as data sent from the client side.
+
+it has many attributes like;-
+1. request.GET :  it is a dictionary like QueryDict containing all URL query parameters. All the values of the client side are included in the query parameter, which are less secure as it will be visible to the users.
+
+2. request.POST: it is a dictionary like QueryDict containing submitted form data objects.
+3. request.body :  it is the raw HTTP request as a byte string(it is useful for parsing JSON payloads).
+4. request.FILES : it is a dictionary  type object containing uploaded files.
+5. request.path :  it contains the full path to the requested page, excluding the domain and query string. 
+6. request.header/ request.META:  it contains the dictionary containing incoming HTTP headers and server METADATA.
+7. request.user/ request.session : it is added by middleware to represent the currently logged in user and their active session data.
+----------------------------------------------------------------------------
+response:  it is responsible for sending requested information, pages, data to the client side from server side. 
+It is part of HttpResponse.
+Its attributes are:-
+1. response.content :  a byte string representing the body of the response.
+2. response.status_code :  The  HTTP status code for the response. By default it contains 200.
+3. response.set_cookie(key, value) :  it is used to attach cookie to the outgoing response.
+-----------------------------------------------------------
+Important Methods:
+------------------
+1. render(request,template, context) :  It combines the html template with a context dictionary and returns an HttpResponse. 
+2. JsonResponse(data) :  It serializes a python dictionary into JSON and sets the Context-Type header to application/json.
+3. HttpResponseRedirect(url)/ redirect():  it returns a 302 status code to redirect the browser to another url.
+4. FileResponse(file) :  it  is optimized for streaming binary files(like PDFs or images) to the client.
+5. HttpResponseNotFound/ Http404 :- it returns a 404 status code when a request resource does not exist.
+- -------------------------------------------------------------
+-> add login feature
+     -->  design a login page to get id and password from user
+     -->  create a view for handling login page
+		->  if request method is post then retrieve form details like id and password
+			otherwise simply render the login.html page to the user
+	-->  in urls.py file, add the path for login url
+     -->  design a registration page for user
+	-->  create a view for handling Registration page
+		->  if request method is post then retrieve form details like id and password, name etc. 
+			otherwise simply render the registration.html page to the user
+	-->  in urls.py file, add the path for registration url
+
+

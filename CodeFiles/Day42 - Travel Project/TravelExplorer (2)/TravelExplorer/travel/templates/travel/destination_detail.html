@@ -1,0 +1,123 @@
+{% extends 'travel/base.html' %}
+{% load static %}
+
+{% block title %}Travel Explorer | {{ destination.name }}{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'travel/css/destination_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="dest-detail-hero" style="background-image: url('{{ destination.get_image_url }}');">
+    <div class="dest-detail-overlay"></div>
+    <div class="container dest-detail-hero-inner">
+        <div class="dest-breadcrumb">
+            <a href="{% url 'home' %}">Home</a> /
+            <a href="{% url 'destinations' %}">Destinations</a> /
+            <span>{{ destination.name }}</span>
+        </div>
+        <span class="te-label te-label-light">{{ destination.tagline }}</span>
+        <h1>{{ destination.name }}</h1>
+        <div class="dest-detail-meta">
+            <span class="dest-meta-chip accent">{{ destination.get_scope_display }}</span>
+            <span class="dest-meta-chip">⌖ {{ destination.location_label }}</span>
+            <span class="dest-meta-chip">{{ related_packages|length }} Available Package{{ related_packages|length|pluralize }}</span>
+        </div>
+    </div>
+</section>
+
+<section class="dest-overview-section section-pad">
+    <div class="container dest-overview-grid">
+        <div class="dest-overview-copy reveal">
+            <span class="te-label">DESTINATION OVERVIEW</span>
+            <h2>Discover <em>{{ destination.name }}.</em></h2>
+            <p>{{ destination.short_description }}</p>
+            {% if destination.full_description %}
+            <p>{{ destination.full_description }}</p>
+            {% endif %}
+        </div>
+
+        <aside class="dest-highlights-box reveal">
+            <h3>Key Highlights</h3>
+            <ul class="dest-highlights-list">
+                {% for item in destination.highlights_list %}
+                <li><span>✦</span> {{ item }}</li>
+                {% empty %}
+                <li><span>✦</span> Guided local sightseeing &amp; cultural experiences</li>
+                <li><span>✦</span> Comfortable vetted hotel accommodations</li>
+                {% endfor %}
+            </ul>
+
+            {% if destination.best_time_to_visit %}
+            <div class="dest-best-time">
+                <small>BEST TIME TO VISIT</small>
+                <p>{{ destination.best_time_to_visit }}</p>
+            </div>
+            {% endif %}
+        </aside>
+    </div>
+</section>
+
+<section class="dest-packages-section section-pad">
+    <div class="container">
+        <div class="dest-section-head reveal">
+            <span class="te-label">CURATED ITINERARIES</span>
+            <h2>Packages for <em>{{ destination.name }}.</em></h2>
+        </div>
+
+        {% if related_packages %}
+        <div class="dest-pkg-grid">
+            {% for pkg in related_packages %}
+            <article class="dest-pkg-card reveal">
+                <div class="dest-pkg-img">
+                    <img src="{{ pkg.get_image_url }}" alt="{{ pkg.title }}">
+                    <span class="dest-pkg-badge">{{ pkg.duration_label }}</span>
+                </div>
+                <div class="dest-pkg-body">
+                    <h3>{{ pkg.title }}</h3>
+                    <p>{{ pkg.short_description|truncatewords:22 }}</p>
+                    <div class="dest-pkg-footer">
+                        <div class="dest-pkg-price">
+                            ₹{{ pkg.price_per_person|floatformat:0 }} <small>/ person</small>
+                        </div>
+                        <a href="{% url 'package_detail' pkg.slug %}" class="dest-pkg-btn">Explore →</a>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="dest-empty-pkg">
+            <p>Custom packages for {{ destination.name }} are available on request.</p>
+            <a href="{% url 'contact' %}?package={{ destination.name|urlencode }}" class="dest-pkg-btn" style="display:inline-block;margin-top:14px;">
+                Enquire Now ↗
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+{% if other_destinations %}
+<section class="dest-other-section section-pad">
+    <div class="container">
+        <div class="dest-section-head reveal">
+            <span class="te-label te-label-light">KEEP EXPLORING</span>
+            <h2>More <em>Destinations.</em></h2>
+        </div>
+        <div class="dest-other-grid">
+            {% for other in other_destinations %}
+            <a href="{% url 'destination_detail' other.slug %}" class="dest-other-card reveal">
+                <img src="{{ other.get_image_url }}" alt="{{ other.name }}">
+                <div>
+                    <span>{{ other.location_label }}</span>
+                    <h4>{{ other.name }}</h4>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% endblock %}

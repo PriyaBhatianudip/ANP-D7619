@@ -1,0 +1,163 @@
+{% extends 'travel/admin/admin_base.html' %}
+{% load static %}
+
+{% block title %}Destinations | Travel Explorer Admin{% endblock %}
+{% block header_title %}Destination Management{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'travel/css/admin_destinations.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="adm-panel">
+    <div class="adm-panel-head">
+        <h2>{% if edit_dest %}Edit Destination: {{ edit_dest.name }}{% else %}Add New Destination{% endif %}</h2>
+        {% if edit_dest %}
+        <a href="{% url 'admin_destinations' %}" class="adm-btn adm-btn-outline adm-btn-sm">Cancel Edit</a>
+        {% endif %}
+    </div>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% if edit_dest %}
+        <input type="hidden" name="dest_id" value="{{ edit_dest.id }}">
+        {% endif %}
+
+        <div class="dst-form-grid">
+            <div class="dst-field">
+                <label for="dstName">Destination Name *</label>
+                <input type="text" id="dstName" name="name" value="{{ edit_dest.name|default:'' }}" placeholder="e.g. Ladakh" required>
+            </div>
+            <div class="dst-field">
+                <label for="dstLoc">Location Label *</label>
+                <input type="text" id="dstLoc" name="location_label" value="{{ edit_dest.location_label|default:'' }}" placeholder="e.g. LADAKH, INDIA" required>
+            </div>
+            <div class="dst-field">
+                <label for="dstCountry">Country *</label>
+                <input type="text" id="dstCountry" name="country" value="{{ edit_dest.country|default:'India' }}" required>
+            </div>
+
+            <div class="dst-field">
+                <label for="dstScope">Scope *</label>
+                <select id="dstScope" name="scope">
+                    <option value="domestic" {% if edit_dest.scope == 'domestic' %}selected{% endif %}>Domestic</option>
+                    <option value="international" {% if edit_dest.scope == 'international' %}selected{% endif %}>International</option>
+                </select>
+            </div>
+            <div class="dst-field">
+                <label for="dstCat">Filter Categories</label>
+                <input type="text" id="dstCat" name="category" value="{{ edit_dest.category|default:'mountains nature' }}" placeholder="mountains beaches heritage nature">
+            </div>
+            <div class="dst-field">
+                <label for="dstTag">Tagline</label>
+                <input type="text" id="dstTag" name="tagline" value="{{ edit_dest.tagline|default:'DISCOVER & EXPLORE' }}">
+            </div>
+
+            <div class="dst-field">
+                <label for="dstBest">Best Time to Visit</label>
+                <input type="text" id="dstBest" name="best_time_to_visit" value="{{ edit_dest.best_time_to_visit|default:'' }}" placeholder="e.g. October to March">
+            </div>
+            <div class="dst-field">
+                <label for="dstFile">Upload Image</label>
+                <input type="file" id="dstFile" name="image" accept=".jpg,.jpeg,.png,.webp,.gif">
+            </div>
+            <div class="dst-field">
+                <label for="dstUrl">Or Image URL</label>
+                <input type="url" id="dstUrl" name="image_url" value="{{ edit_dest.image_url|default:'' }}" placeholder="https://images.unsplash.com/...">
+            </div>
+
+            <div class="dst-field span2">
+                <label for="dstShort">Short Description *</label>
+                <textarea id="dstShort" name="short_description" rows="2" required>{{ edit_dest.short_description|default:'' }}</textarea>
+            </div>
+            <div class="dst-field">
+                <label for="dstHigh">Highlights (One per line)</label>
+                <textarea id="dstHigh" name="highlights" rows="2">{{ edit_dest.highlights|default:'' }}</textarea>
+            </div>
+
+            <div class="dst-field full">
+                <label for="dstFull">Full Destination Overview</label>
+                <textarea id="dstFull" name="full_description" rows="2">{{ edit_dest.full_description|default:'' }}</textarea>
+            </div>
+        </div>
+
+        <div class="dst-checks">
+            <label><input type="checkbox" name="is_active" {% if not edit_dest or edit_dest.is_active %}checked{% endif %}> Active</label>
+            <label><input type="checkbox" name="is_featured" {% if not edit_dest or edit_dest.is_featured %}checked{% endif %}> Featured on Home</label>
+        </div>
+
+        <button type="submit" class="adm-btn adm-btn-orange">
+            {% if edit_dest %}Update Destination{% else %}Add Destination{% endif %}
+        </button>
+    </form>
+</div>
+
+<div class="adm-panel">
+    <div class="adm-panel-head">
+        <h2>All Destinations</h2>
+    </div>
+
+    <form method="get" class="adm-toolbar">
+        <input type="search" name="q" value="{{ search_query }}" placeholder="Search destination name or country...">
+        <select name="scope">
+            <option value="all" {% if scope_filter == 'all' %}selected{% endif %}>All Scopes</option>
+            <option value="domestic" {% if scope_filter == 'domestic' %}selected{% endif %}>Domestic</option>
+            <option value="international" {% if scope_filter == 'international' %}selected{% endif %}>International</option>
+        </select>
+        <button type="submit" class="adm-btn">Filter</button>
+    </form>
+
+    <div class="adm-table-wrap">
+        <table class="adm-table">
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Location</th>
+                    <th>Scope</th>
+                    <th>Packages</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for d in page_obj %}
+                <tr>
+                    <td><img src="{{ d.get_image_url }}" alt="{{ d.name }}" class="dst-thumb"></td>
+                    <td><strong>{{ d.name }}</strong></td>
+                    <td>{{ d.location_label }}</td>
+                    <td>{{ d.get_scope_display }}</td>
+                    <td>{{ d.pkg_count }}</td>
+                    <td>
+                        <span class="adm-badge {% if d.is_active %}badge-active{% else %}badge-inactive{% endif %}">
+                            {% if d.is_active %}Active{% else %}Inactive{% endif %}
+                        </span>
+                    </td>
+                    <td>
+                        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                            <a href="?edit={{ d.id }}" class="adm-btn adm-btn-sm">Edit</a>
+                            <form method="post" action="{% url 'admin_destination_toggle' d.id %}" style="display:inline;">
+                                {% csrf_token %}
+                                <button type="submit" class="adm-btn adm-btn-outline adm-btn-sm">
+                                    {% if d.is_active %}Deactivate{% else %}Activate{% endif %}
+                                </button>
+                            </form>
+                            <form method="post" action="{% url 'admin_destination_delete' d.id %}" style="display:inline;" onsubmit="return confirm('Delete destination {{ d.name }}?');">
+                                {% csrf_token %}
+                                <button type="submit" class="adm-btn adm-btn-danger adm-btn-sm">Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="7">No destinations found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% include 'travel/admin/_pagination.html' %}
+</div>
+
+{% endblock %}

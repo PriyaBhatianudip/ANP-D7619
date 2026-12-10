@@ -1,0 +1,203 @@
+/* ==========================================================
+   CUSTOMER REGISTRATION PAGE - Forest Green + Warm Orange
+========================================================== */
+
+.reg-page-section {
+    min-height: calc(100vh - 80px);
+    background: var(--te-cream);
+    padding: 58px 0;
+    display: flex;
+    align-items: center;
+}
+
+.reg-split-card {
+    display: grid;
+    grid-template-columns: 0.9fr 1.15fr;
+    background: white;
+    border: 1px solid var(--te-border);
+    box-shadow: 0 24px 60px rgba(20, 44, 41, 0.08);
+}
+
+.reg-brand-panel {
+    background:
+        linear-gradient(155deg, rgba(20, 44, 41, 0.95), rgba(20, 44, 41, 0.85)),
+        url("https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1200&q=80")
+        center / cover no-repeat;
+    color: white;
+    padding: 46px 38px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.reg-brand-panel h1 {
+    font-family: var(--te-font-serif);
+    font-size: clamp(32px, 4vw, 44px);
+    line-height: 1.15;
+    margin: 10px 0 16px;
+}
+
+.reg-brand-panel h1 em {
+    color: var(--te-peach);
+}
+
+.reg-brand-panel p {
+    color: var(--te-sage);
+    font-size: 13px;
+    line-height: 1.85;
+}
+
+.reg-steps-list {
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.reg-step {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+}
+
+.reg-step span {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--te-orange);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.reg-step strong {
+    display: block;
+    font-size: 13px;
+}
+
+.reg-step small {
+    color: var(--te-sage);
+    font-size: 11px;
+}
+
+.reg-form-panel {
+    padding: 44px;
+    background: var(--te-white);
+}
+
+.reg-form-panel h2 {
+    font-family: var(--te-font-serif);
+    font-size: 32px;
+    color: var(--te-green);
+    margin-bottom: 6px;
+}
+
+.reg-form-sub {
+    color: var(--te-muted);
+    font-size: 13px;
+    margin-bottom: 24px;
+}
+
+.reg-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.reg-field {
+    margin-bottom: 18px;
+}
+
+.reg-field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    color: var(--te-green);
+    margin-bottom: 7px;
+}
+
+.reg-field input {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    border: 1px solid #dfe3da;
+    background: var(--te-cream);
+    color: var(--te-green);
+    font-size: 13px;
+    outline: none;
+    transition: 0.25s;
+}
+
+.reg-field input:focus {
+    border-color: var(--te-orange);
+    background: white;
+}
+
+.reg-terms {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 8px 0 22px;
+    font-size: 12px;
+    color: var(--te-green-mid);
+    cursor: pointer;
+}
+
+.reg-terms input {
+    margin-top: 3px;
+}
+
+.reg-submit-btn {
+    width: 100%;
+    padding: 15px 20px;
+    background: var(--te-orange);
+    color: white;
+    border: none;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.reg-submit-btn:hover {
+    background: var(--te-green);
+}
+
+.reg-footer {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--te-border);
+    font-size: 13px;
+    color: var(--te-muted);
+}
+
+.reg-footer a {
+    color: var(--te-orange);
+    font-weight: 700;
+}
+
+@media (max-width: 880px) {
+    .reg-split-card {
+        grid-template-columns: 1fr;
+    }
+
+    .reg-brand-panel,
+    .reg-form-panel {
+        padding: 30px 22px;
+    }
+}
+
+@media (max-width: 600px) {
+    .reg-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}

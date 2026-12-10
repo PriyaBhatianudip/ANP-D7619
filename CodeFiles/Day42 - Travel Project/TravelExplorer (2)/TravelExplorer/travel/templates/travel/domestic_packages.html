@@ -1,0 +1,89 @@
+{% extends 'travel/base.html' %}
+{% load static %}
+
+{% block title %}Travel Explorer | Domestic Packages{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'travel/css/domestic_packages.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="dom-hero">
+    <div class="dom-hero-overlay"></div>
+    <div class="container dom-hero-content reveal">
+        <span class="te-label te-label-light">INCREDIBLE INDIA GETAWAYS</span>
+        <h1>Domestic <em>Packages.</em></h1>
+        <p>
+            Explore India's most beloved hill stations, sun-kissed beaches, misty tea gardens,
+            and royal heritage cities with complete ease.
+        </p>
+        <div class="dom-hero-tabs">
+            <a href="{% url 'packages' %}" class="dom-tab-btn">All Packages</a>
+            <a href="{% url 'domestic_packages' %}" class="dom-tab-btn active">Domestic Packages</a>
+            <a href="{% url 'international_packages' %}" class="dom-tab-btn">International Packages</a>
+        </div>
+    </div>
+</section>
+
+<section class="dom-filter-section">
+    <div class="container">
+        <form method="get" class="dom-filter-form">
+            <div class="dom-filter-field">
+                <label for="domSearch">Search Domestic Packages</label>
+                <input type="text" id="domSearch" name="q" value="{{ search_query }}" placeholder="Manali, Goa, Jaipur, Munnar...">
+            </div>
+            <div class="dom-filter-field">
+                <label for="domCategory">Category</label>
+                <select id="domCategory" name="category">
+                    <option value="all">All Categories</option>
+                    {% for cat in categories %}
+                    <option value="{{ cat }}" {% if active_category == cat %}selected{% endif %}>{{ cat }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="dom-filter-field">
+                <label for="domSort">Sort By</label>
+                <select id="domSort" name="sort">
+                    <option value="featured" {% if sort_by == 'featured' %}selected{% endif %}>Featured</option>
+                    <option value="price_asc" {% if sort_by == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+                    <option value="price_desc" {% if sort_by == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+                    <option value="duration" {% if sort_by == 'duration' %}selected{% endif %}>Duration</option>
+                </select>
+            </div>
+            <button type="submit" class="dom-filter-submit">Apply Filter</button>
+        </form>
+    </div>
+</section>
+
+<section class="dom-grid-section">
+    <div class="container">
+        <div class="dom-grid">
+            {% for pkg in packages %}
+            <article class="dom-card reveal">
+                <div class="dom-card-img">
+                    <img src="{{ pkg.get_image_url }}" alt="{{ pkg.title }}" loading="lazy">
+                    <span class="dom-badge">{{ pkg.category }}</span>
+                    <span class="dom-days">{{ pkg.duration_label }}</span>
+                </div>
+                <div class="dom-card-body">
+                    <div class="dom-loc">⌖ {{ pkg.location_text }}</div>
+                    <h3>{{ pkg.title }}</h3>
+                    <p>{{ pkg.short_description|truncatewords:22 }}</p>
+                    <div class="dom-card-foot">
+                        <div class="dom-price">₹{{ pkg.price_per_person|floatformat:0 }} <span>/ person</span></div>
+                        <div class="dom-actions">
+                            <a href="{% url 'package_detail' pkg.slug %}" class="dom-btn-outline">Details</a>
+                            <a href="{% url 'book_package' pkg.slug %}" class="dom-btn-fill">Book ↗</a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            {% empty %}
+            <p>No domestic packages match your current filters. <a href="{% url 'domestic_packages' %}" style="color:#e77b4b;font-weight:700;">Reset filters</a></p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

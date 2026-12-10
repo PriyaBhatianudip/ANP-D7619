@@ -1,0 +1,92 @@
+{% extends 'travel/admin/admin_base.html' %}
+{% load static %}
+
+{% block title %}Customer Management | Travel Explorer Admin{% endblock %}
+{% block header_title %}All Registered Customers{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'travel/css/admin_customers.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="adm-panel">
+    <div class="adm-panel-head">
+        <h2>Customer Directory</h2>
+        <span class="cust-count-pill">{{ total_count }} Customer{{ total_count|pluralize }}</span>
+    </div>
+
+    <form method="get" class="adm-toolbar">
+        <input type="search" name="q" value="{{ search_query }}" placeholder="Search by name, email, or mobile...">
+        <select name="status">
+            <option value="all" {% if status_filter == 'all' %}selected{% endif %}>All Accounts</option>
+            <option value="active" {% if status_filter == 'active' %}selected{% endif %}>Active Only</option>
+            <option value="inactive" {% if status_filter == 'inactive' %}selected{% endif %}>Deactivated Only</option>
+        </select>
+        <button type="submit" class="adm-btn">Search / Filter</button>
+        {% if search_query or status_filter != 'all' %}
+        <a href="{% url 'admin_customers' %}" class="adm-btn adm-btn-outline">Reset</a>
+        {% endif %}
+    </form>
+
+    <div class="adm-table-wrap">
+        <table class="adm-table">
+            <thead>
+                <tr>
+                    <th>Customer ID</th>
+                    <th>Name</th>
+                    <th>Email &amp; Mobile</th>
+                    <th>Registered Date</th>
+                    <th>Bookings</th>
+                    <th>Queries</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in page_obj %}
+                <tr>
+                    <td><strong>{{ c.customer_code }}</strong></td>
+                    <td>
+                        <strong>{{ c.full_name }}</strong>
+                        {% if c.city %}<span class="cust-sub">{{ c.city }}, {{ c.country }}</span>{% endif %}
+                    </td>
+                    <td>
+                        {{ c.email }}
+                        <span class="cust-sub">{{ c.mobile }}</span>
+                    </td>
+                    <td>{{ c.created_at|date:"d M Y" }}</td>
+                    <td>{{ c.booking_count }}</td>
+                    <td>{{ c.query_count }}</td>
+                    <td>
+                        <span class="adm-badge {% if c.is_active %}badge-active{% else %}badge-inactive{% endif %}">
+                            {% if c.is_active %}Active{% else %}Inactive{% endif %}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="cust-actions">
+                            <a href="{% url 'admin_customer_detail' c.id %}" class="adm-btn adm-btn-sm">Profile</a>
+                            <form method="post" action="{% url 'admin_customer_toggle' c.id %}" style="display:inline;">
+                                {% csrf_token %}
+                                <button type="submit" class="adm-btn adm-btn-outline adm-btn-sm">
+                                    {% if c.is_active %}Deactivate{% else %}Activate{% endif %}
+                                </button>
+                            </form>
+                            <form method="post" action="{% url 'admin_customer_delete' c.id %}" style="display:inline;" onsubmit="return confirm('Delete customer {{ c.full_name }} and all linked bookings/queries?');">
+                                {% csrf_token %}
+                                <button type="submit" class="adm-btn adm-btn-danger adm-btn-sm">Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="8">No customers matched your search criteria.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% include 'travel/admin/_pagination.html' %}
+</div>
+
+{% endblock %}

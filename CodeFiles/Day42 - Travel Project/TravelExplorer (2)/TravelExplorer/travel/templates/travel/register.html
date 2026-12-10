@@ -1,0 +1,106 @@
+{% extends 'travel/base.html' %}
+{% load static %}
+
+{% block title %}Travel Explorer | Customer Registration{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'travel/css/register.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="reg-page-section">
+    <div class="container">
+        <div class="reg-split-card">
+            <div class="reg-brand-panel">
+                <div>
+                    <span class="te-label te-label-light">JOIN TRAVEL EXPLORER</span>
+                    <h1>Begin Your Next <em>Adventure.</em></h1>
+                    <p>
+                        Create your free customer account to book domestic &amp; international holiday packages,
+                        apply coupon offers, and track every trip in one place.
+                    </p>
+                </div>
+
+                <div class="reg-steps-list">
+                    <div class="reg-step">
+                        <span>01</span>
+                        <div>
+                            <strong>Create Your Profile</strong>
+                            <small>Register with your unique email &amp; mobile number.</small>
+                        </div>
+                    </div>
+                    <div class="reg-step">
+                        <span>02</span>
+                        <div>
+                            <strong>Book &amp; Save with Coupons</strong>
+                            <small>Unlock instant discounts on curated travel packages.</small>
+                        </div>
+                    </div>
+                    <div class="reg-step">
+                        <span>03</span>
+                        <div>
+                            <strong>Track Everything Live</strong>
+                            <small>Monitor booking statuses, payments, and support queries.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reg-form-panel">
+                <span class="te-label">CUSTOMER REGISTRATION</span>
+                <h2>Create your account</h2>
+                <p class="reg-form-sub">Fill in your details below to get started immediately.</p>
+
+                <form method="post" action="{% url 'customer_register' %}">
+                    {% csrf_token %}
+                    {% if next_url %}
+                    <input type="hidden" name="next" value="{{ next_url }}">
+                    {% endif %}
+
+                    <div class="reg-field">
+                        <label for="regFullName">Full Name *</label>
+                        <input type="text" id="regFullName" name="full_name" value="{{ form_data.full_name }}" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="reg-row">
+                        <div class="reg-field">
+                            <label for="regEmail">Email Address *</label>
+                            <input type="email" id="regEmail" name="email" value="{{ form_data.email }}" placeholder="you@example.com" required>
+                        </div>
+                        <div class="reg-field">
+                            <label for="regMobile">Mobile Number *</label>
+                            <input type="tel" id="regMobile" name="mobile" value="{{ form_data.mobile }}" placeholder="10-digit mobile number" required>
+                        </div>
+                    </div>
+
+                    <div class="reg-row">
+                        <div class="reg-field">
+                            <label for="regPassword">Password *</label>
+                            <input type="password" id="regPassword" name="password" placeholder="Minimum 8 characters" minlength="8" required>
+                        </div>
+                        <div class="reg-field">
+                            <label for="regConfirmPassword">Confirm Password *</label>
+                            <input type="password" id="regConfirmPassword" name="confirm_password" placeholder="Re-enter password" minlength="8" required>
+                        </div>
+                    </div>
+
+                    <label class="reg-terms">
+                        <input type="checkbox" name="terms" {% if form_data.terms %}checked{% endif %} required>
+                        <span>I agree to the Travel Explorer Terms &amp; Conditions and Privacy Policy for booking and account management.</span>
+                    </label>
+
+                    <button type="submit" class="reg-submit-btn">
+                        Register &amp; Go to Dashboard <span>↗</span>
+                    </button>
+                </form>
+
+                <div class="reg-footer">
+                    Already registered? <a href="{% url 'customer_login' %}">Sign in to your account →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,240 @@
+{% extends 'travel/base.html' %}
+{% load static %}
+
+{% block title %}Travel Explorer | Discover &amp; Book Unforgettable Journeys{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'travel/css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="home-hero">
+    <div class="home-hero-overlay"></div>
+    <div class="container home-hero-content reveal">
+        <span class="te-label te-label-light">DISCOVER • TRAVEL • EXPERIENCE</span>
+        <h1>
+            Find Your Perfect<br>
+            <em>Holiday Package.</em>
+        </h1>
+        <p>
+            From snow-dusted Himalayan valleys and serene Indian coastlines to iconic international
+            escapes, explore curated travel packages built around comfort and discovery.
+        </p>
+        <div class="home-hero-actions">
+            <a href="{% url 'packages' %}" class="home-primary-btn">
+                Explore Packages <span>↗</span>
+            </a>
+            <a href="{% url 'destinations' %}" class="home-outline-btn">
+                View Destinations <span>→</span>
+            </a>
+        </div>
+    </div>
+    <div class="home-hero-bottom">
+        <span>TRAVEL MORE · WORRY LESS</span>
+        <span>YOUR NEXT JOURNEY STARTS HERE</span>
+    </div>
+</section>
+
+<section class="home-scope-strip">
+    <div class="container home-scope-grid">
+        <a href="{% url 'domestic_packages' %}" class="home-scope-card reveal">
+            <div>
+                <span>INCREDIBLE INDIA</span>
+                <h3>Domestic Packages</h3>
+                <p>Manali, Goa, Rajasthan, Munnar &amp; more</p>
+            </div>
+            <div class="home-scope-arrow">↗</div>
+        </a>
+
+        <a href="{% url 'international_packages' %}" class="home-scope-card reveal">
+            <div>
+                <span>GLOBAL ESCAPES</span>
+                <h3>International Packages</h3>
+                <p>Bali, Swiss Alps, Dubai, Maldives &amp; more</p>
+            </div>
+            <div class="home-scope-arrow">↗</div>
+        </a>
+
+        <a href="{% url 'offers' %}" class="home-scope-card reveal">
+            <div>
+                <span>EXCLUSIVE SAVINGS</span>
+                <h3>Offers &amp; Coupons</h3>
+                <p>Apply instant discounts on your booking</p>
+            </div>
+            <div class="home-scope-arrow">%</div>
+        </a>
+    </div>
+</section>
+
+<section class="home-packages-section section-pad" id="packages">
+    <div class="container">
+        <div class="home-section-head reveal">
+            <div>
+                <span class="te-label">OUR BEST TRAVEL DEALS</span>
+                <h2>Featured Holiday <em>Packages.</em></h2>
+                <p>Handpicked domestic and international itineraries with transparent pricing and instant booking.</p>
+            </div>
+            <a href="{% url 'packages' %}" class="home-text-link">View All Packages →</a>
+        </div>
+
+        <div class="pkg-grid">
+            {% for pkg in featured_packages %}
+            <article class="pkg-card {% if pkg.is_popular %}pkg-popular-card{% endif %} reveal">
+                <div class="pkg-image">
+                    <img src="{{ pkg.get_image_url }}" alt="{{ pkg.title }}" loading="lazy">
+                    <span class="pkg-category">{{ pkg.category }}</span>
+                    <span class="pkg-days">{{ pkg.duration_label }}</span>
+                    {% if pkg.is_popular %}
+                    <span class="pkg-popular">POPULAR CHOICE</span>
+                    {% endif %}
+                </div>
+
+                <div class="pkg-card-body">
+                    <div class="pkg-location">⌖ {{ pkg.location_text }}</div>
+                    <h3>{{ pkg.title }}</h3>
+                    <p class="pkg-description">{{ pkg.short_description|truncatewords:24 }}</p>
+
+                    <div class="pkg-features">
+                        {% for item in pkg.highlights_list|slice:":3" %}
+                        <span>✓ {{ item }}</span>
+                        {% endfor %}
+                    </div>
+
+                    <div class="pkg-divider"></div>
+
+                    <div class="pkg-price-row">
+                        <div>
+                            <small>STARTING PRICE</small>
+                            <div class="pkg-price">₹{{ pkg.price_per_person|floatformat:0 }} <span>/ person</span></div>
+                        </div>
+                        <div class="pkg-duration">
+                            <strong>{{ pkg.duration_days }}</strong>
+                            <span>Days</span>
+                        </div>
+                    </div>
+
+                    <div class="pkg-card-actions">
+                        <a href="{% url 'package_detail' pkg.slug %}" class="pkg-detail-btn">View Details</a>
+                        <a href="{% url 'book_package' pkg.slug %}" class="pkg-book-btn">Book Now <span>↗</span></a>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="home-destinations-section section-pad">
+    <div class="container">
+        <div class="home-section-head reveal">
+            <div>
+                <span class="te-label">PLACES WORTH EXPLORING</span>
+                <h2>Iconic <em>Destinations.</em></h2>
+                <p>Discover serene mountains, royal heritage cities, and sun-soaked coastal retreats.</p>
+            </div>
+            <a href="{% url 'destinations' %}" class="home-text-link">Explore All Destinations →</a>
+        </div>
+
+        <div class="home-dest-grid">
+            {% for dest in featured_destinations %}
+            <article class="home-dest-card reveal">
+                <div class="home-dest-img">
+                    <img src="{{ dest.get_image_url }}" alt="{{ dest.name }}" loading="lazy">
+                    <span>{{ dest.location_label }}</span>
+                </div>
+                <div class="home-dest-body">
+                    <h3>{{ dest.name }}</h3>
+                    <p>{{ dest.short_description|truncatewords:20 }}</p>
+                    <a href="{% url 'destination_detail' dest.slug %}" class="home-text-link">
+                        Discover {{ dest.name }} →
+                    </a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% if active_offers %}
+<section class="home-offers-section section-pad">
+    <div class="container">
+        <div class="home-section-head reveal">
+            <div>
+                <span class="te-label te-label-light">EXCLUSIVE TRAVEL OFFERS</span>
+                <h2>Save More on Your <em>Next Trip.</em></h2>
+                <p>Copy any active coupon code below and apply it directly on the booking checkout page.</p>
+            </div>
+            <a href="{% url 'offers' %}" class="home-text-link">All Active Offers →</a>
+        </div>
+
+        <div class="home-offers-grid">
+            {% for offer in active_offers %}
+            <div class="home-offer-card reveal">
+                <span class="home-offer-badge">{{ offer.discount_badge }}</span>
+                <div>
+                    <h3>{{ offer.title }}</h3>
+                    <p>{{ offer.description }}</p>
+                </div>
+                <div class="home-offer-code-row">
+                    <code>{{ offer.coupon_code }}</code>
+                    <button type="button" class="home-copy-btn" data-copy-code="{{ offer.coupon_code }}">Copy Code</button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<section class="pkg-inclusions section-pad">
+    <div class="container">
+        <div class="home-section-head center reveal">
+            <span class="te-label">TRAVEL WITH COMFORT</span>
+            <h2>What You Can <em>Experience.</em></h2>
+            <p>Make your journey more comfortable, seamless, and memorable.</p>
+        </div>
+
+        <div class="pkg-inclusion-grid">
+            <div class="pkg-inclusion-card reveal">
+                <div class="pkg-icon">⌂</div>
+                <h3>Hotel Accommodation</h3>
+                <p>Thoughtfully vetted stays and boutique resorts included in every package.</p>
+            </div>
+            <div class="pkg-inclusion-card reveal">
+                <div class="pkg-icon">✈</div>
+                <h3>Seamless Planning</h3>
+                <p>Clear day-by-day itineraries with instant booking confirmation and tracking.</p>
+            </div>
+            <div class="pkg-inclusion-card reveal">
+                <div class="pkg-icon">⌖</div>
+                <h3>Guided Sightseeing</h3>
+                <p>Explore iconic landmarks, hidden gems, and authentic cultural experiences.</p>
+            </div>
+            <div class="pkg-inclusion-card reveal">
+                <div class="pkg-icon">♡</div>
+                <h3>Dedicated Support</h3>
+                <p>Track queries and receive direct assistance from our travel specialists.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="pkg-experience">
+    <div class="pkg-experience-overlay"></div>
+    <div class="container pkg-experience-content reveal">
+        <span class="te-label te-label-light">MAKE EVERY MOMENT COUNT</span>
+        <h2>
+            Travel is the only thing<br>
+            you buy that makes you <em>richer.</em>
+        </h2>
+        <p>
+            Discover new destinations, meet new people and create memories that last a lifetime.
+        </p>
+        <a href="{% url 'booking' %}" class="home-primary-btn">
+            Book Your Journey <span>↗</span>
+        </a>
+    </div>
+</section>
+
+{% endblock %}

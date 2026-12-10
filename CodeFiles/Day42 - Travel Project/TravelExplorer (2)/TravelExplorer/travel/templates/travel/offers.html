@@ -1,0 +1,74 @@
+{% extends 'travel/base.html' %}
+{% load static %}
+
+{% block title %}Travel Explorer | Offers &amp; Discounts{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'travel/css/offers.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="offers-hero">
+    <div class="offers-hero-overlay"></div>
+    <div class="container offers-hero-content reveal">
+        <span class="te-label te-label-light">SEASONAL DEALS &amp; COUPONS</span>
+        <h1>Offers &amp; <em>Discounts.</em></h1>
+        <p>
+            Unlock instant savings on domestic and international travel packages. Copy a live coupon
+            code and apply it during checkout.
+        </p>
+    </div>
+</section>
+
+<section class="offers-section section-pad">
+    <div class="container">
+        {% if offers %}
+        <div class="offers-grid">
+            {% for offer in offers %}
+            <article class="offer-card reveal">
+                <div class="offer-top-row">
+                    <span class="offer-discount-pill">{{ offer.discount_badge }}</span>
+                    <span class="offer-expiry">Valid till {{ offer.expiry_date|date:"d M Y" }}</span>
+                </div>
+
+                <h3>{{ offer.title }}</h3>
+                <p>{{ offer.description }}</p>
+
+                <div class="offer-meta-box">
+                    <span><strong>Min. Booking:</strong> ₹{{ offer.min_booking_amount|floatformat:0 }}</span>
+                    {% if offer.max_discount_amount %}
+                    <span><strong>Max Discount:</strong> ₹{{ offer.max_discount_amount|floatformat:0 }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="offer-coupon-bar">
+                    <code>{{ offer.coupon_code }}</code>
+                    <button type="button" class="offer-copy-btn" data-copy-code="{{ offer.coupon_code }}">
+                        Copy Code
+                    </button>
+                </div>
+
+                {% if offer.terms_conditions %}
+                <div class="offer-terms">
+                    <strong>Terms:</strong> {{ offer.terms_conditions }}
+                </div>
+                {% endif %}
+
+                <a href="{% url 'booking' %}?coupon={{ offer.coupon_code|urlencode }}" class="offer-apply-link">
+                    Use Coupon on Booking <span>↗</span>
+                </a>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="offers-empty">
+            <h3>No active promotional offers right now</h3>
+            <p style="margin:10px 0 20px;color:#71807b;">Check back soon or browse our curated holiday packages.</p>
+            <a href="{% url 'packages' %}" class="offer-apply-link" style="display:inline-flex;">Browse Packages ↗</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}

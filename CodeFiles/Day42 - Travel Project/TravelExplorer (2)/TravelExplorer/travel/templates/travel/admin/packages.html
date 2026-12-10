@@ -1,0 +1,96 @@
+{% extends 'travel/admin/admin_base.html' %}
+{% load static %}
+
+{% block title %}Travel Packages | Travel Explorer Admin{% endblock %}
+{% block header_title %}All Travel Packages{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'travel/css/admin_packages.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="adm-panel">
+    <div class="adm-panel-head">
+        <h2>Package Inventory ({{ total_count }})</h2>
+        <a href="{% url 'admin_package_add' %}" class="adm-btn adm-btn-orange">+ Add New Package</a>
+    </div>
+
+    <form method="get" class="adm-toolbar">
+        <input type="search" name="q" value="{{ search_query }}" placeholder="Search package title, destination, category...">
+        <select name="type">
+            <option value="all" {% if pkg_type == 'all' %}selected{% endif %}>All Scopes</option>
+            <option value="domestic" {% if pkg_type == 'domestic' %}selected{% endif %}>Domestic</option>
+            <option value="international" {% if pkg_type == 'international' %}selected{% endif %}>International</option>
+        </select>
+        <select name="status">
+            <option value="all" {% if status_filter == 'all' %}selected{% endif %}>All Statuses</option>
+            <option value="active" {% if status_filter == 'active' %}selected{% endif %}>Active</option>
+            <option value="inactive" {% if status_filter == 'inactive' %}selected{% endif %}>Inactive</option>
+        </select>
+        <button type="submit" class="adm-btn">Filter</button>
+    </form>
+
+    <div class="adm-table-wrap">
+        <table class="adm-table">
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Package Title</th>
+                    <th>Destination</th>
+                    <th>Scope &amp; Duration</th>
+                    <th>Price / Person</th>
+                    <th>Slots</th>
+                    <th>Bookings</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pkg in page_obj %}
+                <tr>
+                    <td><img src="{{ pkg.get_image_url }}" alt="{{ pkg.title }}" class="apkg-thumb"></td>
+                    <td>
+                        <strong>{{ pkg.title }}</strong>
+                        <span class="apkg-sub">{{ pkg.category }}</span>
+                    </td>
+                    <td>{{ pkg.destination.name }}</td>
+                    <td>
+                        {{ pkg.get_package_type_display }}
+                        <span class="apkg-sub">{{ pkg.duration_label }}</span>
+                    </td>
+                    <td><strong>₹{{ pkg.price_per_person|floatformat:0 }}</strong></td>
+                    <td>{{ pkg.available_slots }}</td>
+                    <td>{{ pkg.booking_count }}</td>
+                    <td>
+                        <span class="adm-badge {% if pkg.is_active %}badge-active{% else %}badge-inactive{% endif %}">
+                            {% if pkg.is_active %}Active{% else %}Inactive{% endif %}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="apkg-actions">
+                            <a href="{% url 'admin_package_edit' pkg.id %}" class="adm-btn adm-btn-sm">Edit</a>
+                            <form method="post" action="{% url 'admin_package_toggle' pkg.id %}" style="display:inline;">
+                                {% csrf_token %}
+                                <button type="submit" class="adm-btn adm-btn-outline adm-btn-sm">
+                                    {% if pkg.is_active %}Deactivate{% else %}Activate{% endif %}
+                                </button>
+                            </form>
+                            <form method="post" action="{% url 'admin_package_delete' pkg.id %}" style="display:inline;" onsubmit="return confirm('Delete package {{ pkg.title }}?');">
+                                {% csrf_token %}
+                                <button type="submit" class="adm-btn adm-btn-danger adm-btn-sm">Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="9">No travel packages found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% include 'travel/admin/_pagination.html' %}
+</div>
+
+{% endblock %}

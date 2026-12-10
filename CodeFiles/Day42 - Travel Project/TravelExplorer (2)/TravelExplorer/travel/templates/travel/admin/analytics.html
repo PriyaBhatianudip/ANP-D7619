@@ -1,0 +1,125 @@
+{% extends 'travel/admin/admin_base.html' %}
+{% load static %}
+
+{% block title %}Analytics | Travel Explorer Admin{% endblock %}
+{% block header_title %}Travel Analytics{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'travel/css/admin_analytics.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="anl-kpi-grid">
+    <div class="anl-kpi-card">
+        <small>Active Booking Revenue</small>
+        <strong>₹{{ total_revenue|floatformat:0 }}</strong>
+    </div>
+    <div class="anl-kpi-card">
+        <small>Collected Paid Revenue</small>
+        <strong>₹{{ paid_revenue|floatformat:0 }}</strong>
+    </div>
+    <div class="anl-kpi-card">
+        <small>Total Coupon Discounts</small>
+        <strong>₹{{ total_discount|floatformat:0 }}</strong>
+    </div>
+    <div class="anl-kpi-card">
+        <small>Catalog Size</small>
+        <strong>{{ total_packages }} Pkgs / {{ total_destinations }} Dest</strong>
+    </div>
+</div>
+
+<div class="anl-grid">
+    <div class="adm-panel">
+        <div class="adm-panel-head">
+            <h2>Booking Status Breakdown</h2>
+        </div>
+        {% for item in status_breakdown %}
+        <div class="anl-bar-row">
+            <div class="anl-bar-label">
+                <span>{{ item.label }}</span>
+                <span>{{ item.count }} ({{ item.percent }}%)</span>
+            </div>
+            <div class="anl-bar-track">
+                <div class="anl-bar-fill" style="width:{{ item.percent }}%;"></div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="adm-panel">
+        <div class="adm-panel-head">
+            <h2>Domestic vs International Bookings</h2>
+        </div>
+        <div class="anl-scope-cards">
+            <div class="anl-scope-box">
+                <strong>{{ domestic_count }}</strong>
+                <span>Domestic Bookings</span>
+            </div>
+            <div class="anl-scope-box">
+                <strong>{{ international_count }}</strong>
+                <span>International Bookings</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="anl-grid">
+    <div class="adm-panel">
+        <div class="adm-panel-head">
+            <h2>Top Performing Packages</h2>
+        </div>
+        <div class="adm-table-wrap">
+            <table class="adm-table">
+                <thead>
+                    <tr>
+                        <th>Package</th>
+                        <th>Type</th>
+                        <th>Bookings</th>
+                        <th>Revenue</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for pkg in top_packages %}
+                    <tr>
+                        <td><strong>{{ pkg.title }}</strong></td>
+                        <td>{{ pkg.get_package_type_display }}</td>
+                        <td>{{ pkg.booking_count }}</td>
+                        <td>₹{{ pkg.revenue|default:0|floatformat:0 }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="adm-panel">
+        <div class="adm-panel-head">
+            <h2>Coupon Performance</h2>
+        </div>
+        <div class="adm-table-wrap">
+            <table class="adm-table">
+                <thead>
+                    <tr>
+                        <th>Coupon Code</th>
+                        <th>Offer</th>
+                        <th>Uses</th>
+                        <th>Total Saved</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for o in top_offers %}
+                    <tr>
+                        <td><strong>{{ o.coupon_code }}</strong></td>
+                        <td>{{ o.title }}</td>
+                        <td>{{ o.uses }}</td>
+                        <td>₹{{ o.total_saved|default:0|floatformat:0 }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

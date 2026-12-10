@@ -1,0 +1,195 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Travel Explorer{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'travel/css/common.css' %}">
+    {% block page_css %}{% endblock %}
+</head>
+<body>
+
+<nav class="travel-navbar" id="travelNavbar">
+    <div class="nav-container">
+        <a href="{% url 'home' %}" class="nav-logo">
+            <span class="nav-logo-icon">✦</span>
+            <span>Travel<span class="logo-highlight">Explorer</span></span>
+        </a>
+
+        <div class="nav-links" id="navLinks">
+            <a href="{% url 'home' %}" class="nav-link">Home</a>
+            <a href="{% url 'destinations' %}" class="nav-link">Destinations</a>
+
+            <div class="nav-dropdown">
+                <a href="{% url 'packages' %}" class="nav-link nav-dropdown-trigger">
+                    Packages <small>▾</small>
+                </a>
+                <div class="nav-dropdown-menu">
+                    <a href="{% url 'packages' %}">All Travel Packages</a>
+                    <a href="{% url 'domestic_packages' %}">Domestic Packages</a>
+                    <a href="{% url 'international_packages' %}">International Packages</a>
+                </div>
+            </div>
+
+            <a href="{% url 'offers' %}" class="nav-link">Offers</a>
+            <a href="{% url 'about' %}" class="nav-link">About</a>
+            <a href="{% url 'contact' %}" class="nav-link">Contact</a>
+
+            <div class="nav-auth-group">
+                {% if request.user.is_authenticated and request.user.customer_profile %}
+                    <a href="{% url 'customer_dashboard' %}" class="nav-ghost-btn">
+                        My Dashboard
+                    </a>
+                    <a href="{% url 'booking' %}" class="nav-book-btn">
+                        Book Trip <span>↗</span>
+                    </a>
+                {% elif request.user.is_authenticated and request.user.is_staff %}
+                    <a href="{% url 'admin_dashboard' %}" class="nav-ghost-btn">
+                        Admin Panel
+                    </a>
+                    <a href="{% url 'booking' %}" class="nav-book-btn">
+                        Book Trip <span>↗</span>
+                    </a>
+                {% else %}
+                    <a href="{% url 'customer_login' %}" class="nav-ghost-btn">
+                        Login
+                    </a>
+                    <a href="{% url 'customer_register' %}" class="nav-book-btn">
+                        Register <span>↗</span>
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+
+        <button class="nav-toggle" id="navToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="navLinks">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</nav>
+
+{% if messages %}
+<div class="te-messages-bar">
+    <div class="container te-alert-stack">
+        {% for message in messages %}
+        <div class="te-alert te-alert-{{ message.tags|default:'info' }}" role="alert">
+            <span>{{ message }}</span>
+            <button type="button" class="te-alert-close" aria-label="Close alert">&times;</button>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="travel-footer">
+    <div class="footer-glow footer-glow-one"></div>
+    <div class="footer-glow footer-glow-two"></div>
+
+    <div class="container">
+        <div class="footer-main">
+            <div class="footer-about">
+                <a href="{% url 'home' %}" class="footer-logo">
+                    <span class="logo-icon">✦</span>
+                    <span>Travel<span>Explorer</span></span>
+                </a>
+                <p>
+                    Discover beautiful destinations, explore amazing cultures and create unforgettable memories.
+                    Your next adventure begins with us.
+                </p>
+                <div class="footer-socials">
+                    <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+                    <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube">▶</a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'destinations' %}">Destinations</a></li>
+                    <li><a href="{% url 'packages' %}">All Packages</a></li>
+                    <li><a href="{% url 'domestic_packages' %}">Domestic Packages</a></li>
+                    <li><a href="{% url 'international_packages' %}">International Packages</a></li>
+                    <li><a href="{% url 'offers' %}">Offers &amp; Discounts</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Traveller Portal</h3>
+                <ul>
+                    <li><a href="{% url 'booking' %}">Book a Holiday</a></li>
+                    <li><a href="{% url 'customer_login' %}">Customer Login</a></li>
+                    <li><a href="{% url 'customer_register' %}">Create Account</a></li>
+                    <li><a href="{% url 'customer_dashboard' %}">Customer Dashboard</a></li>
+                    <li><a href="{% url 'about' %}">About Us</a></li>
+                    <li><a href="{% url 'contact' %}">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column footer-contact">
+                <h3>Get In Touch</h3>
+                <div class="contact-detail">
+                    <span class="contact-symbol">✉</span>
+                    <div>
+                        <small>Email Address</small>
+                        <a href="mailto:hello@travelexplorer.example">hello@travelexplorer.example</a>
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <span class="contact-symbol">☎</span>
+                    <div>
+                        <small>Phone Number</small>
+                        <a href="tel:+919876543210">+91 98765 43210</a>
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <span class="contact-symbol">⌖</span>
+                    <div>
+                        <small>Office Address</small>
+                        <p>Connaught Place, New Delhi, India</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-cta">
+            <div>
+                <span class="footer-tag">YOUR NEXT ADVENTURE AWAITS</span>
+                <h2>Let's explore somewhere <em>beautiful.</em></h2>
+            </div>
+            <a href="{% url 'packages' %}" class="footer-cta-btn">
+                Explore Packages <span>↗</span>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© <span id="footer-year">2026</span> Travel Explorer. All Rights Reserved.</p>
+            <div class="footer-legal">
+                <a href="{% url 'about' %}">About Us</a>
+                <a href="{% url 'contact' %}">Support</a>
+                <a href="{% url 'offers' %}">Special Offers</a>
+                <a href="{% url 'admin_login' %}">Admin Portal</a>
+            </div>
+            <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+        </div>
+    </div>
+</footer>
+
+<script src="{% static 'travel/js/main.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

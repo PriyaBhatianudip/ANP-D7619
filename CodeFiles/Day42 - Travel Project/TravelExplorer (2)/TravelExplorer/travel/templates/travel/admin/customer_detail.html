@@ -1,0 +1,129 @@
+{% extends 'travel/admin/admin_base.html' %}
+{% load static %}
+
+{% block title %}{{ customer.full_name }} | Customer Profile{% endblock %}
+{% block header_title %}Customer Profile — {{ customer.customer_code }}{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'travel/css/admin_customer_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<a href="{% url 'admin_customers' %}" class="cdet-back">← Back to All Customers</a>
+
+<div class="cdet-header-card">
+    <div>
+        <span style="color:#e99a72;font-size:10px;font-weight:700;letter-spacing:1.5px;">REGISTERED CUSTOMER</span>
+        <h2>{{ customer.full_name }}</h2>
+        <p>{{ customer.email }} · {{ customer.mobile }} · Joined {{ customer.created_at|date:"d M Y" }}</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <form method="post" action="{% url 'admin_customer_toggle' customer.id %}">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{% url 'admin_customer_detail' customer.id %}">
+            <button type="submit" class="adm-btn adm-btn-orange">
+                {% if customer.is_active %}Deactivate Account{% else %}Activate Account{% endif %}
+            </button>
+        </form>
+        <form method="post" action="{% url 'admin_customer_delete' customer.id %}" onsubmit="return confirm('Permanently delete {{ customer.full_name }}?');">
+            {% csrf_token %}
+            <button type="submit" class="adm-btn adm-btn-danger">Delete Customer</button>
+        </form>
+    </div>
+</div>
+
+<div class="adm-panel">
+    <div class="adm-panel-head">
+        <h2>Registration Details</h2>
+        <span class="adm-badge {% if customer.is_active %}badge-active{% else %}badge-inactive{% endif %}">
+            {% if customer.is_active %}Active Account{% else %}Deactivated{% endif %}
+        </span>
+    </div>
+    <div class="cdet-info-grid">
+        <div class="cdet-info-box"><small>Customer Code</small><strong>{{ customer.customer_code }}</strong></div>
+        <div class="cdet-info-box"><small>Email Address</small><strong>{{ customer.email }}</strong></div>
+        <div class="cdet-info-box"><small>Mobile Number</small><strong>{{ customer.mobile }}</strong></div>
+        <div class="cdet-info-box"><small>Registration Date</small><strong>{{ customer.created_at|date:"d M Y, h:i A" }}</strong></div>
+        <div class="cdet-info-box"><small>City / Country</small><strong>{{ customer.city|default:"-" }}, {{ customer.country|default:"India" }}</strong></div>
+        <div class="cdet-info-box"><small>Total Bookings</small><strong>{{ bookings|length }}</strong></div>
+        <div class="cdet-info-box"><small>Total Queries</small><strong>{{ queries|length }}</strong></div>
+        <div class="cdet-info-box"><small>Total Spent</small><strong>₹{{ total_spent|floatformat:0 }}</strong></div>
+    </div>
+    {% if customer.address %}
+    <div class="cdet-info-box" style="margin-top:16px;">
+        <small>Address</small>
+        <strong>{{ customer.address }}</strong>
+    </div>
+    {% endif %}
+</div>
+
+<div class="adm-panel">
+    <div class="adm-panel-head">
+        <h2>Booking History</h2>
+    </div>
+    <div class="adm-table-wrap">
+        <table class="adm-table">
+            <thead>
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Package</th>
+                    <th>Travel Date</th>
+                    <th>Travellers</th>
+                    <th>Final Amount</th>
+                    <th>Booking Status</th>
+                    <th>Payment</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for b in bookings %}
+                <tr>
+                    <td><strong>{{ b.booking_id }}</strong></td>
+                    <td>{{ b.package.title }}</td>
+                    <td>{{ b.travel_date|date:"d M Y" }}</td>
+                    <td>{{ b.travellers }}</td>
+                    <td><strong>₹{{ b.final_amount|floatformat:0 }}</strong></td>
+                    <td><span class="adm-badge badge-{{ b.booking_status|lower }}">{{ b.booking_status }}</span></td>
+                    <td><span class="adm-badge badge-{{ b.payment_status|lower }}">{{ b.payment_status }}</span></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="7">No bookings placed by this customer yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="adm-panel">
+    <div class="adm-panel-head">
+        <h2>Customer Queries</h2>
+    </div>
+    <div class="adm-table-wrap">
+        <table class="adm-table">
+            <thead>
+                <tr>
+                    <th>Query Code</th>
+                    <th>Subject</th>
+                    <th>Description</th>
+                    <th>Submitted</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for q in queries %}
+                <tr>
+                    <td><strong>{{ q.query_code }}</strong></td>
+                    <td>{{ q.subject }}</td>
+                    <td>{{ q.description|truncatewords:18 }}</td>
+                    <td>{{ q.created_at|date:"d M Y" }}</td>
+                    <td><span class="adm-badge badge-{{ q.status|lower|slugify }}">{{ q.status }}</span></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5">No queries submitted by this customer.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

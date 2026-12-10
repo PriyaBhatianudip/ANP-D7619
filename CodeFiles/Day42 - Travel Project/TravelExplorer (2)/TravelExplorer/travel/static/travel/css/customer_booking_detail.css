@@ -1,0 +1,142 @@
+/* ==========================================================
+   CUSTOMER BOOKING DETAIL PAGE - Forest Green + Warm Orange
+========================================================== */
+
+.cbd-section {
+    background: var(--te-cream);
+    padding: 54px 0 84px;
+}
+
+.cbd-back {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--te-green);
+    margin-bottom: 20px;
+}
+
+.cbd-back:hover {
+    color: var(--te-orange);
+}
+
+.cbd-card {
+    background: white;
+    border: 1px solid var(--te-border);
+    padding: 36px;
+}
+
+.cbd-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+    border-bottom: 1px solid var(--te-border);
+    padding-bottom: 22px;
+    margin-bottom: 26px;
+}
+
+.cbd-top h1 {
+    font-family: var(--te-font-serif);
+    font-size: 34px;
+    color: var(--te-green);
+}
+
+.cbd-badges {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.cbd-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.cbd-box {
+    background: var(--te-cream);
+    border: 1px solid var(--te-border);
+    padding: 16px;
+}
+
+.cbd-box small {
+    display: block;
+    font-size: 10px;
+    color: var(--te-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.cbd-box strong {
+    font-size: 15px;
+    color: var(--te-green);
+}
+
+.cbd-fare-box {
+    background: var(--te-green);
+    color: white;
+    padding: 26px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.cbd-fare-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+}
+
+.cbd-fare-items small {
+    display: block;
+    font-size: 10px;
+    color: var(--te-sage);
+    text-transform: uppercase;
+}
+
+.cbd-fare-items strong {
+    font-size: 20px;
+}
+
+.cbd-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+}
+
+.cbd-pay-btn {
+    padding: 13px 22px;
+    background: var(--te-orange);
+    color: white;
+    border: none;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cbd-cancel-btn {
+    padding: 12px 20px;
+    background: #fceaea;
+    color: #9b3030;
+    border: 1px solid #edc3c3;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+@media (max-width: 780px) {
+    .cbd-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cbd-card {
+        padding: 22px 18px;
+    }
+}

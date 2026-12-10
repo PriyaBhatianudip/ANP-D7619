@@ -35,4 +35,4 @@ Connect html pages
 To connect with html pages, we can use the following steps
 1. create  a page inside the templates folder inside the student app. For doing this, we should follow this path:-
 	studentapp  -> templates/studentapp/htmlfiles.html
-2. 
+

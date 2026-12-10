@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Travel Explorer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'travel/css/admin_login.css' %}">
+</head>
+<body>
+
+<div class="al-card">
+    <a href="{% url 'home' %}" class="al-brand" style="text-decoration:none;">
+        <span class="al-brand-icon">✦</span>
+        <span>Travel<span>Explorer</span></span>
+    </a>
+
+    <span class="al-label">RESTRICTED ADMINISTRATOR PORTAL</span>
+    <h1>Admin Sign In</h1>
+    <p class="al-sub">Authorized Travel Explorer staff access only.</p>
+
+    {% if messages %}
+        {% for message in messages %}
+        <div class="al-alert {{ message.tags|default:'info' }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="post" action="{% url 'admin_login' %}">
+        {% csrf_token %}
+        {% if next_url %}
+        <input type="hidden" name="next" value="{{ next_url }}">
+        {% endif %}
+
+        <div class="al-field">
+            <label for="admUsername">Admin Username or Email *</label>
+            <input type="text" id="admUsername" name="username" value="{{ username_or_email }}" placeholder="admin or admin@travelexplorer.example" required autofocus>
+        </div>
+
+        <div class="al-field">
+            <label for="admPassword">Password *</label>
+            <input type="password" id="admPassword" name="password" placeholder="Enter admin password" required>
+        </div>
+
+        <label class="al-remember">
+            <input type="checkbox" name="remember_me">
+            Keep me signed in on this device
+        </label>
+
+        <button type="submit" class="al-submit">
+            Sign In to Admin Panel <span>↗</span>
+        </button>
+    </form>
+
+    <div class="al-footer">
+        <a href="{% url 'home' %}">← Back to Website</a>
+        <a href="{% url 'customer_login' %}" style="color:#142c29;">Customer Login</a>
+    </div>
+</div>
+
+</body>
+</html>

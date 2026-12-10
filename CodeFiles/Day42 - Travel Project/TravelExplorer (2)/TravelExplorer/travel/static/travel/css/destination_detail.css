@@ -1,0 +1,335 @@
+/* ==========================================================
+   DESTINATION DETAILS PAGE - Forest Green + Warm Orange Theme
+========================================================== */
+
+.dest-detail-hero {
+    min-height: 460px;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 60px 0 48px;
+    color: white;
+    background-size: cover;
+    background-position: center;
+}
+
+.dest-detail-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(20, 44, 41, 0.35) 0%,
+        rgba(20, 44, 41, 0.9) 100%
+    );
+}
+
+.dest-detail-hero-inner {
+    position: relative;
+    z-index: 2;
+}
+
+.dest-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.78);
+    margin-bottom: 16px;
+}
+
+.dest-breadcrumb a:hover {
+    color: var(--te-peach);
+}
+
+.dest-detail-hero h1 {
+    font-family: var(--te-font-serif);
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.1;
+    margin-bottom: 14px;
+}
+
+.dest-detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+}
+
+.dest-meta-chip {
+    padding: 7px 14px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+}
+
+.dest-meta-chip.accent {
+    background: var(--te-orange);
+    border-color: var(--te-orange);
+}
+
+.dest-overview-section {
+    background: var(--te-cream);
+}
+
+.dest-overview-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 48px;
+    align-items: start;
+}
+
+.dest-overview-copy h2 {
+    font-family: var(--te-font-serif);
+    font-size: 36px;
+    color: var(--te-green);
+    margin-bottom: 18px;
+}
+
+.dest-overview-copy h2 em {
+    color: var(--te-orange);
+}
+
+.dest-overview-copy p {
+    color: var(--te-muted);
+    font-size: 14px;
+    line-height: 1.95;
+    margin-bottom: 16px;
+}
+
+.dest-highlights-box {
+    background: white;
+    border: 1px solid var(--te-border);
+    padding: 30px;
+}
+
+.dest-highlights-box h3 {
+    font-family: var(--te-font-serif);
+    font-size: 24px;
+    color: var(--te-green);
+    margin-bottom: 18px;
+}
+
+.dest-highlights-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.dest-highlights-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--te-green-mid);
+}
+
+.dest-highlights-list li span {
+    color: var(--te-orange);
+    font-weight: 700;
+}
+
+.dest-best-time {
+    background: var(--te-cream);
+    border-left: 3px solid var(--te-orange);
+    padding: 14px 16px;
+}
+
+.dest-best-time small {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: var(--te-orange);
+    margin-bottom: 4px;
+}
+
+.dest-best-time p {
+    font-size: 13px;
+    color: var(--te-green);
+    font-weight: 600;
+}
+
+.dest-packages-section {
+    background: var(--te-white);
+}
+
+.dest-section-head {
+    margin-bottom: 36px;
+}
+
+.dest-section-head h2 {
+    font-family: var(--te-font-serif);
+    font-size: 38px;
+    color: var(--te-green);
+}
+
+.dest-section-head h2 em {
+    color: var(--te-orange);
+}
+
+.dest-pkg-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.dest-pkg-card {
+    background: white;
+    border: 1px solid var(--te-border);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.35s, box-shadow 0.35s;
+}
+
+.dest-pkg-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 36px rgba(20, 44, 41, 0.1);
+}
+
+.dest-pkg-img {
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+}
+
+.dest-pkg-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.dest-pkg-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: var(--te-orange);
+    color: white;
+    padding: 6px 11px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.dest-pkg-body {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.dest-pkg-body h3 {
+    font-family: var(--te-font-serif);
+    font-size: 24px;
+    color: var(--te-green);
+    margin-bottom: 8px;
+}
+
+.dest-pkg-body p {
+    font-size: 12px;
+    color: var(--te-muted);
+    line-height: 1.8;
+    margin-bottom: 16px;
+}
+
+.dest-pkg-footer {
+    margin-top: auto;
+    border-top: 1px solid var(--te-border);
+    padding-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dest-pkg-price {
+    color: var(--te-orange);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.dest-pkg-price small {
+    font-size: 11px;
+    color: var(--te-muted);
+    font-weight: 400;
+}
+
+.dest-pkg-btn {
+    padding: 10px 16px;
+    background: var(--te-green);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.dest-pkg-btn:hover {
+    background: var(--te-orange);
+}
+
+.dest-empty-pkg {
+    background: var(--te-cream);
+    border: 1px solid var(--te-border);
+    padding: 36px;
+    text-align: center;
+}
+
+.dest-other-section {
+    background: var(--te-green);
+    color: white;
+}
+
+.dest-other-section .dest-section-head h2 {
+    color: white;
+}
+
+.dest-other-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.dest-other-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.dest-other-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--te-orange);
+}
+
+.dest-other-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.dest-other-card div {
+    padding: 18px;
+}
+
+.dest-other-card h4 {
+    font-family: var(--te-font-serif);
+    font-size: 22px;
+    margin-bottom: 6px;
+}
+
+.dest-other-card span {
+    color: var(--te-peach);
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    font-weight: 700;
+}
+
+@media (max-width: 900px) {
+    .dest-overview-grid,
+    .dest-pkg-grid,
+    .dest-other-grid {
+        grid-template-columns: 1fr;
+    }
+}

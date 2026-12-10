@@ -1,0 +1,66 @@
+{% extends 'travel/admin/admin_base.html' %}
+{% load static %}
+
+{% block title %}Query Management | Travel Explorer Admin{% endblock %}
+{% block header_title %}Customer Queries{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'travel/css/admin_queries.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="adm-panel">
+    <div class="adm-panel-head">
+        <h2>Customer Support Queries</h2>
+        <span class="adm-badge badge-completed">{{ total_count }} Total</span>
+    </div>
+
+    <form method="get" class="adm-toolbar">
+        <input type="search" name="q" value="{{ search_query }}" placeholder="Search query code, customer, subject...">
+        <select name="status">
+            <option value="all" {% if status_filter == 'all' %}selected{% endif %}>All Statuses</option>
+            {% for st in query_statuses %}
+            <option value="{{ st }}" {% if status_filter == st %}selected{% endif %}>{{ st }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="adm-btn">Filter</button>
+    </form>
+
+    {% for q in page_obj %}
+    <div class="qry-card">
+        <div class="qry-top">
+            <div>
+                <strong style="font-size:16px;">{{ q.query_code }} — {{ q.subject }}</strong>
+                <div class="qry-meta">
+                    Customer: <a href="{% url 'admin_customer_detail' q.customer.id %}" style="color:#e77b4b;font-weight:700;">{{ q.customer.full_name }}</a>
+                    ({{ q.customer.email }} · {{ q.customer.mobile }})
+                    {% if q.package %} · Package: <strong>{{ q.package.title }}</strong>{% endif %}
+                    · Submitted: {{ q.created_at|date:"d M Y, h:i A" }}
+                </div>
+            </div>
+            <span class="adm-badge badge-{{ q.status|lower|slugify }}">{{ q.status }}</span>
+        </div>
+
+        <div class="qry-desc">{{ q.description }}</div>
+
+        <form method="post" action="{% url 'admin_query_reply' q.id %}" class="qry-reply-form">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <textarea name="admin_reply" placeholder="Write or update your reply to the customer...">{{ q.admin_reply }}</textarea>
+            <select name="status">
+                {% for st in query_statuses %}
+                <option value="{{ st }}" {% if q.status == st %}selected{% endif %}>{{ st }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="adm-btn adm-btn-orange">Save Reply &amp; Status</button>
+        </form>
+    </div>
+    {% empty %}
+    <p style="font-size:13px;color:#71807b;">No customer queries match your filter.</p>
+    {% endfor %}
+
+    {% include 'travel/admin/_pagination.html' %}
+</div>
+
+{% endblock %}

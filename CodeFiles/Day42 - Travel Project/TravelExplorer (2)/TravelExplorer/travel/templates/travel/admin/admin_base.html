@@ -1,0 +1,144 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Admin Panel | Travel Explorer{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'travel/css/admin_layout.css' %}">
+    {% block page_css %}{% endblock %}
+</head>
+<body>
+
+<div class="adm-shell">
+    <aside class="adm-sidebar" id="admSidebar">
+        <div class="adm-brand">
+            <span class="adm-brand-icon">✦</span>
+            <div>
+                <strong>Travel<span>Explorer</span></strong>
+                <small>Admin Control Panel</small>
+            </div>
+        </div>
+
+        <nav class="adm-nav">
+            <div class="adm-nav-section">Dashboard</div>
+            <a href="{% url 'admin_dashboard' %}" class="adm-nav-link {% if active_page == 'overview' %}active{% endif %}">
+                <span>Overview</span>
+            </a>
+            <a href="{% url 'admin_analytics' %}" class="adm-nav-link {% if active_page == 'analytics' %}active{% endif %}">
+                <span>Analytics</span>
+            </a>
+
+            <div class="adm-nav-section">Customers</div>
+            <a href="{% url 'admin_customers' %}" class="adm-nav-link {% if active_page == 'customers' %}active{% endif %}">
+                <span>All Customers</span>
+            </a>
+
+            <div class="adm-nav-section">Bookings</div>
+            <a href="{% url 'admin_bookings' %}" class="adm-nav-link {% if active_page == 'bookings_all' %}active{% endif %}">
+                <span>All Bookings</span>
+            </a>
+            <a href="{% url 'admin_bookings_pending' %}" class="adm-nav-link {% if active_page == 'bookings_pending' %}active{% endif %}">
+                <span>Pending Bookings</span>
+                {% if sidebar_counts.pending_bookings %}<span class="adm-nav-pill">{{ sidebar_counts.pending_bookings }}</span>{% endif %}
+            </a>
+            <a href="{% url 'admin_bookings_confirmed' %}" class="adm-nav-link {% if active_page == 'bookings_confirmed' %}active{% endif %}">
+                <span>Confirmed Bookings</span>
+            </a>
+            <a href="{% url 'admin_bookings_cancelled' %}" class="adm-nav-link {% if active_page == 'bookings_cancelled' %}active{% endif %}">
+                <span>Cancelled Bookings</span>
+            </a>
+
+            <div class="adm-nav-section">Communication</div>
+            <a href="{% url 'admin_queries' %}" class="adm-nav-link {% if active_page == 'queries' %}active{% endif %}">
+                <span>Customer Queries</span>
+                {% if sidebar_counts.pending_queries %}<span class="adm-nav-pill">{{ sidebar_counts.pending_queries }}</span>{% endif %}
+            </a>
+            <a href="{% url 'admin_contacts' %}" class="adm-nav-link {% if active_page == 'contacts' %}active{% endif %}">
+                <span>Contact Messages</span>
+                {% if sidebar_counts.unread_contacts %}<span class="adm-nav-pill">{{ sidebar_counts.unread_contacts }}</span>{% endif %}
+            </a>
+
+            <div class="adm-nav-section">Offers</div>
+            <a href="{% url 'admin_offers' %}" class="adm-nav-link {% if active_page == 'manage_offers' %}active{% endif %}">
+                <span>Manage Offers</span>
+            </a>
+            <a href="{% url 'admin_applied_offers' %}" class="adm-nav-link {% if active_page == 'applied_offers' %}active{% endif %}">
+                <span>Applied Offers</span>
+            </a>
+
+            <div class="adm-nav-section">Travel Management</div>
+            <a href="{% url 'admin_packages' %}" class="adm-nav-link {% if active_page == 'all_packages' %}active{% endif %}">
+                <span>All Packages</span>
+            </a>
+            <a href="{% url 'admin_package_add' %}" class="adm-nav-link {% if active_page == 'add_package' %}active{% endif %}">
+                <span>Add New Package</span>
+            </a>
+            <a href="{% url 'admin_destinations' %}" class="adm-nav-link {% if active_page == 'destinations' %}active{% endif %}">
+                <span>Destinations</span>
+            </a>
+
+            <div class="adm-nav-section">Settings</div>
+            <a href="{% url 'admin_profile' %}" class="adm-nav-link {% if active_page == 'profile' %}active{% endif %}">
+                <span>Admin Profile</span>
+            </a>
+            <a href="{% url 'admin_change_password' %}" class="adm-nav-link {% if active_page == 'change_password' %}active{% endif %}">
+                <span>Change Password</span>
+            </a>
+            <a href="{% url 'admin_logout' %}" class="adm-nav-link" style="color:#e99a72;">
+                <span>Logout</span>
+            </a>
+        </nav>
+    </aside>
+
+    <div class="adm-main">
+        <header class="adm-topbar">
+            <div class="adm-topbar-left">
+                <button type="button" class="adm-menu-toggle" id="admMenuToggle" aria-label="Toggle sidebar">☰</button>
+                <h1 class="adm-page-title">{% block header_title %}Dashboard{% endblock %}</h1>
+            </div>
+
+            <div class="adm-topbar-right">
+                <a href="{% url 'home' %}" class="adm-site-link" target="_blank">View Live Site ↗</a>
+                <div class="adm-user-chip">
+                    <div class="adm-avatar">{{ admin_profile.full_name|slice:":1"|upper }}</div>
+                    <div>
+                        <strong>{{ admin_profile.full_name }}</strong>
+                        <small>{{ admin_profile.designation }}</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="adm-content">
+            {% if messages %}
+            <div class="adm-alerts">
+                {% for message in messages %}
+                <div class="adm-alert adm-alert-{{ message.tags|default:'info' }}">
+                    <span>{{ message }}</span>
+                    <button type="button" class="adm-alert-close" onclick="this.parentElement.remove()">&times;</button>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const btn = document.getElementById("admMenuToggle");
+    const sidebar = document.getElementById("admSidebar");
+    if (btn && sidebar) {
+        btn.addEventListener("click", () => sidebar.classList.toggle("open"));
+    }
+});
+</script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

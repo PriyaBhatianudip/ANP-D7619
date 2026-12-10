@@ -1,0 +1,280 @@
+{% extends 'travel/base.html' %}
+{% load static %}
+
+{% block title %}Travel Explorer | Book Your Holiday{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'travel/css/booking.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="booking-hero">
+    <div class="container">
+        <span class="te-label te-label-light">RESERVE YOUR JOURNEY</span>
+        <h1>Complete Your <em>Booking.</em></h1>
+        <p>Select your package, choose travel dates, apply any valid coupon code, and confirm your holiday.</p>
+    </div>
+</section>
+
+<section class="booking-section">
+    <div class="container booking-grid">
+        <div class="booking-form-card">
+            <h2>Traveller &amp; Trip Details</h2>
+            <p class="booking-form-sub">All bookings are saved directly to your personal Travel Explorer account.</p>
+
+            {% if not request.user.is_authenticated or not request.user.customer_profile %}
+            <div class="booking-auth-notice">
+                <span>Please sign in or create a customer account to finalize your booking.</span>
+                <div style="display:flex;gap:8px;">
+                    <a href="{% url 'customer_login' %}?next={{ request.get_full_path|urlencode }}">Customer Login</a>
+                    <a href="{% url 'customer_register' %}?next={{ request.get_full_path|urlencode }}" style="background:#e77b4b;">Register</a>
+                </div>
+            </div>
+            {% endif %}
+
+            <form method="post" id="bookingForm">
+                {% csrf_token %}
+
+                <div class="booking-field">
+                    <label for="packageSelect">Select Travel Package *</label>
+                    <select id="packageSelect" name="package_id" required>
+                        {% for pkg in packages %}
+                        <option
+                            value="{{ pkg.id }}"
+                            data-price="{{ pkg.price_per_person }}"
+                            data-title="{{ pkg.title }}"
+                            data-location="{{ pkg.location_text }}"
+                            data-duration="{{ pkg.duration_label }}"
+                            data-image="{{ pkg.get_image_url }}"
+                            {% if selected_package and pkg.id == selected_package.id %}selected{% endif %}
+                        >
+                            {{ pkg.title }} — {{ pkg.destination.name }} (₹{{ pkg.price_per_person|floatformat:0 }} / person · {{ pkg.duration_days }}D)
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="booking-row">
+                    <div class="booking-field">
+                        <label for="travelDate">Travel Start Date *</label>
+                        <input type="date" id="travelDate" name="travel_date" min="{{ min_date }}" value="{{ form_data.travel_date }}" required>
+                    </div>
+                    <div class="booking-field">
+                        <label for="travellersInput">Number of Travellers *</label>
+                        <input type="number" id="travellersInput" name="travellers" min="1" max="30" value="{{ form_data.travellers }}" required>
+                    </div>
+                </div>
+
+                <div class="booking-row">
+                    <div class="booking-field">
+                        <label for="contactName">Primary Traveller Name *</label>
+                        <input type="text" id="contactName" name="contact_name" value="{{ form_data.contact_name }}" placeholder="Full name" required>
+                    </div>
+                    <div class="booking-field">
+                        <label for="contactEmail">Contact Email *</label>
+                        <input type="email" id="contactEmail" name="contact_email" value="{{ form_data.contact_email }}" placeholder="name@example.com" required>
+                    </div>
+                </div>
+
+                <div class="booking-row">
+                    <div class="booking-field">
+                        <label for="contactMobile">Contact Mobile *</label>
+                        <input type="tel" id="contactMobile" name="contact_mobile" value="{{ form_data.contact_mobile }}" placeholder="10-digit mobile number" required>
+                    </div>
+                    <div class="booking-field">
+                        <label for="paymentMethod">Preferred Payment Method</label>
+                        <select id="paymentMethod" name="payment_method">
+                            <option value="UPI" {% if form_data.payment_method == 'UPI' %}selected{% endif %}>UPI Instant Pay</option>
+                            <option value="Card" {% if form_data.payment_method == 'Card' %}selected{% endif %}>Credit / Debit Card</option>
+                            <option value="NetBanking" {% if form_data.payment_method == 'NetBanking' %}selected{% endif %}>Net Banking</option>
+                            <option value="PayAtOffice" {% if form_data.payment_method == 'PayAtOffice' %}selected{% endif %}>Pay Later / At Office</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="booking-field">
+                    <label>Payment Timing</label>
+                    <div class="booking-payment-options">
+                        <label class="payment-choice">
+                            <input type="radio" name="pay_now" value="now" {% if form_data.pay_now == 'now' %}checked{% endif %}>
+                            Pay Now &amp; Mark Paid
+                        </label>
+                        <label class="payment-choice">
+                            <input type="radio" name="pay_now" value="later" {% if form_data.pay_now != 'now' %}checked{% endif %}>
+                            Reserve Now, Pay Later
+                        </label>
+                    </div>
+                </div>
+
+                <div class="booking-field">
+                    <label for="couponInput">Apply Coupon Code (Optional)</label>
+                    <div class="coupon-input-row">
+                        <input type="text" id="couponInput" name="coupon_code" value="{{ form_data.coupon_code }}" placeholder="e.g. WELCOME15">
+                        <button type="button" id="applyCouponBtn" class="coupon-apply-btn">Apply Coupon</button>
+                    </div>
+                    <div id="couponFeedback" class="coupon-feedback"></div>
+                </div>
+
+                <div class="booking-field">
+                    <label for="specialRequests">Special Requests (Optional)</label>
+                    <textarea id="specialRequests" name="special_requests" rows="3" placeholder="Room preferences, dietary notes, airport pickup details...">{{ form_data.special_requests }}</textarea>
+                </div>
+
+                <button type="submit" class="booking-submit-btn">
+                    Confirm &amp; Submit Booking <span>↗</span>
+                </button>
+            </form>
+        </div>
+
+        <aside class="booking-summary-card">
+            <div class="booking-summary-img">
+                <img id="summaryImg" src="{{ selected_package.get_image_url }}" alt="{{ selected_package.title }}">
+            </div>
+            <span class="te-label te-label-light" id="summaryDuration">{{ selected_package.duration_label }}</span>
+            <h3 id="summaryTitle">{{ selected_package.title }}</h3>
+            <p class="booking-summary-loc" id="summaryLocation">⌖ {{ selected_package.location_text }}</p>
+
+            <div class="summary-rows">
+                <div class="summary-row">
+                    <span>Price per person</span>
+                    <strong id="summaryPerPerson">₹{{ selected_package.price_per_person|floatformat:0 }}</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Travellers</span>
+                    <strong id="summaryTravellers">{{ form_data.travellers }}</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Original Amount</span>
+                    <strong id="summaryOriginal">₹0</strong>
+                </div>
+                <div class="summary-row discount">
+                    <span>Coupon Discount</span>
+                    <strong id="summaryDiscount">- ₹0</strong>
+                </div>
+            </div>
+
+            <div class="summary-total">
+                <span>Total Payable</span>
+                <strong id="summaryFinal">₹0</strong>
+            </div>
+
+            {% if active_offers %}
+            <div class="summary-offers-list">
+                <h4>Active Coupon Codes</h4>
+                {% for offer in active_offers %}
+                <div class="summary-offer-chip">
+                    <div>
+                        <strong>{{ offer.coupon_code }}</strong><br>
+                        <small style="color:#aabbb3;">{{ offer.discount_badge }} (Min ₹{{ offer.min_booking_amount|floatformat:0 }})</small>
+                    </div>
+                    <button type="button" class="quick-coupon-btn" data-code="{{ offer.coupon_code }}">Use</button>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </aside>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const pkgSelect = document.getElementById("packageSelect");
+    const travellersInput = document.getElementById("travellersInput");
+    const couponInput = document.getElementById("couponInput");
+    const applyBtn = document.getElementById("applyCouponBtn");
+    const feedback = document.getElementById("couponFeedback");
+
+    const summaryImg = document.getElementById("summaryImg");
+    const summaryDuration = document.getElementById("summaryDuration");
+    const summaryTitle = document.getElementById("summaryTitle");
+    const summaryLocation = document.getElementById("summaryLocation");
+    const summaryPerPerson = document.getElementById("summaryPerPerson");
+    const summaryTravellers = document.getElementById("summaryTravellers");
+    const summaryOriginal = document.getElementById("summaryOriginal");
+    const summaryDiscount = document.getElementById("summaryDiscount");
+    const summaryFinal = document.getElementById("summaryFinal");
+
+    let currentDiscount = 0;
+
+    function formatINR(num) {
+        return "₹" + Number(num).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+    }
+
+    function updateSummary() {
+        const opt = pkgSelect.options[pkgSelect.selectedIndex];
+        const price = parseFloat(opt.dataset.price || "0");
+        const count = Math.max(1, parseInt(travellersInput.value || "1", 10));
+        const original = price * count;
+        const finalAmt = Math.max(0, original - currentDiscount);
+
+        summaryImg.src = opt.dataset.image;
+        summaryDuration.textContent = opt.dataset.duration;
+        summaryTitle.textContent = opt.dataset.title;
+        summaryLocation.textContent = "⌖ " + opt.dataset.location;
+        summaryPerPerson.textContent = formatINR(price);
+        summaryTravellers.textContent = count;
+        summaryOriginal.textContent = formatINR(original);
+        summaryDiscount.textContent = "- " + formatINR(currentDiscount);
+        summaryFinal.textContent = formatINR(finalAmt);
+        return original;
+    }
+
+    async function validateCoupon() {
+        const code = couponInput.value.trim().toUpperCase();
+        const original = updateSummary();
+        if (!code) {
+            currentDiscount = 0;
+            feedback.textContent = "";
+            feedback.className = "coupon-feedback";
+            updateSummary();
+            return;
+        }
+        try {
+            const resp = await fetch(`/api/validate-coupon/?code=${encodeURIComponent(code)}&amount=${original}`);
+            const data = await resp.json();
+            if (data.valid) {
+                currentDiscount = parseFloat(data.discount_amount || "0");
+                feedback.textContent = data.message;
+                feedback.className = "coupon-feedback success";
+            } else {
+                currentDiscount = 0;
+                feedback.textContent = data.message || "Invalid coupon code.";
+                feedback.className = "coupon-feedback error";
+            }
+        } catch (err) {
+            currentDiscount = 0;
+            feedback.textContent = "Unable to verify coupon right now.";
+            feedback.className = "coupon-feedback error";
+        }
+        updateSummary();
+    }
+
+    pkgSelect.addEventListener("change", () => {
+        if (couponInput.value.trim()) validateCoupon();
+        else updateSummary();
+    });
+    travellersInput.addEventListener("input", () => {
+        if (couponInput.value.trim()) validateCoupon();
+        else updateSummary();
+    });
+    applyBtn.addEventListener("click", validateCoupon);
+
+    document.querySelectorAll(".quick-coupon-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            couponInput.value = btn.dataset.code;
+            validateCoupon();
+        });
+    });
+
+    if (couponInput.value.trim()) {
+        validateCoupon();
+    } else {
+        updateSummary();
+    }
+});
+</script>
+{% endblock %}

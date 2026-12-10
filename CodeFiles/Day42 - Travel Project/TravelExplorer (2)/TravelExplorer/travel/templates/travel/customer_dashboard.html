@@ -1,0 +1,391 @@
+{% extends 'travel/base.html' %}
+{% load static %}
+
+{% block title %}Travel Explorer | Customer Dashboard{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'travel/css/customer_dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="cd-header">
+    <div class="container cd-header-row">
+        <div>
+            <span class="te-label te-label-light">CUSTOMER DASHBOARD · {{ profile.customer_code }}</span>
+            <h1>Welcome, <em>{{ profile.full_name }}</em></h1>
+            <p class="cd-member-meta">
+                {{ profile.email }} · {{ profile.mobile }} · Member since {{ profile.created_at|date:"M Y" }}
+            </p>
+        </div>
+        <div class="cd-header-actions">
+            <a href="{% url 'booking' %}" class="cd-btn-orange">+ New Booking</a>
+            <a href="{% url 'customer_logout' %}" class="cd-btn-outline">Logout</a>
+        </div>
+    </div>
+</section>
+
+<section class="cd-workspace">
+    <div class="container cd-layout">
+        <aside class="cd-sidebar">
+            <div class="cd-sidebar-head">
+                <strong>{{ profile.full_name }}</strong>
+                <small>{{ profile.customer_code }}</small>
+            </div>
+            <a href="?tab=overview" class="cd-tab-link {% if active_tab == 'overview' %}active{% endif %}">
+                <span>Overview</span>
+            </a>
+            <a href="?tab=bookings" class="cd-tab-link {% if active_tab == 'bookings' %}active{% endif %}">
+                <span>My Bookings</span>
+                <span class="cd-tab-count">{{ stats.total_bookings }}</span>
+            </a>
+            <a href="?tab=queries" class="cd-tab-link {% if active_tab == 'queries' %}active{% endif %}">
+                <span>My Queries</span>
+                <span class="cd-tab-count">{{ stats.total_queries }}</span>
+            </a>
+            <a href="?tab=offers" class="cd-tab-link {% if active_tab == 'offers' %}active{% endif %}">
+                <span>Offers &amp; Coupons</span>
+                <span class="cd-tab-count">{{ stats.applied_coupons }}</span>
+            </a>
+            <a href="?tab=profile" class="cd-tab-link {% if active_tab == 'profile' %}active{% endif %}">
+                <span>Profile &amp; Registration</span>
+            </a>
+            <a href="?tab=security" class="cd-tab-link {% if active_tab == 'security' %}active{% endif %}">
+                <span>Change Password</span>
+            </a>
+            <a href="{% url 'customer_logout' %}" class="cd-tab-link" style="color:#9b3030;">
+                <span>Logout</span>
+            </a>
+        </aside>
+
+        <div>
+            {% if active_tab == 'overview' %}
+            <div class="cd-stats-grid">
+                <div class="cd-stat-card">
+                    <small>Total Bookings</small>
+                    <strong>{{ stats.total_bookings }}</strong>
+                </div>
+                <div class="cd-stat-card">
+                    <small>Confirmed Trips</small>
+                    <strong>{{ stats.confirmed_bookings }}</strong>
+                </div>
+                <div class="cd-stat-card">
+                    <small>Pending Bookings</small>
+                    <strong>{{ stats.pending_bookings }}</strong>
+                </div>
+                <div class="cd-stat-card">
+                    <small>Submitted Queries</small>
+                    <strong>{{ stats.total_queries }}</strong>
+                </div>
+            </div>
+
+            <div class="cd-panel">
+                <div class="cd-panel-head">
+                    <h2>Registration Details</h2>
+                    <a href="?tab=profile" class="cd-table-btn">Edit Profile</a>
+                </div>
+                <div class="cd-info-grid">
+                    <div class="cd-info-item"><small>Customer ID</small><strong>{{ profile.customer_code }}</strong></div>
+                    <div class="cd-info-item"><small>Full Name</small><strong>{{ profile.full_name }}</strong></div>
+                    <div class="cd-info-item"><small>Email Address</small><strong>{{ profile.email }}</strong></div>
+                    <div class="cd-info-item"><small>Mobile Number</small><strong>{{ profile.mobile }}</strong></div>
+                    <div class="cd-info-item"><small>Registered On</small><strong>{{ profile.created_at|date:"d M Y" }}</strong></div>
+                    <div class="cd-info-item"><small>Account Status</small><span class="status-badge status-active">Active</span></div>
+                </div>
+            </div>
+
+            <div class="cd-panel">
+                <div class="cd-panel-head">
+                    <h2>Recent Bookings</h2>
+                    <a href="?tab=bookings" class="cd-table-btn">View All</a>
+                </div>
+                {% if bookings %}
+                <div class="cd-table-wrap">
+                    <table class="cd-table">
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Package</th>
+                                <th>Travel Date</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Payment</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for b in bookings|slice:":5" %}
+                            <tr>
+                                <td><strong>{{ b.booking_id }}</strong></td>
+                                <td>{{ b.package.title }}</td>
+                                <td>{{ b.travel_date|date:"d M Y" }}</td>
+                                <td><strong>₹{{ b.final_amount|floatformat:0 }}</strong></td>
+                                <td><span class="status-badge status-{{ b.booking_status|lower }}">{{ b.booking_status }}</span></td>
+                                <td><span class="status-badge status-{{ b.payment_status|lower }}">{{ b.payment_status }}</span></td>
+                                <td><a href="{% url 'customer_booking_detail' b.booking_id %}" class="cd-table-btn">Details</a></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="cd-empty">
+                    You have not booked any travel packages yet.
+                    <div style="margin-top:14px;"><a href="{% url 'packages' %}" class="cd-table-btn">Explore Travel Packages</a></div>
+                </div>
+                {% endif %}
+            </div>
+
+            {% elif active_tab == 'bookings' %}
+            <div class="cd-panel">
+                <div class="cd-panel-head">
+                    <h2>All My Bookings</h2>
+                    <div class="cd-filter-pills">
+                        <a href="?tab=bookings&status=all" class="{% if status_filter == 'all' %}active{% endif %}">All</a>
+                        <a href="?tab=bookings&status=Pending" class="{% if status_filter == 'Pending' %}active{% endif %}">Pending</a>
+                        <a href="?tab=bookings&status=Confirmed" class="{% if status_filter == 'Confirmed' %}active{% endif %}">Confirmed</a>
+                        <a href="?tab=bookings&status=Processing" class="{% if status_filter == 'Processing' %}active{% endif %}">Processing</a>
+                        <a href="?tab=bookings&status=Completed" class="{% if status_filter == 'Completed' %}active{% endif %}">Completed</a>
+                        <a href="?tab=bookings&status=Cancelled" class="{% if status_filter == 'Cancelled' %}active{% endif %}">Cancelled</a>
+                    </div>
+                </div>
+
+                {% if bookings %}
+                <div class="cd-table-wrap">
+                    <table class="cd-table">
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Package &amp; Destination</th>
+                                <th>Travel Date</th>
+                                <th>Travellers</th>
+                                <th>Total / Discount</th>
+                                <th>Booking Status</th>
+                                <th>Payment Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for b in bookings %}
+                            <tr>
+                                <td><strong>{{ b.booking_id }}</strong></td>
+                                <td>
+                                    <strong>{{ b.package.title }}</strong><br>
+                                    <small style="color:#71807b;">{{ b.package.destination.name }}</small>
+                                </td>
+                                <td>{{ b.travel_date|date:"d M Y" }}</td>
+                                <td>{{ b.travellers }}</td>
+                                <td>
+                                    <strong>₹{{ b.final_amount|floatformat:0 }}</strong>
+                                    {% if b.discount_amount > 0 %}
+                                    <br><small style="color:#245b43;">Saved ₹{{ b.discount_amount|floatformat:0 }} ({{ b.coupon_code }})</small>
+                                    {% endif %}
+                                </td>
+                                <td><span class="status-badge status-{{ b.booking_status|lower }}">{{ b.booking_status }}</span></td>
+                                <td><span class="status-badge status-{{ b.payment_status|lower }}">{{ b.payment_status }}</span></td>
+                                <td><a href="{% url 'customer_booking_detail' b.booking_id %}" class="cd-table-btn">View Details</a></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="cd-empty">No bookings found for the selected filter.</div>
+                {% endif %}
+            </div>
+
+            {% elif active_tab == 'queries' %}
+            <div class="cd-panel">
+                <div class="cd-panel-head">
+                    <h2>Submit a Travel Query</h2>
+                </div>
+                <form method="post" action="?tab=queries">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="submit_query">
+                    <div class="cd-form-grid">
+                        <div class="cd-field">
+                            <label for="qrySubject">Query Subject *</label>
+                            <input type="text" id="qrySubject" name="subject" placeholder="e.g. Custom hotel upgrade or flight inclusion" required>
+                        </div>
+                        <div class="cd-field">
+                            <label for="qryPkg">Related Package (Optional)</label>
+                            <select id="qryPkg" name="package_id">
+                                <option value="">General Travel Query</option>
+                                {% for pkg in all_packages %}
+                                <option value="{{ pkg.id }}">{{ pkg.title }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="cd-field full">
+                            <label for="qryDesc">Query Description *</label>
+                            <textarea id="qryDesc" name="description" rows="4" placeholder="Describe your question in detail..." required></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="cd-submit-btn">Submit Query ↗</button>
+                </form>
+            </div>
+
+            <div class="cd-panel">
+                <div class="cd-panel-head">
+                    <h2>My Submitted Queries</h2>
+                </div>
+                {% for q in queries %}
+                <div class="cd-query-card">
+                    <div class="cd-query-top">
+                        <div>
+                            <strong>{{ q.query_code }} — {{ q.subject }}</strong>
+                            <div style="font-size:11px;color:#71807b;">
+                                Submitted on {{ q.created_at|date:"d M Y, h:i A" }}
+                                {% if q.package %} · Package: {{ q.package.title }}{% endif %}
+                            </div>
+                        </div>
+                        <span class="status-badge status-{{ q.status|lower|slugify }}">{{ q.status }}</span>
+                    </div>
+                    <p style="font-size:13px;color:#344b43;">{{ q.description }}</p>
+                    {% if q.admin_reply %}
+                    <div class="cd-query-reply">
+                        <strong>Travel Explorer Team Reply ({{ q.replied_at|date:"d M Y" }}):</strong><br>
+                        {{ q.admin_reply }}
+                    </div>
+                    {% endif %}
+                </div>
+                {% empty %}
+                <div class="cd-empty">You have not submitted any support queries yet.</div>
+                {% endfor %}
+            </div>
+
+            {% elif active_tab == 'offers' %}
+            <div class="cd-panel">
+                <div class="cd-panel-head">
+                    <h2>Available Offers &amp; Coupon Codes</h2>
+                </div>
+                <div class="cd-offers-grid">
+                    {% for offer in active_offers %}
+                    <div class="cd-offer-box">
+                        <span class="status-badge status-confirmed">{{ offer.discount_badge }}</span>
+                        <h3 style="margin:10px 0 6px;font-family:var(--te-font-serif);">{{ offer.title }}</h3>
+                        <p style="font-size:12px;color:#71807b;">{{ offer.description }}</p>
+                        <div style="font-size:11px;margin-top:8px;color:#344b43;">
+                            Min Booking: ₹{{ offer.min_booking_amount|floatformat:0 }} · Expires: {{ offer.expiry_date|date:"d M Y" }}
+                        </div>
+                        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px;">
+                            <code>{{ offer.coupon_code }}</code>
+                            <a href="{% url 'booking' %}?coupon={{ offer.coupon_code|urlencode }}" class="cd-table-btn">Use Now</a>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="cd-empty">No active offers available right now.</div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="cd-panel">
+                <div class="cd-panel-head">
+                    <h2>My Applied Coupon Codes</h2>
+                </div>
+                {% if applied_offers %}
+                <div class="cd-table-wrap">
+                    <table class="cd-table">
+                        <thead>
+                            <tr>
+                                <th>Coupon Code</th>
+                                <th>Offer Name</th>
+                                <th>Booking ID</th>
+                                <th>Original Amount</th>
+                                <th>Discount</th>
+                                <th>Final Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for ao in applied_offers %}
+                            <tr>
+                                <td><strong>{{ ao.coupon_code }}</strong></td>
+                                <td>{{ ao.offer_name }}</td>
+                                <td><a href="{% url 'customer_booking_detail' ao.booking.booking_id %}" style="color:#e77b4b;font-weight:700;">{{ ao.booking.booking_id }}</a></td>
+                                <td>₹{{ ao.original_amount|floatformat:0 }}</td>
+                                <td style="color:#245b43;font-weight:700;">- ₹{{ ao.discount_amount|floatformat:0 }}</td>
+                                <td><strong>₹{{ ao.final_amount|floatformat:0 }}</strong></td>
+                                <td><span class="status-badge status-{{ ao.status|lower }}">{{ ao.status }}</span></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="cd-empty">You haven't applied any coupon codes on bookings yet.</div>
+                {% endif %}
+            </div>
+
+            {% elif active_tab == 'profile' %}
+            <div class="cd-panel">
+                <div class="cd-panel-head">
+                    <h2>Registration Details &amp; Profile Update</h2>
+                    <span class="status-badge status-active">{{ profile.customer_code }}</span>
+                </div>
+                <form method="post" action="?tab=profile">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="update_profile">
+                    <div class="cd-form-grid">
+                        <div class="cd-field">
+                            <label for="profName">Full Name *</label>
+                            <input type="text" id="profName" name="full_name" value="{{ profile.full_name }}" required>
+                        </div>
+                        <div class="cd-field">
+                            <label for="profEmail">Email Address *</label>
+                            <input type="email" id="profEmail" name="email" value="{{ profile.email }}" required>
+                        </div>
+                        <div class="cd-field">
+                            <label for="profMobile">Mobile Number *</label>
+                            <input type="tel" id="profMobile" name="mobile" value="{{ profile.mobile }}" required>
+                        </div>
+                        <div class="cd-field">
+                            <label for="profCity">City</label>
+                            <input type="text" id="profCity" name="city" value="{{ profile.city }}">
+                        </div>
+                        <div class="cd-field">
+                            <label for="profCountry">Country</label>
+                            <input type="text" id="profCountry" name="country" value="{{ profile.country }}">
+                        </div>
+                        <div class="cd-field">
+                            <label>Registration Date</label>
+                            <input type="text" value="{{ profile.created_at|date:'d M Y, h:i A' }}" disabled>
+                        </div>
+                        <div class="cd-field full">
+                            <label for="profAddress">Street Address</label>
+                            <textarea id="profAddress" name="address" rows="3">{{ profile.address }}</textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="cd-submit-btn">Save Profile Changes</button>
+                </form>
+            </div>
+
+            {% elif active_tab == 'security' %}
+            <div class="cd-panel">
+                <div class="cd-panel-head">
+                    <h2>Change Password</h2>
+                </div>
+                <form method="post" action="?tab=security" style="max-width:480px;">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="change_password">
+                    <div class="cd-field">
+                        <label for="curPw">Current Password *</label>
+                        <input type="password" id="curPw" name="current_password" required>
+                    </div>
+                    <div class="cd-field">
+                        <label for="newPw">New Password *</label>
+                        <input type="password" id="newPw" name="new_password" minlength="8" required>
+                    </div>
+                    <div class="cd-field">
+                        <label for="confPw">Confirm New Password *</label>
+                        <input type="password" id="confPw" name="confirm_password" minlength="8" required>
+                    </div>
+                    <button type="submit" class="cd-submit-btn">Update Password</button>
+                </form>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

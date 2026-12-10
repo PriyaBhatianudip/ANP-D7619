@@ -1,0 +1,519 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Travel Explorer | Home</title>
+    <link rel="stylesheet" href="{% static 'travel/style.css' %}">
+</head>
+<body>
+
+ <!----------------------------------- Navbar------------------------------ -->
+<nav class="travel-navbar" id="travelNavbar">
+
+    <div class="nav-container">
+
+        <!-- Logo -->
+        <a href="/" class="nav-logo">
+            <span class="nav-logo-icon">✦</span>
+            <span>Travel<span class="logo-highlight">Explorer</span></span>
+        </a>
+
+        <!-- Navigation Links -->
+        <div class="nav-links" id="navLinks">
+
+            <a href="/" class="nav-link">Home</a>
+
+            <a href="/destinations/" class="nav-link">
+                Destinations
+            </a>
+
+            <a href="/packages/" class="nav-link">
+                Packages
+            </a>
+
+            <a href="/about/" class="nav-link">
+                About
+            </a>
+
+            <a href="/contact/" class="nav-link">
+                Contact
+            </a>
+
+            <a href="/packages/" class="nav-book-btn">
+                Explore Now <span>↗</span>
+            </a>
+
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button class="nav-toggle" id="navToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="navLinks">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+    </div>
+
+</nav>
+ <!----------------------------------- Navbar End------------------------------ -->
+
+
+<!-- ================= PACKAGE HERO ================= -->
+<h2>Find Your Destination</h2>
+ <form action="/search/" method="get">
+     <input type="text" name="destination" placeholder="Enter Destination">
+     <button type="submit">Search</button>
+
+ </form>
+<br><br>
+<section class="pkg-hero">
+    <div class="pkg-hero-overlay"></div>
+
+    <div class="container pkg-hero-content reveal">
+        <span class="pkg-eyebrow">DISCOVER • TRAVEL • EXPERIENCE</span>
+
+        <h1>
+            Find Your Perfect<br>
+            <em>Holiday Package.</em>
+        </h1>
+
+        <p>
+            From beautiful mountains to relaxing beaches and royal
+            heritage, discover travel experiences made for you.
+        </p>
+
+        <a href="#packages" class="pkg-primary-btn">
+            Explore Packages <span>↓</span>
+        </a>
+    </div>
+
+    <div class="pkg-hero-bottom">
+        <span>TRAVEL MORE · WORRY LESS</span>
+        <span>YOUR NEXT JOURNEY STARTS HERE</span>
+    </div>
+</section>
+
+
+<!-- ================= INTRODUCTION ================= -->
+
+
+<!-- ================= PACKAGES ================= -->
+
+<section class="pkg-list-section" id="packages">
+
+    <div class="container">
+
+        <div class="pkg-section-heading reveal">
+            <span class="pkg-label">OUR BEST TRAVEL DEALS</span>
+            <h2>Choose Your <em>Package.</em></h2>
+            <p>Explore our specially selected travel packages.</p>
+        </div>
+
+        <div class="pkg-grid">
+
+            <!-- PACKAGE 1: MANALI -->
+
+            <article class="pkg-card reveal">
+
+                <div class="pkg-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1000&q=85"
+                        alt="Beautiful Manali mountains"
+                        loading="lazy"
+                    >
+
+                    <span class="pkg-category">ADVENTURE</span>
+                    <span class="pkg-days">4 DAYS / 3 NIGHTS</span>
+                </div>
+
+                <div class="pkg-card-body">
+
+                    <div class="pkg-location">
+                        <span>⌖</span> HIMACHAL PRADESH, INDIA
+                    </div>
+
+                    <h3>Manali Adventure</h3>
+
+                    <p class="pkg-description">
+                        Experience beautiful mountains, snow-covered
+                        landscapes, peaceful valleys and exciting
+                        sightseeing in Manali.
+                    </p>
+
+                    <div class="pkg-features">
+                        <span>✓ Hotel Stay</span>
+                        <span>✓ Sightseeing</span>
+                        <span>✓ Travel Assistance</span>
+                    </div>
+
+                    <div class="pkg-divider"></div>
+
+                    <div class="pkg-price-row">
+                        <div>
+                            <small>STARTING PRICE</small>
+                            <div class="pkg-price">
+                                ₹12,000
+                                <span>/ person</span>
+                            </div>
+                        </div>
+
+                        <div class="pkg-duration">
+                            <strong>4</strong>
+                            <span>Days</span>
+                        </div>
+                    </div>
+
+                    <a
+                        href="{% url 'contact' %}?package=Manali%20Adventure"
+                        class="pkg-book-btn"
+                    >
+                        Book This Package <span>↗</span>
+                    </a>
+
+                </div>
+            </article>
+
+
+            <!-- PACKAGE 2: GOA -->
+
+            <article class="pkg-card pkg-popular-card reveal">
+
+                <div class="pkg-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1000&q=85"
+                        alt="Beautiful Goa beach"
+                        loading="lazy"
+                    >
+
+                    <span class="pkg-category">BEACH HOLIDAY</span>
+                    <span class="pkg-days">5 DAYS / 4 NIGHTS</span>
+                    <span class="pkg-popular">POPULAR CHOICE</span>
+                </div>
+
+                <div class="pkg-card-body">
+
+                    <div class="pkg-location">
+                        <span>⌖</span> GOA, INDIA
+                    </div>
+
+                    <h3>Goa Holiday</h3>
+
+                    <p class="pkg-description">
+                        Enjoy beautiful beaches, amazing sunsets,
+                        coastal attractions and a relaxing holiday
+                        experience in Goa.
+                    </p>
+
+                    <div class="pkg-features">
+                        <span>✓ Hotel Stay</span>
+                        <span>✓ Beach Visits</span>
+                        <span>✓ Sightseeing</span>
+                    </div>
+
+                    <div class="pkg-divider"></div>
+
+                    <div class="pkg-price-row">
+                        <div>
+                            <small>STARTING PRICE</small>
+                            <div class="pkg-price">
+                                ₹15,000
+                                <span>/ person</span>
+                            </div>
+                        </div>
+
+                        <div class="pkg-duration">
+                            <strong>5</strong>
+                            <span>Days</span>
+                        </div>
+                    </div>
+
+                    <a
+                        href="{% url 'contact' %}?package=Goa%20Holiday"
+                        class="pkg-book-btn"
+                    >
+                        Book This Package <span>↗</span>
+                    </a>
+
+                </div>
+            </article>
+
+
+            <!-- PACKAGE 3: RAJASTHAN -->
+
+            <article class="pkg-card reveal">
+
+                <div class="pkg-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1000&q=85"
+                        alt="Rajasthan royal architecture"
+                        loading="lazy"
+                    >
+
+                    <span class="pkg-category">HERITAGE TOUR</span>
+                    <span class="pkg-days">6 DAYS / 5 NIGHTS</span>
+                </div>
+
+                <div class="pkg-card-body">
+
+                    <div class="pkg-location">
+                        <span>⌖</span> RAJASTHAN, INDIA
+                    </div>
+
+                    <h3>Rajasthan Tour</h3>
+
+                    <p class="pkg-description">
+                        Explore magnificent forts, royal palaces,
+                        historic architecture and the colourful
+                        culture of Rajasthan.
+                    </p>
+
+                    <div class="pkg-features">
+                        <span>✓ Hotel Stay</span>
+                        <span>✓ Fort Visits</span>
+                        <span>✓ City Tour</span>
+                    </div>
+
+                    <div class="pkg-divider"></div>
+
+                    <div class="pkg-price-row">
+                        <div>
+                            <small>STARTING PRICE</small>
+                            <div class="pkg-price">
+                                ₹18,000
+                                <span>/ person</span>
+                            </div>
+                        </div>
+
+                        <div class="pkg-duration">
+                            <strong>6</strong>
+                            <span>Days</span>
+                        </div>
+                    </div>
+
+                    <a
+                        href="{% url 'contact' %}?package=Rajasthan%20Tour"
+                        class="pkg-book-btn"
+                    >
+                        Book This Package <span>↗</span>
+                    </a>
+
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= INCLUSIONS ================= -->
+
+<section class="pkg-inclusions">
+    <div class="container">
+
+        <div class="pkg-section-heading reveal">
+            <span class="pkg-label">TRAVEL WITH COMFORT</span>
+            <h2>What You Can <em>Experience.</em></h2>
+            <p>Make your journey more comfortable and memorable.</p>
+        </div>
+
+        <div class="pkg-inclusion-grid">
+
+            <div class="pkg-inclusion-card reveal">
+                <div class="pkg-icon">⌂</div>
+                <h3>Hotel Accommodation</h3>
+                <p>Comfortable accommodation options for your trip.</p>
+            </div>
+
+            <div class="pkg-inclusion-card reveal">
+                <div class="pkg-icon">✈</div>
+                <h3>Travel Planning</h3>
+                <p>Assistance with planning your travel experience.</p>
+            </div>
+
+            <div class="pkg-inclusion-card reveal">
+                <div class="pkg-icon">⌖</div>
+                <h3>Sightseeing</h3>
+                <p>Explore popular attractions and local experiences.</p>
+            </div>
+
+            <div class="pkg-inclusion-card reveal">
+                <div class="pkg-icon">♡</div>
+                <h3>Travel Support</h3>
+                <p>Get assistance with your travel-related enquiries.</p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= EXPERIENCE BANNER ================= -->
+
+<section class="pkg-experience">
+    <div class="pkg-experience-overlay"></div>
+
+    <div class="container pkg-experience-content reveal">
+
+        <span class="pkg-label">MAKE EVERY MOMENT COUNT</span>
+
+        <h2>
+            Travel is the only thing<br>
+            you buy that makes you <em>richer.</em>
+        </h2>
+
+        <p>
+            Discover new destinations, meet new people and
+            create memories that last a lifetime.
+        </p>
+
+        <a href="{% url 'destinations' %}" class="pkg-primary-btn">
+            Explore Destinations <span>↗</span>
+        </a>
+
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+<!-- -----------------------Footer Code Start ----------------------->
+<footer class="travel-footer">
+
+    <!-- Decorative Background -->
+    <div class="footer-glow footer-glow-one"></div>
+    <div class="footer-glow footer-glow-two"></div>
+
+    <div class="container">
+
+        <!-- Footer Main Content -->
+        <div class="footer-main">
+
+            <!-- Brand Section -->
+            <div class="footer-about">
+                <a href="{% url 'home' %}" class="footer-logo">
+                    <span class="logo-icon">✦</span>
+                    <span>Travel<span>Explorer</span></span>
+                </a>
+
+                <p>
+                    Discover beautiful destinations, explore amazing
+                    cultures and create unforgettable memories.
+                    Your next adventure begins with us.
+                </p>
+
+                <div class="footer-socials">
+                    <a href="https://facebook.com" target="_blank" aria-label="Facebook">f</a>
+                    <a href="https://instagram.com" target="_blank" aria-label="Instagram">◎</a>
+                    <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn">in</a>
+                    <a href="https://youtube.com" target="_blank" aria-label="YouTube">▶</a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'destinations' %}">Destinations</a></li>
+                    <li><a href="{% url 'packages' %}">Travel Packages</a></li>
+                    <li><a href="{% url 'about' %}">About Us</a></li>
+                    <li><a href="{% url 'contact' %}">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Destinations -->
+            <div class="footer-column">
+                <h3>Top Destinations</h3>
+                <ul>
+                    <li><a href="{% url 'destinations' %}">Manali</a></li>
+                    <li><a href="{% url 'destinations' %}">Goa</a></li>
+                    <li><a href="{% url 'destinations' %}">Jaipur</a></li>
+                    <li><a href="{% url 'destinations' %}">Udaipur</a></li>
+                    <li><a href="{% url 'destinations' %}">Munnar</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="footer-column footer-contact">
+                <h3>Get In Touch</h3>
+
+                <div class="contact-detail">
+                    <span class="contact-symbol">✉</span>
+                    <div>
+                        <small>Email Address</small>
+                        <a href="mailto:hello@travelexplorer.example">
+                            hello@travelexplorer.example
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <span class="contact-symbol">☎</span>
+                    <div>
+                        <small>Phone Number</small>
+                        <a href="tel:+919876543210">
+                            +91 98765 43210
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <span class="contact-symbol">⌖</span>
+                    <div>
+                        <small>Office Address</small>
+                        <p>Connaught Place, New Delhi, India</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Newsletter Style Call to Action -->
+        <div class="footer-cta">
+            <div>
+                <span class="footer-tag">YOUR NEXT ADVENTURE AWAITS</span>
+                <h2>Let's explore somewhere <em>beautiful.</em></h2>
+            </div>
+
+            <a href="{% url 'packages' %}" class="footer-cta-btn">
+                Explore Packages <span>↗</span>
+            </a>
+        </div>
+
+        <!-- Bottom Footer -->
+        <div class="footer-bottom">
+
+            <p>
+                © <span id="footer-year">2026</span>
+                Travel Explorer. All Rights Reserved.
+            </p>
+
+            <div class="footer-legal">
+                <a href="{% url 'about' %}">About Us</a>
+                <a href="{% url 'contact' %}">Support</a>
+            </div>
+
+            <button class="back-to-top" id="backToTop" aria-label="Back to top">
+                ↑
+            </button>
+
+        </div>
+    </div>
+</footer>
+<!-- -----------------------Footer Code End ----------------------->
+
+
+
+</body>
+</html>

@@ -1,0 +1,217 @@
+{% extends 'travel/base.html' %}
+{% load static %}
+
+{% block title %}Travel Explorer | About Us{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'travel/css/about.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="about-hero-new">
+    <div class="container about-hero-content reveal">
+        <span class="about-label">WELCOME TO TRAVEL EXPLORER</span>
+        <h1>
+            We don't just plan trips.<br>
+            We create <em>memories.</em>
+        </h1>
+        <p>
+            Discover extraordinary destinations, experience new cultures
+            and make every journey a story worth remembering.
+        </p>
+        <a href="{% url 'destinations' %}" class="about-btn">
+            Explore Destinations <span>↗</span>
+        </a>
+    </div>
+    <div class="about-hero-bottom">
+        <span>DISCOVER · EXPERIENCE · EXPLORE</span>
+        <span>YOUR JOURNEY STARTS HERE ↓</span>
+    </div>
+</section>
+
+<section class="about-intro section-pad">
+    <div class="container about-intro-grid">
+        <div class="about-intro-left reveal">
+            <span class="about-label">WHO WE ARE</span>
+            <h2>
+                Travel is more than<br>
+                reaching a <em>destination.</em>
+            </h2>
+        </div>
+
+        <div class="about-intro-right reveal">
+            <p>
+                Welcome to Travel Explorer, your companion in discovering
+                beautiful places and unforgettable experiences across India and the world.
+            </p>
+            <p>
+                We believe every journey has a story. Whether you want to
+                explore peaceful mountains, relax on golden beaches
+                or discover rich heritage, we craft itineraries that make discovery effortless.
+            </p>
+            <p>
+                Our platform brings together transparent booking, exclusive seasonal offers,
+                and attentive traveller support in one place.
+            </p>
+            <a href="{% url 'packages' %}" class="about-text-link">
+                Discover Our Packages <span>→</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="about-stats-strip">
+    <div class="container about-stats-grid">
+        <div class="about-stat-item reveal">
+            <strong>{{ destinations_count }}+</strong>
+            <span>Curated Destinations</span>
+        </div>
+        <div class="about-stat-item reveal">
+            <strong>{{ packages_count }}+</strong>
+            <span>Holiday Packages</span>
+        </div>
+        <div class="about-stat-item reveal">
+            <strong>24/7</strong>
+            <span>Traveller Support</span>
+        </div>
+    </div>
+</section>
+
+<section class="about-story-new section-pad">
+    <div class="container about-story-grid">
+        <div class="about-story-image reveal">
+            <img
+                src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=85"
+                alt="Beautiful mountain lake travel destination"
+            >
+            <div class="about-image-badge">
+                <span>✦</span>
+                <div>
+                    <strong>Explore More</strong>
+                    <small>Experience Life</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-story-content reveal">
+            <span class="about-label">OUR STORY</span>
+            <h2>
+                Every journey<br>
+                begins with a <em>dream.</em>
+            </h2>
+            <p>
+                Travel Explorer was created with a simple idea:
+                everyone deserves the opportunity to explore the world
+                and create meaningful memories without planning stress.
+            </p>
+            <p>
+                We bring together iconic domestic destinations, global getaways,
+                and thoughtfully designed holiday packages to help travellers book with confidence.
+            </p>
+            <div class="about-story-points">
+                <div><span>✓</span> Inspiring domestic &amp; international destinations</div>
+                <div><span>✓</span> Transparent booking with instant coupon savings</div>
+                <div><span>✓</span> Dedicated personal dashboard &amp; query support</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mission-section section-pad">
+    <div class="container">
+        <div class="about-section-heading reveal">
+            <span class="about-label">OUR PURPOSE</span>
+            <h2>What drives <em>us.</em></h2>
+            <p>Our values shape every experience we want to create.</p>
+        </div>
+
+        <div class="mission-grid">
+            <div class="mission-card reveal">
+                <div class="mission-icon">◎</div>
+                <span>01 / OUR MISSION</span>
+                <h3>Making Travel Simple</h3>
+                <p>
+                    Our mission is to make discovering destinations, comparing packages,
+                    and managing bookings simple, transparent, and enjoyable for everyone.
+                </p>
+            </div>
+
+            <div class="mission-card reveal">
+                <div class="mission-icon">✧</div>
+                <span>02 / OUR VISION</span>
+                <h3>Inspiring Exploration</h3>
+                <p>
+                    Our vision is to inspire more people to explore new
+                    destinations, experience different cultures, and create lifelong memories.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="why-us-section section-pad">
+    <div class="container">
+        <div class="about-section-heading reveal">
+            <span class="about-label">WHY TRAVEL EXPLORER</span>
+            <h2>Travel better.<br><em>Experience more.</em></h2>
+            <p>Discover what makes your travel planning experience special.</p>
+        </div>
+
+        <div class="why-us-grid">
+            <div class="why-card reveal">
+                <div class="why-icon">✈</div>
+                <h3>Beautiful Destinations</h3>
+                <p>Discover handpicked domestic and international locations crafted for unforgettable holidays.</p>
+            </div>
+            <div class="why-card reveal">
+                <div class="why-icon">◈</div>
+                <h3>Curated Packages</h3>
+                <p>Explore thoughtfully paced itineraries with accommodation, transfers, and sightseeing.</p>
+            </div>
+            <div class="why-card reveal">
+                <div class="why-icon">♡</div>
+                <h3>Memorable Experiences</h3>
+                <p>Enjoy authentic local culture, coastal sunsets, and alpine adventures.</p>
+            </div>
+            <div class="why-card reveal">
+                <div class="why-icon">✦</div>
+                <h3>Easy Management</h3>
+                <p>Track bookings, payment status, coupon codes, and queries in your personal dashboard.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="about-quote">
+    <div class="container reveal">
+        <span class="quote-symbol">“</span>
+        <h2>
+            Travel far enough,<br>
+            you meet <em>yourself.</em>
+        </h2>
+        <p>THE WORLD IS FULL OF STORIES. GO FIND YOURS.</p>
+    </div>
+</section>
+
+<section class="about-final-cta">
+    <div class="container about-final-content reveal">
+        <div>
+            <span class="about-label">YOUR NEXT ADVENTURE AWAITS</span>
+            <h2>
+                The world is waiting.<br>
+                Are you <em>ready?</em>
+            </h2>
+            <p>
+                Start exploring beautiful destinations and discover
+                your next unforgettable journey with Travel Explorer.
+            </p>
+        </div>
+        <div class="about-final-buttons">
+            <a href="{% url 'destinations' %}" class="about-btn">Explore Now <span>↗</span></a>
+            <a href="{% url 'contact' %}" class="about-outline-btn">Contact Us</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

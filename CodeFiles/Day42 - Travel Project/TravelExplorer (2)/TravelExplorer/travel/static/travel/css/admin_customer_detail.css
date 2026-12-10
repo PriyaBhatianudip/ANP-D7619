@@ -1,0 +1,76 @@
+/* ==========================================================
+   ADMIN INDIVIDUAL CUSTOMER PROFILE DETAIL PAGE
+========================================================== */
+
+.cdet-back {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--adm-green);
+    margin-bottom: 18px;
+}
+
+.cdet-back:hover {
+    color: var(--adm-orange);
+}
+
+.cdet-header-card {
+    background: var(--adm-green);
+    color: white;
+    padding: 28px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.cdet-header-card h2 {
+    font-family: var(--adm-serif);
+    font-size: 32px;
+}
+
+.cdet-header-card p {
+    color: var(--adm-sage);
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.cdet-info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.cdet-info-box {
+    background: var(--adm-cream);
+    border: 1px solid var(--adm-border);
+    padding: 15px;
+}
+
+.cdet-info-box small {
+    display: block;
+    font-size: 10px;
+    color: var(--adm-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    margin-bottom: 4px;
+}
+
+.cdet-info-box strong {
+    font-size: 14px;
+    color: var(--adm-green);
+}
+
+@media (max-width: 900px) {
+    .cdet-info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    .cdet-info-grid {
+        grid-template-columns: 1fr;
+    }
+}

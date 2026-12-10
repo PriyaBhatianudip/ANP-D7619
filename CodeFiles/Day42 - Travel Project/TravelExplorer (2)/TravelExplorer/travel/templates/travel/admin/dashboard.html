@@ -1,0 +1,144 @@
+{% extends 'travel/admin/admin_base.html' %}
+{% load static %}
+
+{% block title %}Admin Overview | Travel Explorer{% endblock %}
+{% block header_title %}Dashboard Overview{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'travel/css/admin_dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="dash-metrics-grid">
+    <div class="dash-metric-card dark">
+        <small>Registered Customers</small>
+        <strong>{{ metrics.total_customers }}</strong>
+        <a href="{% url 'admin_customers' %}" class="dash-metric-link">Manage Customers →</a>
+    </div>
+    <div class="dash-metric-card">
+        <small>Total Bookings</small>
+        <strong>{{ metrics.total_bookings }}</strong>
+        <a href="{% url 'admin_bookings' %}" class="dash-metric-link">All Bookings →</a>
+    </div>
+    <div class="dash-metric-card">
+        <small>Pending Bookings</small>
+        <strong>{{ metrics.pending_bookings }}</strong>
+        <a href="{% url 'admin_bookings_pending' %}" class="dash-metric-link">Review Pending →</a>
+    </div>
+    <div class="dash-metric-card">
+        <small>Confirmed Bookings</small>
+        <strong>{{ metrics.confirmed_bookings }}</strong>
+        <a href="{% url 'admin_bookings_confirmed' %}" class="dash-metric-link">View Confirmed →</a>
+    </div>
+    <div class="dash-metric-card">
+        <small>Cancelled Bookings</small>
+        <strong>{{ metrics.cancelled_bookings }}</strong>
+        <a href="{% url 'admin_bookings_cancelled' %}" class="dash-metric-link">View Cancelled →</a>
+    </div>
+
+    <div class="dash-metric-card">
+        <small>Total Customer Queries</small>
+        <strong>{{ metrics.total_queries }}</strong>
+        <a href="{% url 'admin_queries' %}" class="dash-metric-link">View Queries →</a>
+    </div>
+    <div class="dash-metric-card">
+        <small>Pending Queries</small>
+        <strong>{{ metrics.pending_queries }}</strong>
+        <a href="{% url 'admin_queries' %}?status=New" class="dash-metric-link">Reply Now →</a>
+    </div>
+    <div class="dash-metric-card">
+        <small>Contact Messages</small>
+        <strong>{{ metrics.total_contacts }}</strong>
+        <a href="{% url 'admin_contacts' %}" class="dash-metric-link">Open Inbox →</a>
+    </div>
+    <div class="dash-metric-card">
+        <small>Total Active Offers</small>
+        <strong>{{ metrics.active_offers }}</strong>
+        <a href="{% url 'admin_offers' %}" class="dash-metric-link">Manage Offers →</a>
+    </div>
+    <div class="dash-metric-card dark">
+        <small>Total Applied Offers</small>
+        <strong>{{ metrics.applied_offers }}</strong>
+        <a href="{% url 'admin_applied_offers' %}" class="dash-metric-link">View Applied →</a>
+    </div>
+</div>
+
+<div class="adm-panel">
+    <div class="adm-panel-head">
+        <h2>Recent Bookings</h2>
+        <a href="{% url 'admin_bookings' %}" class="adm-btn adm-btn-sm">View All Bookings</a>
+    </div>
+    <div class="adm-table-wrap">
+        <table class="adm-table">
+            <thead>
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Customer</th>
+                    <th>Package</th>
+                    <th>Travel Date</th>
+                    <th>Final Amount</th>
+                    <th>Status</th>
+                    <th>Payment</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for b in recent_bookings %}
+                <tr>
+                    <td><strong>{{ b.booking_id }}</strong></td>
+                    <td>{{ b.customer.full_name }}</td>
+                    <td>{{ b.package.title }}</td>
+                    <td>{{ b.travel_date|date:"d M Y" }}</td>
+                    <td><strong>₹{{ b.final_amount|floatformat:0 }}</strong></td>
+                    <td><span class="adm-badge badge-{{ b.booking_status|lower }}">{{ b.booking_status }}</span></td>
+                    <td><span class="adm-badge badge-{{ b.payment_status|lower }}">{{ b.payment_status }}</span></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="7">No bookings recorded yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="dash-split">
+    <div class="adm-panel">
+        <div class="adm-panel-head">
+            <h2>Latest Customer Queries</h2>
+            <a href="{% url 'admin_queries' %}" class="adm-btn adm-btn-sm">Manage</a>
+        </div>
+        {% for q in recent_queries %}
+        <div class="dash-item">
+            <div>
+                <strong>{{ q.query_code }} — {{ q.subject }}</strong>
+                <small>{{ q.customer.full_name }} · {{ q.created_at|date:"d M Y" }}</small>
+            </div>
+            <span class="adm-badge badge-{{ q.status|lower|slugify }}">{{ q.status }}</span>
+        </div>
+        {% empty %}
+        <p style="font-size:13px;color:#71807b;">No customer queries yet.</p>
+        {% endfor %}
+    </div>
+
+    <div class="adm-panel">
+        <div class="adm-panel-head">
+            <h2>Latest Contact Messages</h2>
+            <a href="{% url 'admin_contacts' %}" class="adm-btn adm-btn-sm">Inbox</a>
+        </div>
+        {% for c in recent_contacts %}
+        <div class="dash-item">
+            <div>
+                <strong>{{ c.name }} — {{ c.subject }}</strong>
+                <small>{{ c.email }} · {{ c.created_at|date:"d M Y" }}</small>
+            </div>
+            <span class="adm-badge {% if c.is_read %}badge-read{% else %}badge-unread{% endif %}">
+                {% if c.is_read %}Read{% else %}Unread{% endif %}
+            </span>
+        </div>
+        {% empty %}
+        <p style="font-size:13px;color:#71807b;">No contact messages yet.</p>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

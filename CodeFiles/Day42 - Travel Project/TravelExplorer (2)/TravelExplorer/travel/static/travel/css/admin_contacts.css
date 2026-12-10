@@ -1,0 +1,70 @@
+/* ==========================================================
+   ADMIN CONTACT MESSAGES MANAGEMENT PAGE
+========================================================== */
+
+.cnt-card {
+    border: 1px solid var(--adm-border);
+    background: white;
+    padding: 22px;
+    margin-bottom: 16px;
+}
+
+.cnt-card.unread {
+    border-left: 4px solid var(--adm-orange);
+    background: var(--adm-white);
+}
+
+.cnt-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.cnt-meta {
+    font-size: 12px;
+    color: var(--adm-muted);
+    margin-top: 3px;
+}
+
+.cnt-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.cnt-body {
+    background: var(--adm-cream);
+    padding: 14px;
+    font-size: 13px;
+    color: var(--adm-green-mid);
+    line-height: 1.75;
+    margin-bottom: 14px;
+}
+
+.cnt-reply-form {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.cnt-reply-form textarea {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid #d9ddd3;
+    background: white;
+    font-size: 13px;
+    min-height: 60px;
+}
+
+@media (max-width: 680px) {
+    .cnt-reply-form {
+        flex-direction: column;
+    }
+
+    .cnt-reply-form textarea {
+        width: 100%;
+    }
+}

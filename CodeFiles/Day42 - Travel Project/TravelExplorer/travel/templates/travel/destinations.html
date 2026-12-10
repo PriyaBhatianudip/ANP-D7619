@@ -1,0 +1,519 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Travel Explorer | Home</title>
+    <link rel="stylesheet" href="{% static 'travel/style.css' %}">
+</head>
+<body>
+
+ <!----------------------------------- Navbar------------------------------ -->
+<nav class="travel-navbar" id="travelNavbar">
+
+    <div class="nav-container">
+
+        <!-- Logo -->
+        <a href="/" class="nav-logo">
+            <span class="nav-logo-icon">✦</span>
+            <span>Travel<span class="logo-highlight">Explorer</span></span>
+        </a>
+
+        <!-- Navigation Links -->
+        <div class="nav-links" id="navLinks">
+
+            <a href="/" class="nav-link">Home</a>
+
+            <a href="/destinations/" class="nav-link">
+                Destinations
+            </a>
+
+            <a href="/packages/" class="nav-link">
+                Packages
+            </a>
+
+            <a href="/about/" class="nav-link">
+                About
+            </a>
+
+            <a href="/contact/" class="nav-link">
+                Contact
+            </a>
+
+            <a href="/packages/" class="nav-book-btn">
+                Explore Now <span>↗</span>
+            </a>
+
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button class="nav-toggle" id="navToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="navLinks">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+    </div>
+
+</nav>
+ <!----------------------------------- Navbar End------------------------------ -->
+
+ <!-- DESTINATION HERO -->
+<section class="destination-hero">
+    <div class="destination-hero-overlay"></div>
+
+    <div class="container destination-hero-content reveal">
+        <span class="about-label">EXPLORE THE BEAUTY OF INDIA</span>
+
+        <h1>
+            Find Your Next<br>
+            <em>Beautiful Escape.</em>
+        </h1>
+
+        <p>
+            From peaceful mountains to golden beaches,
+            discover destinations that make every journey special.
+        </p>
+
+        <a href="#all-destinations" class="destination-hero-btn">
+            Discover Destinations <span>↓</span>
+        </a>
+    </div>
+
+    <div class="destination-hero-bottom">
+        <span>TRAVEL · DISCOVER · EXPERIENCE</span>
+        <span>EXPLORE INDIA ↓</span>
+    </div>
+</section>
+
+
+<!-- INTRO SECTION -->
+<section class="destination-intro section-pad">
+    <div class="container destination-intro-content reveal">
+        <span class="about-label">PLACES WORTH EXPLORING</span>
+
+        <h2>
+            Discover places that<br>
+            take your breath <em>away.</em>
+        </h2>
+
+        <p>
+            Every destination has something special to offer.
+            Find your perfect escape and create unforgettable
+            memories with Travel Explorer.
+        </p>
+    </div>
+</section>
+
+
+<!-- SEARCH AND FILTER -->
+<section class="destination-explorer" id="all-destinations">
+    <div class="container">
+
+        <div class="destination-toolbar reveal">
+
+            <div class="destination-search">
+                <span>⌕</span>
+                <input
+                    type="search"
+                    id="destinationSearch"
+                    placeholder="Search your favourite destination..."
+                    aria-label="Search destinations"
+                >
+            </div>
+
+            <span class="destination-count" id="destinationCount">
+                5 DESTINATIONS
+            </span>
+
+        </div>
+
+        <div class="destination-filters reveal">
+            <button class="destination-filter active" data-filter="all">
+                All Places
+            </button>
+
+            <button class="destination-filter" data-filter="mountains">
+                Mountains
+            </button>
+
+            <button class="destination-filter" data-filter="beaches">
+                Beaches
+            </button>
+
+            <button class="destination-filter" data-filter="heritage">
+                Heritage
+            </button>
+
+            <button class="destination-filter" data-filter="nature">
+                Nature
+            </button>
+        </div>
+
+
+        <!-- DESTINATION CARDS -->
+        <div class="destination-grid" id="destinationGrid">
+
+            <!-- MANALI -->
+            <article class="destination-card reveal"
+                data-name="manali"
+                data-category="mountains nature">
+
+                <div class="destination-card-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1000&q=85"
+                        alt="Beautiful mountains in Manali"
+                        loading="lazy"
+                    >
+
+                    <span class="destination-location">HIMACHAL PRADESH</span>
+                    <span class="destination-number">01</span>
+                </div>
+
+                <div class="destination-card-content">
+                    <span class="destination-type">MOUNTAINS & ADVENTURE</span>
+                    <h3>Manali</h3>
+
+                    <p>
+                        Experience snow-covered mountains, beautiful
+                        valleys and thrilling mountain adventures.
+                    </p>
+
+                    <a href="{% url 'packages' %}" class="destination-link">
+                        Explore Packages <span>↗</span>
+                    </a>
+                </div>
+            </article>
+
+
+            <!-- GOA -->
+            <article class="destination-card reveal"
+                data-name="goa"
+                data-category="beaches nature">
+
+                <div class="destination-card-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1000&q=85"
+                        alt="Beautiful tropical beach in Goa"
+                        loading="lazy"
+                    >
+
+                    <span class="destination-location">GOA, INDIA</span>
+                    <span class="destination-number">02</span>
+                </div>
+
+                <div class="destination-card-content">
+                    <span class="destination-type">BEACHES & RELAXATION</span>
+                    <h3>Goa</h3>
+
+                    <p>
+                        Enjoy golden beaches, beautiful sunsets,
+                        coastal views and relaxing holiday experiences.
+                    </p>
+
+                    <a href="{% url 'packages' %}" class="destination-link">
+                        Explore Packages <span>↗</span>
+                    </a>
+                </div>
+            </article>
+
+
+            <!-- JAIPUR -->
+            <article class="destination-card reveal"
+                data-name="jaipur"
+                data-category="heritage">
+
+                <div class="destination-card-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1000&q=85"
+                        alt="Historic architecture in Jaipur"
+                        loading="lazy"
+                    >
+
+                    <span class="destination-location">RAJASTHAN</span>
+                    <span class="destination-number">03</span>
+                </div>
+
+                <div class="destination-card-content">
+                    <span class="destination-type">CULTURE & HERITAGE</span>
+                    <h3>Jaipur</h3>
+
+                    <p>
+                        Explore royal palaces, historic forts,
+                        colourful markets and rich Rajasthani culture.
+                    </p>
+
+                    <a href="{% url 'packages' %}" class="destination-link">
+                        Explore Packages <span>↗</span>
+                    </a>
+                </div>
+            </article>
+
+
+            <!-- UDAIPUR -->
+            <article class="destination-card reveal"
+                data-name="udaipur"
+                data-category="heritage nature">
+
+                <div class="destination-card-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1595658658481-d53d3f999875?auto=format&fit=crop&w=1000&q=85"
+                        alt="Lake and palaces in Udaipur"
+                        loading="lazy"
+                    >
+
+                    <span class="destination-location">RAJASTHAN</span>
+                    <span class="destination-number">04</span>
+                </div>
+
+                <div class="destination-card-content">
+                    <span class="destination-type">LAKES & ROYALTY</span>
+                    <h3>Udaipur</h3>
+
+                    <p>
+                        Discover romantic lakes, stunning palaces
+                        and the timeless charm of Rajasthan.
+                    </p>
+
+                    <a href="{% url 'packages' %}" class="destination-link">
+                        Explore Packages <span>↗</span>
+                    </a>
+                </div>
+            </article>
+
+
+            <!-- MUNNAR -->
+            <article class="destination-card reveal"
+                data-name="munnar"
+                data-category="nature mountains">
+
+                <div class="destination-card-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1000&q=85"
+                        alt="Green tea gardens in Munnar"
+                        loading="lazy"
+                    >
+
+                    <span class="destination-location">KERALA</span>
+                    <span class="destination-number">05</span>
+                </div>
+
+                <div class="destination-card-content">
+                    <span class="destination-type">NATURE & HILLS</span>
+                    <h3>Munnar</h3>
+
+                    <p>
+                        Relax among lush green tea gardens, misty
+                        hills and beautiful natural landscapes.
+                    </p>
+
+                    <a href="{% url 'packages' %}" class="destination-link">
+                        Explore Packages <span>↗</span>
+                    </a>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="destination-empty" id="destinationEmpty" hidden>
+            <span>⌕</span>
+            <h3>No destinations found</h3>
+            <p>Try another destination or select a different category.</p>
+            <button id="resetDestinations">View All Destinations</button>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- EXPLORE INDIA BANNER -->
+<section class="explore-india-section">
+    <div class="explore-india-overlay"></div>
+
+    <div class="container explore-india-content reveal">
+        <span class="about-label">INCREDIBLE INDIA</span>
+
+        <h2>
+            One country.<br>
+            Endless <em>experiences.</em>
+        </h2>
+
+        <p>
+            Experience India's mountains, beaches, heritage,
+            culture and breathtaking natural beauty.
+        </p>
+
+        <a href="{% url 'packages' %}" class="about-btn">
+            View Travel Packages <span>↗</span>
+        </a>
+    </div>
+</section>
+
+
+<!-- FINAL CTA -->
+<section class="destination-final-cta">
+    <div class="container destination-final-content reveal">
+
+        <div>
+            <span class="about-label">MAKE YOUR NEXT MOVE</span>
+
+            <h2>
+                Your dream destination<br>
+                is just a <em>journey away.</em>
+            </h2>
+
+            <p>
+                Find a travel package and start planning
+                your next unforgettable adventure.
+            </p>
+        </div>
+
+        <div class="destination-final-actions">
+            <a href="{% url 'packages' %}" class="about-btn">
+                Explore Packages <span>↗</span>
+            </a>
+
+            <a href="{% url 'contact' %}" class="about-outline-btn">
+                Contact Us
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+ 
+
+<!-- -----------------------Footer Code Start ----------------------->
+<footer class="travel-footer">
+
+    <!-- Decorative Background -->
+    <div class="footer-glow footer-glow-one"></div>
+    <div class="footer-glow footer-glow-two"></div>
+
+    <div class="container">
+
+        <!-- Footer Main Content -->
+        <div class="footer-main">
+
+            <!-- Brand Section -->
+            <div class="footer-about">
+                <a href="{% url 'home' %}" class="footer-logo">
+                    <span class="logo-icon">✦</span>
+                    <span>Travel<span>Explorer</span></span>
+                </a>
+
+                <p>
+                    Discover beautiful destinations, explore amazing
+                    cultures and create unforgettable memories.
+                    Your next adventure begins with us.
+                </p>
+
+                <div class="footer-socials">
+                    <a href="https://facebook.com" target="_blank" aria-label="Facebook">f</a>
+                    <a href="https://instagram.com" target="_blank" aria-label="Instagram">◎</a>
+                    <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn">in</a>
+                    <a href="https://youtube.com" target="_blank" aria-label="YouTube">▶</a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'destinations' %}">Destinations</a></li>
+                    <li><a href="{% url 'packages' %}">Travel Packages</a></li>
+                    <li><a href="{% url 'about' %}">About Us</a></li>
+                    <li><a href="{% url 'contact' %}">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Destinations -->
+            <div class="footer-column">
+                <h3>Top Destinations</h3>
+                <ul>
+                    <li><a href="{% url 'destinations' %}">Manali</a></li>
+                    <li><a href="{% url 'destinations' %}">Goa</a></li>
+                    <li><a href="{% url 'destinations' %}">Jaipur</a></li>
+                    <li><a href="{% url 'destinations' %}">Udaipur</a></li>
+                    <li><a href="{% url 'destinations' %}">Munnar</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="footer-column footer-contact">
+                <h3>Get In Touch</h3>
+
+                <div class="contact-detail">
+                    <span class="contact-symbol">✉</span>
+                    <div>
+                        <small>Email Address</small>
+                        <a href="mailto:hello@travelexplorer.example">
+                            hello@travelexplorer.example
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <span class="contact-symbol">☎</span>
+                    <div>
+                        <small>Phone Number</small>
+                        <a href="tel:+919876543210">
+                            +91 98765 43210
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <span class="contact-symbol">⌖</span>
+                    <div>
+                        <small>Office Address</small>
+                        <p>Connaught Place, New Delhi, India</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Newsletter Style Call to Action -->
+        <div class="footer-cta">
+            <div>
+                <span class="footer-tag">YOUR NEXT ADVENTURE AWAITS</span>
+                <h2>Let's explore somewhere <em>beautiful.</em></h2>
+            </div>
+
+            <a href="{% url 'packages' %}" class="footer-cta-btn">
+                Explore Packages <span>↗</span>
+            </a>
+        </div>
+
+        <!-- Bottom Footer -->
+        <div class="footer-bottom">
+
+            <p>
+                © <span id="footer-year">2026</span>
+                Travel Explorer. All Rights Reserved.
+            </p>
+
+            <div class="footer-legal">
+                <a href="{% url 'about' %}">About Us</a>
+                <a href="{% url 'contact' %}">Support</a>
+            </div>
+
+            <button class="back-to-top" id="backToTop" aria-label="Back to top">
+                ↑
+            </button>
+
+        </div>
+    </div>
+</footer>
+<!-- -----------------------Footer Code End ----------------------->
+
+
+
+</body>
+</html>

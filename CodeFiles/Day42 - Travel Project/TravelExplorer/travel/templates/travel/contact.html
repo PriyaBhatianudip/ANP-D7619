@@ -1,0 +1,618 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Travel Explorer | Home</title>
+    <link rel="stylesheet" href="{% static 'travel/style.css' %}">
+</head>
+<body>
+
+ <!----------------------------------- Navbar------------------------------ -->
+<nav class="travel-navbar" id="travelNavbar">
+
+    <div class="nav-container">
+
+        <!-- Logo -->
+        <a href="/" class="nav-logo">
+            <span class="nav-logo-icon">✦</span>
+            <span>Travel<span class="logo-highlight">Explorer</span></span>
+        </a>
+
+        <!-- Navigation Links -->
+        <div class="nav-links" id="navLinks">
+
+            <a href="/" class="nav-link">Home</a>
+
+            <a href="/destinations/" class="nav-link">
+                Destinations
+            </a>
+
+            <a href="/packages/" class="nav-link">
+                Packages
+            </a>
+
+            <a href="/about/" class="nav-link">
+                About
+            </a>
+
+            <a href="/contact/" class="nav-link">
+                Contact
+            </a>
+
+            <a href="/packages/" class="nav-book-btn">
+                Explore Now <span>↗</span>
+            </a>
+
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button class="nav-toggle" id="navToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="navLinks">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+    </div>
+
+</nav>
+ <!----------------------------------- Navbar End------------------------------ -->
+
+ <!-- CONTACT HERO -->
+<section class="contact-hero">
+    <div class="contact-hero-overlay"></div>
+
+    <div class="container contact-hero-content reveal">
+        <span class="about-label">WE WOULD LOVE TO HEAR FROM YOU</span>
+
+        <h1>
+            Let's Start a<br>
+            <em>Conversation.</em>
+        </h1>
+
+        <p>
+            Have a travel question or planning your next adventure?
+            Get in touch with our team. We are here to help.
+        </p>
+
+        <a href="#contact-form-section" class="about-btn">
+            Send Us a Message <span>↗</span>
+        </a>
+    </div>
+
+    <div class="contact-hero-bottom">
+        <span>CONNECT · DISCOVER · EXPLORE</span>
+        <span>WE ARE HERE FOR YOU ↓</span>
+    </div>
+</section>
+
+
+<!-- CONTACT INTRO -->
+<section class="contact-intro section-pad">
+    <div class="container contact-intro-content reveal">
+        <span class="about-label">GET IN TOUCH</span>
+
+        <h2>
+            Every great journey<br>
+            starts with a <em>hello.</em>
+        </h2>
+
+        <p>
+            Whether you need help choosing a destination, want to
+            explore our packages or simply have a question,
+            we would be happy to hear from you.
+        </p>
+    </div>
+</section>
+
+
+<!-- CONTACT INFORMATION CARDS -->
+<section class="contact-info-section">
+    <div class="container contact-info-grid">
+
+        <div class="contact-info-card reveal">
+            <div class="contact-info-icon">✉</div>
+            <span>EMAIL US</span>
+            <h3>Send an Email</h3>
+            <p>Have a question? Drop us an email.</p>
+            <a href="mailto:hello@travelexplorer.example">
+                hello@travelexplorer.example ↗
+            </a>
+        </div>
+
+        <div class="contact-info-card reveal">
+            <div class="contact-info-icon">☎</div>
+            <span>CALL US</span>
+            <h3>Let's Talk</h3>
+            <p>We would love to discuss your travel plans.</p>
+            <a href="tel:+919876543210">
+                +91 98765 43210 ↗
+            </a>
+        </div>
+
+        <div class="contact-info-card reveal">
+            <div class="contact-info-icon">⌖</div>
+            <span>VISIT US</span>
+            <h3>Our Office</h3>
+            <p>Come and say hello to our team.</p>
+            <a href="#office-location">
+                New Delhi, India ↗
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CONTACT FORM SECTION -->
+<section class="contact-form-section section-pad"
+    id="contact-form-section">
+
+    <div class="container contact-form-grid">
+
+        <!-- LEFT INFORMATION -->
+        <div class="contact-form-left reveal">
+
+            <span class="about-label">LET'S CONNECT</span>
+
+            <h2>
+                Tell us about<br>
+                your <em>next journey.</em>
+            </h2>
+
+            <p>
+                Share your thoughts, questions or travel plans.
+                Fill out the form and get in touch with Travel Explorer.
+            </p>
+
+            <div class="contact-working-info">
+                <div>
+                    <span class="working-icon">✦</span>
+                    <div>
+                        <strong>Travel Assistance</strong>
+                        <small>Get help with your travel enquiries.</small>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="working-icon">✦</span>
+                    <div>
+                        <strong>Package Information</strong>
+                        <small>Learn more about our travel packages.</small>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="working-icon">✦</span>
+                    <div>
+                        <strong>Personal Enquiries</strong>
+                        <small>We welcome your questions and feedback.</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-social-area">
+                <span>FOLLOW OUR JOURNEY</span>
+
+                <div class="footer-socials">
+                    <a href="https://facebook.com"
+                       target="_blank" rel="noopener"
+                       aria-label="Facebook">f</a>
+
+                    <a href="https://instagram.com"
+                       target="_blank" rel="noopener"
+                       aria-label="Instagram">◎</a>
+
+                    <a href="https://linkedin.com"
+                       target="_blank" rel="noopener"
+                       aria-label="LinkedIn">in</a>
+
+                    <a href="https://youtube.com"
+                       target="_blank" rel="noopener"
+                       aria-label="YouTube">▶</a>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT CONTACT FORM -->
+        <div class="contact-form-wrapper reveal">
+
+            <div class="contact-form-heading">
+                <span class="about-label">SEND A MESSAGE</span>
+                <h3>We are listening.</h3>
+                <p>Fill in the details below to contact our team.</p>
+            </div>
+
+            <form id="travelContactForm" method="post">
+            {% csrf_token %}
+                <div class="contact-input-row">
+
+                    <div class="contact-input-group">
+                        <label for="contactName">Your Name *</label>
+                        <input
+                            type="text"
+                            id="contactName"
+                            name="name"
+                            placeholder="Enter your full name"
+                            maxlength="100"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+
+                    <div class="contact-input-group">
+                        <label for="contactEmail">Email Address *</label>
+                        <input
+                            type="email"
+                            id="contactEmail"
+                            name="email"
+                            placeholder="your@email.com"
+                            maxlength="254"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div class="contact-input-row">
+
+                    <div class="contact-input-group">
+                        <label for="contactPhone">Phone Number</label>
+                        <input
+                            type="tel"
+                            id="contactPhone"
+                            name="phone"
+                            placeholder="+91 98765 43210"
+                            maxlength="20"
+                            autocomplete="tel"
+                        >
+                    </div>
+
+                    <div class="contact-input-group">
+                        <label for="contactSubject">Subject *</label>
+                        <select id="contactSubject" name="subject" required>
+                            <option value="">Select an enquiry</option>
+                            <option value="Travel Package">Travel Package</option>
+                            <option value="Destination Information">
+                                Destination Information
+                            </option>
+                            <option value="Booking Enquiry">Booking Enquiry</option>
+                            <option value="General Enquiry">General Enquiry</option>
+                            <option value="Feedback">Feedback</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="contact-input-group">
+                    <label for="contactMessage">Your Message *</label>
+
+                    <textarea
+                        id="contactMessage"
+                        name="message"
+                        rows="5"
+                        maxlength="3000"
+                        placeholder="Tell us how we can help you..."
+                        required
+                    ></textarea>
+                </div>
+
+                <p class="contact-form-status"
+                   id="contactFormStatus"
+                   role="status"
+                   aria-live="polite"></p>
+
+                <button type="submit" class="contact-submit-btn">
+                    Send Message <span>↗</span>
+                </button>
+
+                <small class="contact-form-note">
+                    * Required fields. Your email application will open
+                    to send the message.
+                </small>
+
+            </form>
+            {% if submitted %}
+            <h3>Thank You, {{name}}!</h3>
+            <p>Your Message has been received.</p>
+            {% endif %}
+        </div>
+
+    </div>
+</section>
+
+
+<!-- OFFICE LOCATION -->
+<section class="office-location-section section-pad"
+    id="office-location">
+
+    <div class="container">
+
+        <div class="about-section-heading reveal">
+            <span class="about-label">FIND US</span>
+            <h2>Visit our <em>office.</em></h2>
+            <p>We look forward to connecting with you.</p>
+        </div>
+
+        <div class="office-location-grid">
+
+            <div class="office-location-details reveal">
+
+                <span class="about-label">TRAVEL EXPLORER OFFICE</span>
+
+                <h3>Let's meet in person.</h3>
+
+                <div class="office-detail-item">
+                    <span>⌖</span>
+                    <div>
+                        <strong>Office Address</strong>
+                        <p>Connaught Place, New Delhi, India</p>
+                    </div>
+                </div>
+
+                <div class="office-detail-item">
+                    <span>✉</span>
+                    <div>
+                        <strong>Email</strong>
+                        <p>hello@travelexplorer.example</p>
+                    </div>
+                </div>
+
+                <div class="office-detail-item">
+                    <span>☎</span>
+                    <div>
+                        <strong>Phone</strong>
+                        <p>+91 98765 43210</p>
+                    </div>
+                </div>
+
+                <a
+                    href="https://www.google.com/maps/search/?api=1&query=Connaught+Place+New+Delhi+India"
+                    target="_blank"
+                    rel="noopener"
+                    class="about-btn"
+                >
+                    Get Directions <span>↗</span>
+                </a>
+
+            </div>
+
+            <div class="office-map reveal">
+                <iframe
+                    title="Travel Explorer office location"
+                    src="https://maps.google.com/maps?q=Connaught%20Place%2C%20New%20Delhi%2C%20India&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- FAQ SECTION -->
+<section class="contact-faq-section section-pad">
+
+    <div class="container">
+
+        <div class="about-section-heading reveal">
+            <span class="about-label">HAVE QUESTIONS?</span>
+            <h2>Frequently asked <em>questions.</em></h2>
+            <p>Some useful information to help you get started.</p>
+        </div>
+
+        <div class="contact-faq-list reveal">
+
+            <details class="contact-faq-item">
+                <summary>How can I explore travel packages?</summary>
+                <p>
+                    Visit our Packages page to explore available
+                    destinations, travel durations and prices.
+                </p>
+            </details>
+
+            <details class="contact-faq-item">
+                <summary>How can I enquire about a destination?</summary>
+                <p>
+                    You can use our contact form, email us or call
+                    our team for destination-related enquiries.
+                </p>
+            </details>
+
+            <details class="contact-faq-item">
+                <summary>Can I get information about a travel package?</summary>
+                <p>
+                    Yes. Select Travel Package in the contact form
+                    and share your requirements with us.
+                </p>
+            </details>
+
+            <details class="contact-faq-item">
+                <summary>How can I contact Travel Explorer?</summary>
+                <p>
+                    You can contact us through email, phone or
+                    the contact form available on this page.
+                </p>
+            </details>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL CTA -->
+<section class="contact-final-cta">
+    <div class="container contact-final-content reveal">
+
+        <div>
+            <span class="about-label">YOUR NEXT ADVENTURE AWAITS</span>
+
+            <h2>
+                Let's make your<br>
+                travel dreams <em>happen.</em>
+            </h2>
+
+            <p>
+                Explore amazing destinations and discover
+                experiences worth remembering.
+            </p>
+        </div>
+
+        <div class="contact-final-actions">
+            <a href="{% url 'destinations' %}" class="about-btn">
+                Explore Destinations <span>↗</span>
+            </a>
+
+            <a href="{% url 'packages' %}" class="about-outline-btn">
+                View Packages
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+ 
+
+<!-- -----------------------Footer Code Start ----------------------->
+<footer class="travel-footer">
+
+    <!-- Decorative Background -->
+    <div class="footer-glow footer-glow-one"></div>
+    <div class="footer-glow footer-glow-two"></div>
+
+    <div class="container">
+
+        <!-- Footer Main Content -->
+        <div class="footer-main">
+
+            <!-- Brand Section -->
+            <div class="footer-about">
+                <a href="{% url 'home' %}" class="footer-logo">
+                    <span class="logo-icon">✦</span>
+                    <span>Travel<span>Explorer</span></span>
+                </a>
+
+                <p>
+                    Discover beautiful destinations, explore amazing
+                    cultures and create unforgettable memories.
+                    Your next adventure begins with us.
+                </p>
+
+                <div class="footer-socials">
+                    <a href="https://facebook.com" target="_blank" aria-label="Facebook">f</a>
+                    <a href="https://instagram.com" target="_blank" aria-label="Instagram">◎</a>
+                    <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn">in</a>
+                    <a href="https://youtube.com" target="_blank" aria-label="YouTube">▶</a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'destinations' %}">Destinations</a></li>
+                    <li><a href="{% url 'packages' %}">Travel Packages</a></li>
+                    <li><a href="{% url 'about' %}">About Us</a></li>
+                    <li><a href="{% url 'contact' %}">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Destinations -->
+            <div class="footer-column">
+                <h3>Top Destinations</h3>
+                <ul>
+                    <li><a href="{% url 'destinations' %}">Manali</a></li>
+                    <li><a href="{% url 'destinations' %}">Goa</a></li>
+                    <li><a href="{% url 'destinations' %}">Jaipur</a></li>
+                    <li><a href="{% url 'destinations' %}">Udaipur</a></li>
+                    <li><a href="{% url 'destinations' %}">Munnar</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="footer-column footer-contact">
+                <h3>Get In Touch</h3>
+
+                <div class="contact-detail">
+                    <span class="contact-symbol">✉</span>
+                    <div>
+                        <small>Email Address</small>
+                        <a href="mailto:hello@travelexplorer.example">
+                            hello@travelexplorer.example
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <span class="contact-symbol">☎</span>
+                    <div>
+                        <small>Phone Number</small>
+                        <a href="tel:+919876543210">
+                            +91 98765 43210
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <span class="contact-symbol">⌖</span>
+                    <div>
+                        <small>Office Address</small>
+                        <p>Connaught Place, New Delhi, India</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Newsletter Style Call to Action -->
+        <div class="footer-cta">
+            <div>
+                <span class="footer-tag">YOUR NEXT ADVENTURE AWAITS</span>
+                <h2>Let's explore somewhere <em>beautiful.</em></h2>
+            </div>
+
+            <a href="{% url 'packages' %}" class="footer-cta-btn">
+                Explore Packages <span>↗</span>
+            </a>
+        </div>
+
+        <!-- Bottom Footer -->
+        <div class="footer-bottom">
+
+            <p>
+                © <span id="footer-year">2026</span>
+                Travel Explorer. All Rights Reserved.
+            </p>
+
+            <div class="footer-legal">
+                <a href="{% url 'about' %}">About Us</a>
+                <a href="{% url 'contact' %}">Support</a>
+            </div>
+
+            <button class="back-to-top" id="backToTop" aria-label="Back to top">
+                ↑
+            </button>
+
+        </div>
+    </div>
+</footer>
+<!-- -----------------------Footer Code End ----------------------->
+
+
+
+</body>
+</html>

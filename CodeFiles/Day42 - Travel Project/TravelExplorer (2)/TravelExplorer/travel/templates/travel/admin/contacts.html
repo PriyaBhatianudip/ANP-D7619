@@ -1,0 +1,77 @@
+{% extends 'travel/admin/admin_base.html' %}
+{% load static %}
+
+{% block title %}Contact Messages | Travel Explorer Admin{% endblock %}
+{% block header_title %}Contact Messages{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'travel/css/admin_contacts.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="adm-panel">
+    <div class="adm-panel-head">
+        <h2>Contact Us Inbox</h2>
+        <span class="adm-badge badge-completed">{{ total_count }} Message{{ total_count|pluralize }}</span>
+    </div>
+
+    <form method="get" class="adm-toolbar">
+        <input type="search" name="q" value="{{ search_query }}" placeholder="Search sender name, email, subject...">
+        <select name="filter">
+            <option value="all" {% if filter_val == 'all' %}selected{% endif %}>All Messages</option>
+            <option value="unread" {% if filter_val == 'unread' %}selected{% endif %}>Unread Only</option>
+            <option value="read" {% if filter_val == 'read' %}selected{% endif %}>Read Only</option>
+            <option value="replied" {% if filter_val == 'replied' %}selected{% endif %}>Replied</option>
+        </select>
+        <button type="submit" class="adm-btn">Filter</button>
+    </form>
+
+    {% for m in page_obj %}
+    <div class="cnt-card {% if not m.is_read %}unread{% endif %}">
+        <div class="cnt-top">
+            <div>
+                <strong style="font-size:16px;">{{ m.subject }} — {{ m.name }}</strong>
+                <div class="cnt-meta">
+                    ✉ {{ m.email }} · ☎ {{ m.phone|default:"Not provided" }} · {{ m.created_at|date:"d M Y, h:i A" }}
+                </div>
+            </div>
+            <div class="cnt-actions">
+                <span class="adm-badge {% if m.is_read %}badge-read{% else %}badge-unread{% endif %}">
+                    {% if m.is_read %}Read{% else %}Unread{% endif %}
+                </span>
+                <form method="post" action="{% url 'admin_contact_action' m.id %}" style="display:inline;">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="toggle_read">
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    <button type="submit" class="adm-btn adm-btn-outline adm-btn-sm">
+                        Mark {% if m.is_read %}Unread{% else %}Read{% endif %}
+                    </button>
+                </form>
+                <form method="post" action="{% url 'admin_contact_action' m.id %}" style="display:inline;" onsubmit="return confirm('Delete contact message from {{ m.name }}?');">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="delete">
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    <button type="submit" class="adm-btn adm-btn-danger adm-btn-sm">Delete</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="cnt-body">{{ m.message }}</div>
+
+        <form method="post" action="{% url 'admin_contact_action' m.id %}" class="cnt-reply-form">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="reply">
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <textarea name="admin_reply" placeholder="Write reply note / response for {{ m.name }}...">{{ m.admin_reply }}</textarea>
+            <button type="submit" class="adm-btn adm-btn-orange">Save Reply</button>
+        </form>
+    </div>
+    {% empty %}
+    <p style="font-size:13px;color:#71807b;">No contact messages found.</p>
+    {% endfor %}
+
+    {% include 'travel/admin/_pagination.html' %}
+</div>
+
+{% endblock %}

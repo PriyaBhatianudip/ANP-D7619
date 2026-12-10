@@ -1,0 +1,89 @@
+{% extends 'travel/base.html' %}
+{% load static %}
+
+{% block title %}Travel Explorer | Customer Login{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'travel/css/login.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="auth-page-section">
+    <div class="container">
+        <div class="auth-split-card">
+            <div class="auth-brand-panel">
+                <div>
+                    <span class="te-label te-label-light">TRAVELLER PORTAL</span>
+                    <h1>Welcome Back, <em>Explorer.</em></h1>
+                    <p>
+                        Sign in to manage your upcoming holidays, check booking &amp; payment status,
+                        track support queries, and unlock exclusive coupon savings.
+                    </p>
+                </div>
+
+                <div class="auth-perks">
+                    <div><span>✓</span> Instant access to your bookings &amp; itineraries</div>
+                    <div><span>✓</span> Live query tracking &amp; direct team replies</div>
+                    <div><span>✓</span> Apply coupon codes &amp; manage your profile</div>
+                </div>
+            </div>
+
+            <div class="auth-form-panel">
+                <span class="te-label">CUSTOMER SIGN IN</span>
+                <h2>Sign in to your account</h2>
+                <p class="auth-form-sub">Enter your registered email address or mobile number.</p>
+
+                <form method="post" action="{% url 'customer_login' %}">
+                    {% csrf_token %}
+                    {% if next_url %}
+                    <input type="hidden" name="next" value="{{ next_url }}">
+                    {% endif %}
+
+                    <div class="auth-field">
+                        <label for="loginIdentifier">Email Address or Mobile Number *</label>
+                        <input
+                            type="text"
+                            id="loginIdentifier"
+                            name="identifier"
+                            value="{{ identifier }}"
+                            placeholder="you@example.com or 9876543210"
+                            required
+                            autofocus
+                        >
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="loginPassword">Password *</label>
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            name="password"
+                            placeholder="Enter your password"
+                            required
+                        >
+                    </div>
+
+                    <div class="auth-options-row">
+                        <label class="auth-checkbox">
+                            <input type="checkbox" name="remember_me" {% if remember_me %}checked{% endif %}>
+                            Remember Me
+                        </label>
+                        <a href="{% url 'forgot_password' %}" class="auth-forgot-link">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="auth-submit-btn">
+                        Sign In to Dashboard <span>↗</span>
+                    </button>
+                </form>
+
+                <div class="auth-footer-links">
+                    <span>New to Travel Explorer? <a href="{% url 'customer_register' %}">Create Account</a></span>
+                    <a href="{% url 'admin_login' %}" style="color:#142c29;">Admin Login →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

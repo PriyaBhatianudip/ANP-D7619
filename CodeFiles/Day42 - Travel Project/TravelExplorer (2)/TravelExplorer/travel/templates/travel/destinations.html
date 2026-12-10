@@ -1,0 +1,189 @@
+{% extends 'travel/base.html' %}
+{% load static %}
+
+{% block title %}Travel Explorer | Destinations{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'travel/css/destinations.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="destination-hero">
+    <div class="destination-hero-overlay"></div>
+    <div class="container destination-hero-content reveal">
+        <span class="te-label te-label-light">EXPLORE INDIA &amp; BEYOND</span>
+        <h1>
+            Find Your Next<br>
+            <em>Beautiful Escape.</em>
+        </h1>
+        <p>
+            From peaceful Himalayan valleys to golden beaches and global wonders,
+            discover destinations that make every journey special.
+        </p>
+        <a href="#all-destinations" class="destination-hero-btn">
+            Discover Destinations <span>↓</span>
+        </a>
+    </div>
+    <div class="destination-hero-bottom">
+        <span>TRAVEL · DISCOVER · EXPERIENCE</span>
+        <span>EXPLORE DESTINATIONS ↓</span>
+    </div>
+</section>
+
+<section class="destination-intro section-pad">
+    <div class="container destination-intro-content reveal">
+        <span class="te-label">PLACES WORTH EXPLORING</span>
+        <h2>
+            Discover places that<br>
+            take your breath <em>away.</em>
+        </h2>
+        <p>
+            Every destination has something special to offer. Browse by category or scope,
+            explore detailed highlights, and choose the travel package built for you.
+        </p>
+    </div>
+</section>
+
+<section class="destination-explorer" id="all-destinations">
+    <div class="container">
+        <div class="destination-toolbar reveal">
+            <div class="destination-search">
+                <span>⌕</span>
+                <input
+                    type="search"
+                    id="destinationSearch"
+                    placeholder="Search your favourite destination..."
+                    aria-label="Search destinations"
+                >
+            </div>
+            <span class="destination-count" id="destinationCount">
+                {{ destinations|length }} DESTINATION{{ destinations|length|pluralize|upper }}
+            </span>
+        </div>
+
+        <div class="destination-controls-row reveal">
+            <div class="destination-filters">
+                <button class="destination-filter active" data-filter="all">All Places</button>
+                <button class="destination-filter" data-filter="mountains">Mountains</button>
+                <button class="destination-filter" data-filter="beaches">Beaches</button>
+                <button class="destination-filter" data-filter="heritage">Heritage</button>
+                <button class="destination-filter" data-filter="nature">Nature</button>
+            </div>
+
+            <div class="destination-filters">
+                <a href="{% url 'destinations' %}" class="scope-tab {% if active_scope == 'all' %}active{% endif %}">All</a>
+                <a href="{% url 'destinations' %}?scope=domestic" class="scope-tab {% if active_scope == 'domestic' %}active{% endif %}">Domestic</a>
+                <a href="{% url 'destinations' %}?scope=international" class="scope-tab {% if active_scope == 'international' %}active{% endif %}">International</a>
+            </div>
+        </div>
+
+        <div class="destination-grid" id="destinationGrid">
+            {% for dest in destinations %}
+            <article class="destination-card reveal"
+                data-name="{{ dest.name|lower }} {{ dest.location_label|lower }}"
+                data-category="{{ dest.category|lower }}">
+                <div class="destination-card-image">
+                    <img src="{{ dest.get_image_url }}" alt="{{ dest.name }}" loading="lazy">
+                    <span class="destination-scope-pill">{{ dest.get_scope_display }}</span>
+                    <span class="destination-location">{{ dest.location_label }}</span>
+                    <span class="destination-number">{{ forloop.counter|stringformat:"02d" }}</span>
+                </div>
+
+                <div class="destination-card-content">
+                    <span class="destination-type">{{ dest.tagline }}</span>
+                    <h3>{{ dest.name }}</h3>
+                    <p>{{ dest.short_description }}</p>
+                    <a href="{% url 'destination_detail' dest.slug %}" class="destination-link">
+                        View Destination Details ({{ dest.active_packages_count }} Packages) <span>↗</span>
+                    </a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+
+        <div class="destination-empty" id="destinationEmpty" hidden>
+            <span>⌕</span>
+            <h3>No destinations found</h3>
+            <p>Try another destination or select a different category.</p>
+            <button type="button" id="resetDestinations">View All Destinations</button>
+        </div>
+    </div>
+</section>
+
+<section class="explore-india-section">
+    <div class="explore-india-overlay"></div>
+    <div class="container explore-india-content reveal">
+        <span class="te-label te-label-light">INCREDIBLE JOURNEYS</span>
+        <h2>
+            One world.<br>
+            Endless <em>experiences.</em>
+        </h2>
+        <p>
+            Experience serene mountains, sunlit beaches, royal heritage,
+            and breathtaking international landscapes.
+        </p>
+        <a href="{% url 'packages' %}" class="destination-cta-btn">
+            View Travel Packages <span>↗</span>
+        </a>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const searchInput = document.getElementById("destinationSearch");
+    const filterButtons = document.querySelectorAll(".destination-filter");
+    const destinationCards = document.querySelectorAll(".destination-card");
+    const destinationCount = document.getElementById("destinationCount");
+    const emptyMessage = document.getElementById("destinationEmpty");
+    const resetButton = document.getElementById("resetDestinations");
+
+    if (!searchInput || !destinationCards.length) return;
+    let activeFilter = "all";
+
+    function filterDestinations() {
+        const searchValue = searchInput.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        destinationCards.forEach((card) => {
+            const name = card.dataset.name || "";
+            const categories = (card.dataset.category || "").split(" ");
+            const matchesSearch = name.includes(searchValue);
+            const matchesFilter = activeFilter === "all" || categories.includes(activeFilter);
+            const isVisible = matchesSearch && matchesFilter;
+            card.hidden = !isVisible;
+            if (isVisible) visibleCount++;
+        });
+
+        if (destinationCount) {
+            destinationCount.textContent = `${visibleCount} DESTINATION${visibleCount !== 1 ? "S" : ""}`;
+        }
+        if (emptyMessage) {
+            emptyMessage.hidden = visibleCount !== 0;
+        }
+    }
+
+    searchInput.addEventListener("input", filterDestinations);
+    filterButtons.forEach((button) => {
+        button.addEventListener("click", function () {
+            filterButtons.forEach((btn) => btn.classList.remove("active"));
+            this.classList.add("active");
+            activeFilter = this.dataset.filter;
+            filterDestinations();
+        });
+    });
+
+    if (resetButton) {
+        resetButton.addEventListener("click", function () {
+            searchInput.value = "";
+            activeFilter = "all";
+            filterButtons.forEach((btn) => btn.classList.toggle("active", btn.dataset.filter === "all"));
+            filterDestinations();
+        });
+    }
+});
+</script>
+{% endblock %}

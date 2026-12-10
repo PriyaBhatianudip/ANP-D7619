@@ -1,0 +1,142 @@
+{% extends 'travel/base.html' %}
+{% load static %}
+
+{% block title %}Travel Explorer | Travel Packages{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'travel/css/packages.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="pkg-hero">
+    <div class="pkg-hero-overlay"></div>
+    <div class="container pkg-hero-content reveal">
+        <span class="te-label te-label-light">DISCOVER • TRAVEL • EXPERIENCE</span>
+        <h1>
+            Find Your Perfect<br>
+            <em>Holiday Package.</em>
+        </h1>
+        <p>
+            From serene mountains and golden beaches to royal forts and global island escapes,
+            explore travel packages tailored for comfort and adventure.
+        </p>
+        <a href="#packages-list" class="pkg-primary-btn">
+            Browse All Packages <span>↓</span>
+        </a>
+    </div>
+    <div class="pkg-hero-bottom">
+        <span>TRAVEL MORE · WORRY LESS</span>
+        <span>DOMESTIC &amp; INTERNATIONAL</span>
+    </div>
+</section>
+
+<section class="pkg-filter-bar" id="packages-list">
+    <div class="container">
+        <form method="get" class="pkg-filter-form">
+            <div class="pkg-filter-group">
+                <label for="pkgSearch">Search Package or Destination</label>
+                <input type="text" id="pkgSearch" name="q" value="{{ search_query }}" placeholder="e.g. Manali, Goa, Bali, Swiss...">
+            </div>
+
+            <div class="pkg-filter-group">
+                <label for="pkgType">Package Scope</label>
+                <select id="pkgType" name="type">
+                    <option value="all" {% if active_type == 'all' %}selected{% endif %}>All Packages</option>
+                    <option value="domestic" {% if active_type == 'domestic' %}selected{% endif %}>Domestic</option>
+                    <option value="international" {% if active_type == 'international' %}selected{% endif %}>International</option>
+                </select>
+            </div>
+
+            <div class="pkg-filter-group">
+                <label for="pkgCategory">Category</label>
+                <select id="pkgCategory" name="category">
+                    <option value="all">All Categories</option>
+                    {% for cat in categories %}
+                    <option value="{{ cat }}" {% if active_category == cat %}selected{% endif %}>{{ cat }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="pkg-filter-group">
+                <label for="pkgSort">Sort By</label>
+                <select id="pkgSort" name="sort">
+                    <option value="featured" {% if sort_by == 'featured' %}selected{% endif %}>Featured</option>
+                    <option value="price_asc" {% if sort_by == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+                    <option value="price_desc" {% if sort_by == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+                    <option value="duration" {% if sort_by == 'duration' %}selected{% endif %}>Shortest Duration</option>
+                </select>
+            </div>
+
+            <button type="submit" class="pkg-filter-btn">Filter Results</button>
+        </form>
+    </div>
+</section>
+
+<section class="pkg-list-section">
+    <div class="container">
+        <div class="pkg-list-top">
+            <div class="pkg-scope-links">
+                <a href="{% url 'packages' %}" class="{% if active_type == 'all' %}active{% endif %}">All Packages</a>
+                <a href="{% url 'domestic_packages' %}" class="{% if active_type == 'domestic' %}active{% endif %}">Domestic Packages</a>
+                <a href="{% url 'international_packages' %}" class="{% if active_type == 'international' %}active{% endif %}">International Packages</a>
+            </div>
+            <span class="pkg-result-count">{{ packages|length }} Package{{ packages|length|pluralize }} Available</span>
+        </div>
+
+        {% if packages %}
+        <div class="pkg-grid">
+            {% for pkg in packages %}
+            <article class="pkg-card {% if pkg.is_popular %}pkg-popular-card{% endif %} reveal">
+                <div class="pkg-image">
+                    <img src="{{ pkg.get_image_url }}" alt="{{ pkg.title }}" loading="lazy">
+                    <span class="pkg-category">{{ pkg.category }}</span>
+                    <span class="pkg-days">{{ pkg.duration_label }}</span>
+                    {% if pkg.is_popular %}
+                    <span class="pkg-popular">POPULAR CHOICE</span>
+                    {% endif %}
+                </div>
+
+                <div class="pkg-card-body">
+                    <div class="pkg-location">⌖ {{ pkg.location_text }} · {{ pkg.get_package_type_display|upper }}</div>
+                    <h3>{{ pkg.title }}</h3>
+                    <p class="pkg-description">{{ pkg.short_description|truncatewords:24 }}</p>
+
+                    <div class="pkg-features">
+                        {% for feat in pkg.highlights_list|slice:":3" %}
+                        <span>✓ {{ feat }}</span>
+                        {% endfor %}
+                    </div>
+
+                    <div class="pkg-divider"></div>
+
+                    <div class="pkg-price-row">
+                        <div>
+                            <small>STARTING PRICE</small>
+                            <div class="pkg-price">₹{{ pkg.price_per_person|floatformat:0 }} <span>/ person</span></div>
+                        </div>
+                        <div class="pkg-duration">
+                            <strong>{{ pkg.duration_days }}</strong>
+                            <span>Days</span>
+                        </div>
+                    </div>
+
+                    <div class="pkg-card-actions">
+                        <a href="{% url 'package_detail' pkg.slug %}" class="pkg-detail-btn">View Details</a>
+                        <a href="{% url 'book_package' pkg.slug %}" class="pkg-book-btn">Book Now <span>↗</span></a>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="pkg-empty">
+            <h3>No matching travel packages found</h3>
+            <p>Try clearing your filters or switching between Domestic and International packages.</p>
+            <a href="{% url 'packages' %}" class="pkg-primary-btn">Reset All Filters</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}

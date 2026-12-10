@@ -1,0 +1,122 @@
+{% extends 'travel/admin/admin_base.html' %}
+{% load static %}
+
+{% block title %}Booking Management | Travel Explorer Admin{% endblock %}
+{% block header_title %}{% if status_preset %}{{ status_preset }} Bookings{% else %}All Bookings{% endif %}{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'travel/css/admin_bookings.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="adm-panel">
+    <div class="adm-panel-head">
+        <h2>{% if status_preset %}{{ status_preset }} Bookings{% else %}Booking Management{% endif %}</h2>
+        <span class="adm-badge badge-completed">{{ total_count }} Booking{{ total_count|pluralize }}</span>
+    </div>
+
+    <div class="bk-tabs">
+        <a href="{% url 'admin_bookings' %}" class="{% if not status_preset and status_filter == 'all' %}active{% endif %}">All Bookings</a>
+        <a href="{% url 'admin_bookings_pending' %}" class="{% if status_preset == 'Pending' %}active{% endif %}">Pending</a>
+        <a href="{% url 'admin_bookings_confirmed' %}" class="{% if status_preset == 'Confirmed' %}active{% endif %}">Confirmed</a>
+        <a href="{% url 'admin_bookings_cancelled' %}" class="{% if status_preset == 'Cancelled' %}active{% endif %}">Cancelled</a>
+    </div>
+
+    <form method="get" class="adm-toolbar">
+        <input type="search" name="q" value="{{ search_query }}" placeholder="Search Booking ID, customer, package...">
+        {% if not status_preset %}
+        <select name="status">
+            <option value="all" {% if status_filter == 'all' %}selected{% endif %}>All Booking Statuses</option>
+            {% for st in booking_statuses %}
+            <option value="{{ st }}" {% if status_filter == st %}selected{% endif %}>{{ st }}</option>
+            {% endfor %}
+        </select>
+        {% endif %}
+        <select name="payment">
+            <option value="all" {% if payment_filter == 'all' %}selected{% endif %}>All Payment Statuses</option>
+            {% for ps in payment_statuses %}
+            <option value="{{ ps }}" {% if payment_filter == ps %}selected{% endif %}>Payment: {{ ps }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="adm-btn">Filter</button>
+    </form>
+
+    <div class="adm-table-wrap">
+        <table class="adm-table">
+            <thead>
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Customer &amp; Contact</th>
+                    <th>Package &amp; Destination</th>
+                    <th>Travel Dates</th>
+                    <th>Travellers</th>
+                    <th>Amount &amp; Discount</th>
+                    <th>Status</th>
+                    <th>Update Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for b in page_obj %}
+                <tr>
+                    <td>
+                        <strong>{{ b.booking_id }}</strong>
+                        <span class="bk-sub">{{ b.created_at|date:"d M Y" }}</span>
+                    </td>
+                    <td>
+                        <a href="{% url 'admin_customer_detail' b.customer.id %}" style="color:#e77b4b;font-weight:700;">{{ b.contact_name }}</a>
+                        <span class="bk-sub">{{ b.contact_email }}</span>
+                        <span class="bk-sub">{{ b.contact_mobile }}</span>
+                    </td>
+                    <td>
+                        <strong>{{ b.package.title }}</strong>
+                        <span class="bk-sub">{{ b.package.destination.name }}</span>
+                    </td>
+                    <td>
+                        {{ b.travel_date|date:"d M Y" }}
+                        {% if b.return_date %}<span class="bk-sub">to {{ b.return_date|date:"d M Y" }}</span>{% endif %}
+                    </td>
+                    <td>{{ b.travellers }}</td>
+                    <td>
+                        <strong>₹{{ b.final_amount|floatformat:0 }}</strong>
+                        {% if b.discount_amount > 0 %}
+                        <span class="bk-sub" style="color:#245b43;">Disc: -₹{{ b.discount_amount|floatformat:0 }} ({{ b.coupon_code }})</span>
+                        {% else %}
+                        <span class="bk-sub">Orig: ₹{{ b.original_amount|floatformat:0 }}</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <span class="adm-badge badge-{{ b.booking_status|lower }}">{{ b.booking_status }}</span>
+                        <div style="margin-top:5px;">
+                            <span class="adm-badge badge-{{ b.payment_status|lower }}">Pay: {{ b.payment_status }}</span>
+                        </div>
+                    </td>
+                    <td>
+                        <form method="post" action="{% url 'admin_booking_update' b.booking_id %}" class="bk-update-form">
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                            <select name="booking_status" aria-label="Booking Status">
+                                {% for st in booking_statuses %}
+                                <option value="{{ st }}" {% if b.booking_status == st %}selected{% endif %}>{{ st }}</option>
+                                {% endfor %}
+                            </select>
+                            <select name="payment_status" aria-label="Payment Status">
+                                {% for ps in payment_statuses %}
+                                <option value="{{ ps }}" {% if b.payment_status == ps %}selected{% endif %}>Pay: {{ ps }}</option>
+                                {% endfor %}
+                            </select>
+                            <button type="submit" class="adm-btn adm-btn-sm">Save Update</button>
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="8">No bookings found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% include 'travel/admin/_pagination.html' %}
+</div>
+
+{% endblock %}

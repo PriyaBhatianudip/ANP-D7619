@@ -1,0 +1,242 @@
+{% extends 'travel/base.html' %}
+{% load static %}
+
+{% block title %}Travel Explorer | Contact Us{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'travel/css/contact.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="contact-hero">
+    <div class="contact-hero-overlay"></div>
+    <div class="container contact-hero-content reveal">
+        <span class="te-label te-label-light">WE WOULD LOVE TO HEAR FROM YOU</span>
+        <h1>
+            Let's Start a<br>
+            <em>Conversation.</em>
+        </h1>
+        <p>
+            Have a travel question or planning your next adventure?
+            Get in touch with our team. Every enquiry is logged and answered directly.
+        </p>
+        <a href="#contact-form-section" class="contact-btn">
+            Send Us a Message <span>↓</span>
+        </a>
+    </div>
+    <div class="contact-hero-bottom">
+        <span>CONNECT · DISCOVER · EXPLORE</span>
+        <span>WE ARE HERE FOR YOU ↓</span>
+    </div>
+</section>
+
+<section class="contact-intro section-pad">
+    <div class="container contact-intro-content reveal">
+        <span class="te-label">GET IN TOUCH</span>
+        <h2>
+            Every great journey<br>
+            starts with a <em>hello.</em>
+        </h2>
+        <p>
+            Whether you need help choosing a destination, want custom package details,
+            or have a booking question, reach out to our team below.
+        </p>
+    </div>
+</section>
+
+<section class="contact-info-section">
+    <div class="container contact-info-grid">
+        <div class="contact-info-card reveal">
+            <div class="contact-info-icon">✉</div>
+            <span>EMAIL US</span>
+            <h3>Send an Email</h3>
+            <p>Have a question? Drop us an email anytime.</p>
+            <a href="mailto:hello@travelexplorer.example">hello@travelexplorer.example ↗</a>
+        </div>
+        <div class="contact-info-card reveal">
+            <div class="contact-info-icon">☎</div>
+            <span>CALL US</span>
+            <h3>Let's Talk</h3>
+            <p>We would love to discuss your travel plans.</p>
+            <a href="tel:+919876543210">+91 98765 43210 ↗</a>
+        </div>
+        <div class="contact-info-card reveal">
+            <div class="contact-info-icon">⌖</div>
+            <span>VISIT US</span>
+            <h3>Our Office</h3>
+            <p>Come and say hello to our travel specialists.</p>
+            <a href="#office-location">New Delhi, India ↗</a>
+        </div>
+    </div>
+</section>
+
+<section class="contact-form-section section-pad" id="contact-form-section">
+    <div class="container contact-form-grid">
+        <div class="contact-form-left reveal">
+            <span class="te-label te-label-light">LET'S CONNECT</span>
+            <h2>
+                Tell us about<br>
+                your <em>next journey.</em>
+            </h2>
+            <p>
+                Share your thoughts, questions, or travel plans.
+                Your message is saved directly in our system so our travel team can reply promptly.
+            </p>
+            <div class="contact-working-info">
+                <div>
+                    <span class="working-icon">✦</span>
+                    <div>
+                        <strong>Travel Assistance</strong>
+                        <small>Get help with your travel enquiries.</small>
+                    </div>
+                </div>
+                <div>
+                    <span class="working-icon">✦</span>
+                    <div>
+                        <strong>Package Information</strong>
+                        <small>Learn more about domestic &amp; international packages.</small>
+                    </div>
+                </div>
+                <div>
+                    <span class="working-icon">✦</span>
+                    <div>
+                        <strong>Logged Support</strong>
+                        <small>Registered customers can also track queries in their dashboard.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-form-wrapper reveal">
+            <div class="contact-form-heading">
+                <span class="te-label">SEND A MESSAGE</span>
+                <h3>We are listening.</h3>
+                <p>Fill in the details below to contact our team.</p>
+            </div>
+
+            <form method="post" action="{% url 'contact' %}#contact-form-section">
+                {% csrf_token %}
+                <div class="contact-input-row">
+                    <div class="contact-input-group">
+                        <label for="contactName">Your Name *</label>
+                        <input type="text" id="contactName" name="name" value="{{ form_data.name }}" placeholder="Enter your full name" maxlength="120" required>
+                    </div>
+                    <div class="contact-input-group">
+                        <label for="contactEmail">Email Address *</label>
+                        <input type="email" id="contactEmail" name="email" value="{{ form_data.email }}" placeholder="your@email.com" required>
+                    </div>
+                </div>
+
+                <div class="contact-input-row">
+                    <div class="contact-input-group">
+                        <label for="contactPhone">Phone Number</label>
+                        <input type="tel" id="contactPhone" name="phone" value="{{ form_data.phone }}" placeholder="+91 98765 43210" maxlength="20">
+                    </div>
+                    <div class="contact-input-group">
+                        <label for="contactSubject">Subject *</label>
+                        <select id="contactSubject" name="subject" required>
+                            <option value="">Select an enquiry</option>
+                            <option value="Travel Package" {% if form_data.subject == 'Travel Package' %}selected{% endif %}>Travel Package</option>
+                            <option value="Destination Information" {% if form_data.subject == 'Destination Information' %}selected{% endif %}>Destination Information</option>
+                            <option value="Booking Enquiry" {% if form_data.subject == 'Booking Enquiry' %}selected{% endif %}>Booking Enquiry</option>
+                            <option value="Offers &amp; Coupons" {% if form_data.subject == 'Offers & Coupons' %}selected{% endif %}>Offers &amp; Coupons</option>
+                            <option value="General Enquiry" {% if form_data.subject == 'General Enquiry' %}selected{% endif %}>General Enquiry</option>
+                            <option value="Feedback" {% if form_data.subject == 'Feedback' %}selected{% endif %}>Feedback</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="contact-input-group">
+                    <label for="contactMessage">Your Message *</label>
+                    <textarea id="contactMessage" name="message" rows="5" maxlength="3000" placeholder="Tell us how we can help you..." required>{{ form_data.message }}</textarea>
+                </div>
+
+                <button type="submit" class="contact-submit-btn">
+                    Send Message <span>↗</span>
+                </button>
+                <small class="contact-form-note">
+                    * Required fields. Your enquiry is stored securely in our support desk.
+                </small>
+            </form>
+        </div>
+    </div>
+</section>
+
+<section class="office-location-section section-pad" id="office-location">
+    <div class="container">
+        <div class="about-section-heading reveal">
+            <span class="te-label">FIND US</span>
+            <h2>Visit our <em>office.</em></h2>
+            <p>We look forward to connecting with you.</p>
+        </div>
+
+        <div class="office-location-grid">
+            <div class="office-location-details reveal">
+                <span class="te-label te-label-light">TRAVEL EXPLORER OFFICE</span>
+                <h3>Let's meet in person.</h3>
+                <div class="office-detail-item">
+                    <span>⌖</span>
+                    <div>
+                        <strong>Office Address</strong>
+                        <p>Connaught Place, New Delhi, India</p>
+                    </div>
+                </div>
+                <div class="office-detail-item">
+                    <span>✉</span>
+                    <div>
+                        <strong>Email</strong>
+                        <p>hello@travelexplorer.example</p>
+                    </div>
+                </div>
+                <div class="office-detail-item">
+                    <span>☎</span>
+                    <div>
+                        <strong>Phone</strong>
+                        <p>+91 98765 43210</p>
+                    </div>
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=Connaught+Place+New+Delhi+India" target="_blank" rel="noopener" class="contact-btn">
+                    Get Directions <span>↗</span>
+                </a>
+            </div>
+
+            <div class="office-map reveal">
+                <iframe
+                    title="Travel Explorer office location"
+                    src="https://maps.google.com/maps?q=Connaught%20Place%2C%20New%20Delhi%2C%20India&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="contact-faq-section section-pad">
+    <div class="container">
+        <div class="about-section-heading reveal">
+            <span class="te-label">HAVE QUESTIONS?</span>
+            <h2>Frequently asked <em>questions.</em></h2>
+            <p>Some useful information to help you get started.</p>
+        </div>
+
+        <div class="contact-faq-list reveal">
+            <details class="contact-faq-item">
+                <summary>How do I book a travel package?</summary>
+                <p>Select any domestic or international package, click Book Now, choose your travel date and number of travellers, apply an optional coupon code, and confirm your booking.</p>
+            </details>
+            <details class="contact-faq-item">
+                <summary>How can I apply a discount coupon code?</summary>
+                <p>Visit the Offers page to copy an active coupon code, then paste it into the Coupon Code field on the Booking page and click Apply.</p>
+            </details>
+            <details class="contact-faq-item">
+                <summary>Where can I track my booking and payment status?</summary>
+                <p>Sign in to your Customer Dashboard to view all bookings, payment status, applied coupons, and replies to your support queries.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
