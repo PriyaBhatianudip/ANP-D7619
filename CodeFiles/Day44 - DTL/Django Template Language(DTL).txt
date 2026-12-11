@@ -1,0 +1,40 @@
+Django Template Language(DTL)
+------------------------
+Django provides easy to use code to add into the existing html or front end pages, which can embed data received from backend into frontend or view pages.
+
+It provides built in syntax for generating dynamic html by separating the presentation logic from the python backend code. Instead of embedding raw python code into the html page, it relies on four core constructs to render data passed from a view context dictionary.
+
+Tags
+----
+variable tag {{...}} :  it displays the output from the context dictionary. You can traverse the dictionary elements to get a particular value as well.
+	example  :   {{varname}}  
+in case of nested dictionary   :     {{mainkeyname.subkey}}
+
+2. tags  {%...%} :  it executes the control flow and template logic, such as conditions.
+For example:-
+to use if condition:-
+{%if%} 
+..
+html code
+{%endif%}
+loops
+{%for%}
+html code
+{%endfor%}
+Additional attributes of loop
+----------------------------
+forloop.counter  :  it shows current iteration, and starts from 1.
+forloop.counter0 :  it also shows the current iteration, but it starts from 0.
+forloop.first :  it remains true for first iteration.
+forloop.last :  it remains true for last iteration.
+forloop.revcounter : it runs the reverse iterations 
+
+
+for url generation :  {% url %}  
+for generating csrf token ;  {%csrf_token%}: it provides csrf protection
+3. filter tags :  it is used to transform the display of variables or tag arguments before rendering. 
+They can be chained together and accept arguments. 
+Example ;  {{name|lower}} or {{bio|trucatewords:30}}
+
+4. Comments {#..comments ...#}:  it helps us to write single line comments.
+
