@@ -8,10 +8,14 @@ def home(request):
     print("Request Path : ", request.path)
     print("Request Body : ", request.body)
     print("Request Headers : ", request.headers)
+    name="Travel Explorer"
+    destination = "Shimla"
+    # print("Request Meta : ", request.meta)
     # print("Request Cookies : ", request.cookies)
     # print("Request Cookies Values : ", request.cookies)
 
-    return render(request, 'travel/home.html')
+    return render(request, 'travel/home.html',
+                  {'website_name':name, 'destination':destination})
 
 
 def destinations(request):
@@ -20,11 +24,20 @@ def destinations(request):
     print("Request Path : ", request.path)
     print("Request Body : ", request.body)
     print("Request Headers : ", request.headers)
-    return render(request, 'travel/destinations.html')
+
+    places =['Manali', 'Goa', 'Jaipur', 'Udaipur', 'Shimla']
+
+    return render(request, 'travel/destinations.html', {'places':places})
 
 
 def packages(request):
-    return render(request, 'travel/packages.html')
+    package = {
+        'name':'Manali Explorer',
+        'price': 12000,
+        'available':False
+    }
+
+    return render(request, 'travel/packages.html', {'package':package})
 
 
 def about(request):

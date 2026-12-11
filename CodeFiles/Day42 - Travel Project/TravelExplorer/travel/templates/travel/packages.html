@@ -201,7 +201,7 @@
                         <span>⌖</span> HIMACHAL PRADESH, INDIA
                     </div>
 
-                    <h3>Manali Adventure</h3>
+                    <h3>{{package.name}}</h3>
 
                     <p class="pkg-description">
                         Experience beautiful mountains, snow-covered
@@ -221,7 +221,7 @@
                         <div>
                             <small>STARTING PRICE</small>
                             <div class="pkg-price">
-                                ₹12,000
+                                {{package.price}}
                                 <span>/ person</span>
                             </div>
                         </div>
@@ -231,14 +231,17 @@
                             <span>Days</span>
                         </div>
                     </div>
-
+                    {% if package.available %}
+                    <p>Book this Package</p>
                     <a
                         href="{% url 'contact' %}?package=Manali%20Adventure"
                         class="pkg-book-btn"
                     >
                         Book This Package <span>↗</span>
                     </a>
-
+                    {% else %}
+                        <p>Booking Currently Not Available!!</p>
+                    {% endif %}
                 </div>
             </article>
 

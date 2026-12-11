@@ -60,6 +60,11 @@
 
 </nav>
  <!----------------------------------- Navbar End------------------------------ -->
+<br><br>
+ <h1>Popular Destinations</h1>
+ {% for place in places%}
+    <h3>{{forloop.counter}}. {{place}}</h3>
+ {%endfor%}
 
  <!-- DESTINATION HERO -->
 <section class="destination-hero">
