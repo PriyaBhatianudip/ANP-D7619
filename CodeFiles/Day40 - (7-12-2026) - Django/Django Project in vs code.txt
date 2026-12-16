@@ -1,0 +1,15 @@
+Django Project in vs code
+-------------------------
+1. create a project folder in vs code
+2. set up the virtual environment
+	python -m venv envname
+3. open virtual environment
+	.\venv\Scripts\activate.ps1
+4. install Django libraries in this project
+	pip install Django
+5. create Django project and its file/ folder structure
+	Django-admin startproject projectname
+6. verify project   python manage.py runserver
+7. create app in project
+ 	python manage.py startapp appname
+8. register your app in settings.py under INSTALLED_APPS.

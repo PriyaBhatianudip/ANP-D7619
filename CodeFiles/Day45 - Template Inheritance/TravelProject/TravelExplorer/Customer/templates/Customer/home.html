@@ -1,0 +1,48 @@
+{% extends 'Customer/base.html'%}
+
+{% block title %}
+    Home - Travel Explorer
+{% endblock %}
+
+{% block content %}
+<section>
+<h2>Welcome to Travel Explorer</h2>
+<p>
+    Discover beautiful destinations, explore exciting Travel
+    packages and plan your next memorable holiday with us.
+</p>
+<a href="{% url 'destinations' %}">Explore Destinations</a>
+</section>
+<hr>
+<section>
+    <h2>Popular Destinations</h2>
+    <div>
+        <h3>Manali</h3>
+        <p>Experience beautiful mountains and snowfall!!</p>
+    </div>
+    <div>
+        <h3>Goa</h3>
+        <p>Experience beautiful beaches, nightlife, sunsets!!</p>
+    </div>
+    <div>
+        <h3>Jaipur</h3>
+        <p>Experience royal palaces and Historical forts!!</p>
+    </div>
+</section>
+<hr>
+<section>
+    <h2>Why Choose Travel Explorer</h2>
+    <ul>
+        <li>Affordable Travel Packages</li>
+        <li>Beautiful Destinations</li>
+        <li>Easy Booking Process</li>
+        <li>Customer Support</li>
+    </ul>
+</section>
+<hr>
+<section>
+    <h2>Plan Your Next Adventure!!</h2>
+    <p>Your Next Holiday is just a click away.</p>
+    <a href="/packages/"> View Travel Packages</a>
+</section>
+{% endblock%}

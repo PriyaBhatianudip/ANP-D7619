@@ -17,6 +17,7 @@ to use if condition:-
 ..
 html code
 {%endif%}
+
 loops
 {%for%}
 html code
@@ -37,4 +38,10 @@ They can be chained together and accept arguments.
 Example ;  {{name|lower}} or {{bio|trucatewords:30}}
 
 4. Comments {#..comments ...#}:  it helps us to write single line comments.
-
+Multiline comment
+{% comment %}
+section 
+...
+....
+...
+{% endcomment %}

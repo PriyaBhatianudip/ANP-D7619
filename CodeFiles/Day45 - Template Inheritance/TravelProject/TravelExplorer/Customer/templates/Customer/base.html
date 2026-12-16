@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            {% block title %}
+                Travel Explorer:Customer
+            {% endblock%}
+        </title>
+    </head>
+    <body>
+        <header>
+            <h1>Travel Explorer Customers</h1>
+            <a href="/">Home</a>
+            <a href="{% url 'destinations' %}">Destinations</a>
+            <a href="/packages/">Packages</a>
+            <a href="/about/">About</a>
+            <a href="/contact/">Contact Us</a>
+            <a href="/loginsignup/">Login || Signup</a>
+        </header>
+        <hr size="4">
+        {% block content %}
+
+        {% endblock %}
+        <hr size="4">
+        <footer>
+            <p> Travel Explorer app</p>
+        </footer>
+    </body>
+</html>

@@ -1,0 +1,21 @@
+{% extends 'Customer/base.html'%}
+
+{% block title %}
+    Destinations - Travel Explorer
+{% endblock %}
+
+{% block content%}
+<h2>Explore Our Destinations</h2>
+<p>Discover some of the most beautiful places in India</p>
+{% for place in destinations %}
+<div>
+    <h3>{{place.name}}</h3>
+    <p>{{place.state}}</p>
+    <p>{{place.description}}</p>
+    <p>Starting Price : ₹{{place.price}}</p>
+</div>
+<hr>
+{% empty %}
+<p>No destinations are currently available!!</p>
+{% endfor %}
+{% endblock %}
