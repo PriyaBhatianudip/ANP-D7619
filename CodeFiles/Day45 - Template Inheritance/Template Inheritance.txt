@@ -1,0 +1,26 @@
+Template Inheritance
+---------------------
+It helps us in reusing html pages in each other without writing code again and again.
+Suppose you have 5 pages:-
+1. Home page
+2. Destinations
+3. Packages
+4. About
+5. Contact
+All these 5 pages have the same navigation bar, header and footer.
+Here we will use template inheritance to integrate navbar, header and footer in pour pages
+
+To Work with it, we should follow this structure:-
+1. Customer/templates/Customer/
+		base.html -> done
+		home.html  -> done
+		destinations.html
+		packages.html
+2. create a view in views.py file for the home page.
+	from django.shortcuts import render
+
+	# Create your views here.
+	def home(request):
+    		return render(request, 'Customer/home.html')
+3. add the path in urls.py at app level and in urls.py at project level
+4. create desitations.html
