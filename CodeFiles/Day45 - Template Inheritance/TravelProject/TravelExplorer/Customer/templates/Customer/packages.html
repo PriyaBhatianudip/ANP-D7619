@@ -1,0 +1,61 @@
+
+{% extends 'Customer/base.html' %}
+
+{% block title %}
+Travel Packages - Travel Explorer
+{% endblock %}
+
+{% block content %}
+
+<h2>Explore Our Travel Packages</h2>
+
+<p>Choose the perfect holiday package for your next adventure!</p>
+
+{% for package in packages %}
+
+    <div>
+        <h3>{{ package.name|title }}</h3>
+
+        <p>Destination: {{ package.destination|upper }}</p>
+
+        <p>Duration: {{ package.duration }}</p>
+
+        <p>Price: ₹{{ package.price }}</p>
+
+        {% if package.price < 10000 %}
+
+            <p>Budget Package</p>
+
+        {% elif package.price < 20000 %}
+
+            <p>Standard Package</p>
+
+        {% else %}
+
+            <p>Premium Package</p>
+
+        {% endif %}
+
+        {% if package.available %}
+
+            <p>Package Available</p>
+
+        {% else %}
+
+            <p>Currently Not Available</p>
+
+        {% endif %}
+
+        <p>Offer: {{ package.offer|default:"No offers available" }}</p>
+
+    </div>
+
+    <hr>
+
+{% empty %}
+
+    <p>Sorry! No travel packages are currently available.</p>
+
+{% endfor %}
+
+{% endblock %}

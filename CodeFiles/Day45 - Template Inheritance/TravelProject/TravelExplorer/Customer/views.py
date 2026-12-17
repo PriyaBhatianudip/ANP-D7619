@@ -39,3 +39,85 @@ def destinations(request):
     ]
     
     return render(request, 'customer/destination.html', {'destinations':desination_list})
+
+
+def packages(request):
+
+    package_list = [
+
+        {
+            'name': 'Manali Adventure',
+            'destination': 'Manali',
+            'duration': '4 Days / 3 Nights',
+            'price': 12000,
+            'available': True,
+            'offer': '10% discount'
+        },
+
+        {
+            'name': 'Goa Holiday',
+            'destination': 'Goa',
+            'duration': '5 Days / 4 Nights',
+            'price': 18000,
+            'available': True,
+            'offer': 'Free breakfast'
+        },
+
+        {
+            'name': 'Rajasthan Heritage Tour',
+            'destination': 'Jaipur',
+            'duration': '6 Days / 5 Nights',
+            'price': 25000,
+            'available': False,
+            'offer': ''
+        },
+
+        {
+            'name': 'Munnar Nature Trip',
+            'destination': 'Munnar',
+            'duration': '3 Days / 2 Nights',
+            'price': 8000,
+            'available': True,
+            'offer': '5% discount'
+        }
+
+    ]
+
+    return render(request, 'Customer/packages.html', {
+        'packages': package_list
+    })
+    
+def about(request):
+    return render(request, 'Customer/about.html')
+
+def contact(request):
+
+    if request.method == 'POST':
+
+        customer_name = request.POST.get('customer_name')
+        email = request.POST.get('email')
+        subject = request.POST.get('subject')
+        message = request.POST.get('message')
+
+        print("Customer Name:", customer_name)
+        print("Email:", email)
+        print("Subject:", subject)
+        print("Message:", message)
+
+        return render(request, 'Customer/contact.html', {
+            'success': True,
+            'customer_name': customer_name
+        })
+
+    return render(request, 'Customer/contact.html')
+
+def login(request):
+    return render(request, 'Customer/login.html')
+
+
+def signup(request):
+    return render(request, 'Customer/signup.html')
+
+def loginsignup(request):
+    return render(request, 'Customer/loginsignup.html')
+
