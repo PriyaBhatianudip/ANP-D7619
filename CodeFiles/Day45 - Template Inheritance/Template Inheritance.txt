@@ -24,3 +24,19 @@ To Work with it, we should follow this structure:-
     		return render(request, 'Customer/home.html')
 3. add the path in urls.py at app level and in urls.py at project level
 4. create desitations.html
+-------------------------------------------------------------------
+Work on Packages.html
+->  extends base.html
+-> change title to Packages - Travel Explorer
+-> inside the block Content,  define multiple Travel holiday packages with its information like:-
+package information should show package name, destination, duration, price, budget packages, standard package, premium package, availability
+-> show at least 5 packages
+-> update url of packages in all the files.
+--------------------------------------------------------------------
+
+
+
+
+
+
+
