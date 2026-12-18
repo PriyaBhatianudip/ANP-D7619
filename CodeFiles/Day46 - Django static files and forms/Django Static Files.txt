@@ -1,0 +1,27 @@
+Django Static Files
+--------------------
+Static files are files that do not change dynamically for every request. They are used to control the appearance and client side behaviour of a website.
+Example of static files
+css, html, js, fonts, icons, images
+
+To add static files in Django project
+1. create a static folder/Appname inside app folder.
+2. create folders for different type of files.
+	Customer
+	|
+	|---- static/
+	|     | --- css/
+	|     | --- js/
+	|     | --- images/
+
+3. Inside the settings.py file, make sure you have following code
+	STATIC_URL ="static/"
+	STATIC_DIRS = [
+    			BASE_DIR/ 'static',
+			]
+
+	STATIC_ROOT = BASE_DIR / 'staticfiles'
+4. create a style.css file inside css folder
+5. add link for style.css inside the required file inside the head tag.
+	<link rel="stylesheet" href="{% static 'appname/css/filename.css'%}">
+6. also add {% load static %} tag at the very beginning of the file.

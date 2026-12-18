@@ -1,29 +1,47 @@
+
+{% load static %}
 <!DOCTYPE html>
 <html>
-    <head>
-        <title>
-            {% block title %}
-                Travel Explorer:Customer
-            {% endblock%}
-        </title>
-    </head>
-    <body>
-        <header>
-            <h1>Travel Explorer Customers</h1>
-            <a href="/">Home</a>
-            <a href="{% url 'destinations' %}">Destinations</a>
-            <a href="{% url 'packages' %}">Packages</a>
-            <a href="{% url 'about' %}">About</a>
-            <a href="{% url 'contact' %}">Contact Us</a>
-            <a href="/loginsignup/">Login || Signup</a>
-        </header>
-        <hr size="4">
-        {% block content %}
+<head>
+    <link rel="stylesheet" href="{% static 'Customer/css/style.css' %}">
+    <style>
+    header a {
+        color: white !important;
+        text-decoration: none !important;
+    }
 
+    header a:hover {
+        color: yellow !important;
+    }
+</style>
+    <title>
+        {% block title %}
+            Travel Explorer: Customer
         {% endblock %}
-        <hr size="4">
-        <footer>
-            <p> Travel Explorer app</p>
-        </footer>
-    </body>
+    </title>
+</head>
+
+<body>
+
+    <header>
+        <h1>Travel Explorer Customers</h1>
+
+        <a href="/">Home</a>
+        <a href="{% url 'destinations' %}">Destinations</a>
+        <a href="{% url 'packages' %}">Packages</a>
+        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'contact' %}">Contact Us</a>
+        <a href="{% url 'loginsignup' %}">Login / Signup</a>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>Travel Explorer app</p>
+    </footer>
+
+</body>
 </html>

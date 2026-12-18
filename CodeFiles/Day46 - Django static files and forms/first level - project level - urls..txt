@@ -1,0 +1,7 @@
+first level :- project level - urls.py : it receives the request.
+It identifies the url and sends it to the appropriate urls.py of a particular app.
+			|
+second level: -  app level - urls.py : when the request reaches here, it looks for the requested url pattern in this file. if it finds the url, then it proceeds towards the view function in views.py.
+			|
+third level :-  views.py : here it will access the view function associated with the requested url pattern and performs the given tasks and generates the response and send it back to the client.
+

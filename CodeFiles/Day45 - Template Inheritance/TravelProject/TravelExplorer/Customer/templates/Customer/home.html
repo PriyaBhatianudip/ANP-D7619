@@ -1,30 +1,37 @@
 {% extends 'Customer/base.html'%}
 
+{% load static %}
+
 {% block title %}
     Home - Travel Explorer
 {% endblock %}
 
 {% block content %}
-<section>
+<section class="hero">
+<div class="hero-content">
 <h2>Welcome to Travel Explorer</h2>
 <p>
     Discover beautiful destinations, explore exciting Travel
     packages and plan your next memorable holiday with us.
 </p>
-<a href="{% url 'destinations' %}">Explore Destinations</a>
+<a href="{% url 'destinations' %}" class="btn" >Explore Destinations</a>
+</div>
 </section>
 <hr>
-<section>
+<div class="destination-container">
     <h2>Popular Destinations</h2>
-    <div>
+    <div class="destination-card">
+        <img src="{% static 'Customer/images/manali.jpg' %}" alt="Manali" >
         <h3>Manali</h3>
         <p>Experience beautiful mountains and snowfall!!</p>
     </div>
-    <div>
+    <div class="destination-card">
+        <img src="{% static 'Customer/images/goa.jpg' %}" alt="Goa">
         <h3>Goa</h3>
         <p>Experience beautiful beaches, nightlife, sunsets!!</p>
     </div>
-    <div>
+    <div class="destination-card">
+         <img src="{% static 'Customer/images/jaipur.jpg' %}" alt="Jaipur">
         <h3>Jaipur</h3>
         <p>Experience royal palaces and Historical forts!!</p>
     </div>
