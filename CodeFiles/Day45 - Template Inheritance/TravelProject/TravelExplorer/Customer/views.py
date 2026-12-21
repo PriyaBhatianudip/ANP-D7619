@@ -1,4 +1,5 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
+from .forms import CustomerForm
 
 # Create your views here.
 def home(request):
@@ -121,3 +122,13 @@ def signup(request):
 def loginsignup(request):
     return render(request, 'Customer/loginsignup.html')
 
+def register_customer(request):
+    if request.method=="POST":
+        form = CustomerForm(request.POST)
+        
+        if form.is_valid():
+            form.save()
+            return redirect('home')
+        else:
+            form=CustomerForm()
+    return render(request, 'Customer/register.html', {'form':form})
