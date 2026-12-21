@@ -149,9 +149,9 @@ main {
     transform: translateY(-5px);
 }
 
-.destination-card img {
+.destination-img {
     width: 100%;
-    height: 180px;
+    height: 220px;
     object-fit: cover;
 }
 

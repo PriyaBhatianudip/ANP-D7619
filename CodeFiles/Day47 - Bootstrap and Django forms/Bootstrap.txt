@@ -1,0 +1,16 @@
+Bootstrap
+---------
+bootstrap is a css framework that helps us to create responsive, attractive or mobile friendly pages in a website. it provides pre-written code for the enhancement of we elements.  Bootstrap provides ready made components such as:-
+1. Buttons
+2. Navigation bars
+3. Cards
+4. Forms
+5. Tables
+6. Alerts
+7. Modals
+8. Grid Layout
+9. Responsive Containers
+----------------------------------
+Example of adding bootstrap in the code:-
+-> we need to add the following link in our page inside the head section.
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
