@@ -1,0 +1,43 @@
+Django forms
+------------
+Django forms are used to collect input data from user, if the input is correct, then it will process the data.
+- gather information from the fields
+- validate the data before processing
+- can save the data directly to database
+- it is very easy and clean way to handle user input in web applications
+Syntax:
+fieldname= forms.FieldType(**options...)
+
+Django provides two types of forms:-
+1. Django form : it is created using forms.Form option. we need to define the form fields manually and it doesn't save data of fields automatically. but it is suitable for search and contact forms.
+Example:-
+from django import forms
+
+class ContactForm(forms.Form):
+
+    name = forms.CharField(max_length=100)
+
+    email = forms.EmailField()
+
+    subject = forms.CharField(max_length=150)
+
+    message = forms.CharField(
+        widget=forms.Textarea
+    )
+
+2. Django ModelForm : it is created using the forms.ModelForm. the fields of the form can also be generated from the model. Once the form is submitted, it automatically can save the data. it is suitable for registration and data entry form.
+Example:-
+from django.db import models
+
+class Customer(models.Model):
+
+    name = models.CharField(max_length=100)
+
+    email = models.EmailField(unique=True)
+
+    phone = models.CharField(max_length=15)
+
+    city = models.CharField(max_length=100)
+
+    def __str__(self):
+        return self.name
