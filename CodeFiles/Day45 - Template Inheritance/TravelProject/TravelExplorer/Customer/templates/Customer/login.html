@@ -6,20 +6,46 @@ Login - Travel Explorer
 
 {% block content %}
 
-<h2>Customer Login</h2>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="text-center">Customer Login</h2>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
 
-<form>
-    <label>Email:</label>
-    <input type="email" name="email" required>
+                        {{ form.as_p }}
 
-    <br><br>
+                        <button type="submit" class="btn btn-primary w-100">
+                            Login
+                        </button>
+                        <p class="text-end mt-2">
+                            <a href="{% url 'password_reset' %}">
+                                Forgot Password?
+                            </a>
+                        </p>
+                    </form>
+                    <hr>
+                    <p class="text-center">
+                        New Customer?
+                        <a href="{% url 'register_customer' %}">
+                            Register Here
+                        </a>
+                    </p> 
+                </div>
+            </div>
+        </div>
+        
+    </div>
 
-    <label>Password:</label>
-    <input type="password" name="password" required>
+</div>
 
-    <br><br>
 
-    <button type="submit">Login</button>
-</form>
+
+
+
 
 {% endblock %}
