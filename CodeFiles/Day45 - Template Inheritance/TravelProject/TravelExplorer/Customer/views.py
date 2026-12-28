@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect
 from .forms import CustomerForm
-from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth import login as auth_login, logout
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib import messages
 
@@ -119,7 +119,16 @@ def contact(request):
     return render(request, 'Customer/contact.html')
 
 def login(request):
-    return render(request, 'Customer/login.html')
+    if request.method=="POST":
+        form=AuthenticationForm(request, data=request.POST)
+        if form.is_valid():
+            user=form.get_user()
+            auth_login(request,user)
+            messages.success(request, "Login Successfull!!")
+            return redirect('home')
+    else:
+        form=AuthenticationForm()
+    return render(request, 'Customer/login.html',{'form':form})
 
 
 def signup(request):
