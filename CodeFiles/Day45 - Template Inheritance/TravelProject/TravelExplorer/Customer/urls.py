@@ -28,5 +28,8 @@ urlpatterns = [
     path('reset/done/', auth_views.PasswordResetCompleteView.as_view(
         template_name='Customer/password_reset_complete.html'
     ), name='password_reset_complete'),
+    path('set-city/', views.set_city_cookie, name="set_city"),
+    path('get-city/', views.get_city_cookie, name="get_city"),
+    path('delete-city/', views.delete_city_cookie, name="delete_city"),
     
 ]

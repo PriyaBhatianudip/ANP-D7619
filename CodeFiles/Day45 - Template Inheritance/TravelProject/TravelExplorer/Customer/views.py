@@ -177,3 +177,25 @@ def customer_logout(request):
     
     messages.success(request, "You have logged out Successfully!!")
     return redirect('home')
+
+# reading a cookie
+def get_city_cookie(request):
+    city = request.COOKIES.get('city')
+    print("Getting cookie value : ", city)
+    return render(request, 'Customer/cookie.html', {'city':city})
+
+# to set a cookie
+def set_city_cookie(request):
+    response =  render(request, 'Customer/cookie.html')
+    
+    response.set_cookie('city', 'Delhi', max_age=3600)
+    print("Cookie set with city value Delhi")
+    return response
+
+# to delete a cookie
+def delete_city_cookie(request):
+    response =  render(request, 'Customer/cookie.html')
+    
+    response.delete_cookie('city')
+    print("Deleting cookie with key: city")
+    return response

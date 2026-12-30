@@ -1,0 +1,17 @@
+{% extends 'Customer/base.html' %}
+
+{% block title %}
+Cookie  - Travel Explorer
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Cookie Demo</h2>
+    <p>Selected City : {{city}}</p>
+    <a href="{% url 'set_city' %}" class="btn btn-primary">Set city cookie</a>
+    <a href="{% url 'get_city' %}" class="btn btn-primary">Get city cookie</a>
+    <a href="{% url 'delete_city' %}" class="btn btn-primary">Delete city cookie</a>
+    
+</div>
+
+{% endblock %}

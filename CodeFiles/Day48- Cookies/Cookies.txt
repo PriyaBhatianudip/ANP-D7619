@@ -1,0 +1,44 @@
+Sessions, cookies and message frameworks
+----------------------------------------
+Http and stateless
+------------------
+HTTP is stateless.
+HTTP is the protocol used by browsers and web servers to communicate.
+When a user visits a website:
+1. The browser sends an HTTP request.
+2. The server processes the request.
+3. The server sends an HTTP response.
+4. The connection for that request is completed.
+The server does not automatically remember the previous request.
+
+Cookies
+--------
+A cookie is a small piece of information stored in the user's browser by a website.
+Cookies help websites remember certain information about a user between requests.
+Real-world example:
+Suppose a user visits Travel Explorer and selects their preferred city as Delhi.
+The website can store this preference in a cookie.
+When the user visits the website again, the browser can send the cookie to the server, allowing the website to remember the preference.
+
+Steps how a cookie works:-
+1. User visited a website(Travel Explorer). He searched for Manali destination for traveling. He requested the page containing information about Manali from the server. Server stored the user preferred location in a cookie and add it to the response object. 
+2. then the client browser will receive this response and displays the received content on the web browser and also extracts the cookie and stores it in the client browser's cache memory.
+3. on the next day, when you visit the same website again, a request for the web page is generated and sent back to the server along with the existing cookie. if the server receives  a cookie, then it remember that your are an existing user.
+
+To create a cookie in Django, follow these steps:-
+1. set the cookie in the views.py file.
+use set_cookie() method to create and set a cookie in the response object
+Syntax :
+	response.set_cookie('cookiename', 'value', max_age=seconds)
+
+response.set_cookie(
+    key, 
+    value='', 
+    max_age=None, 
+    expires=None, 
+    path='/', 
+    domain=None, 
+    secure=False, 
+    httponly=False, 
+    samesite=None
+)
